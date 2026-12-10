@@ -1090,3 +1090,28 @@ body > .page {
     .wx-peek-left { transform: translateX(-38%) rotate(14deg); }
     .wx-peek-right { transform: translateX(38%) rotate(-14deg) scaleX(-1); }
 }
+
+/* List view: the rows sit on the list box, not on their own white cards, so
+   the box itself must be snow-white or the dark dish names vanish on the night. */
+.menu.is-list .grid {
+    --surface: #ffffff;
+    --surface-2: #e4f2f7;
+    --line: rgba(11, 47, 58, 0.14);
+    background: #fff;
+    border: 0;
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.55), 0 16px 32px rgba(3, 22, 28, 0.32);
+}
+
+.menu.is-list .dish {
+    background: #fff;
+    box-shadow: none;
+}
+
+.menu.is-list .dish:hover {
+    background: #e4f2f7;
+    box-shadow: none;
+}
+
+.menu.is-list .dish-body h3 {
+    color: var(--wx-ink);
+}
