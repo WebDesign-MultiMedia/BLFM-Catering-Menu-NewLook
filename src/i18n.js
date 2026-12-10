@@ -5,7 +5,7 @@ const translations = {
   es: {
     navHome: "Inicio",
     navContact: "Contacto",
-    homeSeason: "Feliz Día de Acción de Gracias",
+    homeSeason: "Feliz Navidad",
     homeMenu: "Menú de Catering",
     homeMenuAria: "Ver el menú de catering",
     homeWeekendMenu: "Menú de Sábado y Domingo",
@@ -86,7 +86,7 @@ const translations = {
   en: {
     navHome: "Home",
     navContact: "Contact",
-    homeSeason: "Happy Thanksgiving",
+    homeSeason: "Merry Christmas",
     homeMenu: "Catering Menu",
     homeMenuAria: "View the catering menu",
     homeWeekendMenu: "Saturday & Sunday Menu",

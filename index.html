@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <meta name="theme-color" content="#1e110b">
+  <meta name="theme-color" content="#8d0c1b">
 
   <title>Menu de Catering Mexicano en Bronx, NY | Buffet Lucia's Fiesta Mexicana</title>
   <meta name="description" content="Catering mexicano auténtico en Bronx, NY para cumpleaños, bautizos, baby showers y eventos de oficina. Media charola o charola entera. Pide tu cotización hoy.">
@@ -31,8 +31,6 @@
   <link rel="apple-touch-icon" href="./imgs/logo/favicon-192.png">
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
-  <link rel="preload" href="./fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
   <link rel="stylesheet" href="./src/catering.css">
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -67,10 +65,14 @@
     ]
   }
   </script>
+  <!-- Winter night theme + scenery (loaded last so it re-skins the page) -->
+  <link rel="preload" href="./fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/solway-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/winter.css?v=1">
 </head>
 <body>
 
-<!-- Welcome intro, Thanksgiving theme (~2.8s, tap / Esc / Enter to skip). Styles: "welcome intro" in src/catering.css -->
+<!-- Welcome intro, winter night theme (~2.8s, tap / Esc / Enter to skip). Styles: "welcome intro" in src/catering.css -->
 <div class="intro" id="intro" role="presentation">
   <div class="intro-sky" aria-hidden="true">
     <ul class="papel-picado">
@@ -88,54 +90,18 @@
     <svg class="intro-leaf il-8"><use href="#i-leaf"/></svg>
   </div>
   <svg class="intro-table" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <g id="hv-pumpkin">
-        <ellipse cx="0" cy="-24" rx="36" ry="25" fill="#b9561f"/>
-        <ellipse cx="-14" cy="-24" rx="17" ry="24" fill="#d9712c"/>
-        <ellipse cx="14" cy="-24" rx="17" ry="24" fill="#d9712c"/>
-        <ellipse cx="0" cy="-24" rx="13" ry="25" fill="#ec8c3c"/>
-        <path d="M-2 -47c0-8 2-12 8-15l3 3c-4 2-6 6-6 12z" fill="#5f7330"/>
-      </g>
-      <g id="hv-corn">
-        <path d="M0 0c-26-6-44-24-48-44 14 6 30 18 48 44z" fill="#7d9440"/>
-        <ellipse cx="-16" cy="-30" rx="11" ry="34" transform="rotate(-52 -16 -30)" fill="#f2c14e"/>
-        <ellipse cx="-16" cy="-30" rx="5" ry="30" transform="rotate(-52 -16 -30)" fill="#f8d878" opacity="0.7"/>
-        <path d="M0 0c-10-14-30-22-52-20 18 8 34 14 52 20z" fill="#a9c25c"/>
-      </g>
-      <g id="hv-olla">
-        <path d="M-30 -70h60l-6 12c26 10 30 50 6 58h-60c-24-8-20-48 6-58z" fill="#b5502b"/>
-        <rect x="-33" y="-74" width="66" height="9" rx="4" fill="#c75b32"/>
-        <path d="M-37 -34h74" stroke="#3c7cc4" stroke-width="7"/>
-        <path d="M-35 -24h70" stroke="#fbf1e2" stroke-width="2" stroke-dasharray="4 6" opacity="0.7"/>
-      </g>
-      <g id="hv-chiles">
-        <path d="M-30 -6c10-14 34-16 52-8-14-2-34 2-52 8z" fill="#a3283b"/>
-        <path d="M-20 -14c12-14 34-14 48-4-14-3-32 0-48 4z" fill="#c4362f"/>
-        <path d="M-8 -22c12-12 30-10 40 0-12-4-26-3-40 0z" fill="#a3283b"/>
-        <path d="M22 -10l8-6M28 -14l7-6M32 -22l6-5" stroke="#5f7330" stroke-width="3" stroke-linecap="round"/>
-      </g>
-    </defs>
-    <rect x="0" y="122" width="1200" height="48" fill="#4a2a1a"/>
-    <rect x="0" y="118" width="1200" height="8" fill="#6e4129"/>
-    <rect x="0" y="134" width="1200" height="5" fill="#c75b32" opacity="0.55"/>
-    <rect x="0" y="143" width="1200" height="2" fill="#eaa53b" opacity="0.45"/>
-    <use href="#hv-olla" transform="translate(95 120)"/>
-    <use href="#hv-pumpkin" transform="translate(205 120) scale(1.15)"/>
-    <use href="#hv-corn" transform="translate(305 120)"/>
-    <use href="#hv-chiles" transform="translate(375 120)"/>
-    <use href="#hv-pumpkin" transform="translate(470 120) scale(0.7)"/>
-    <use href="#hv-pumpkin" transform="translate(735 120) scale(0.75)"/>
-    <use href="#hv-chiles" transform="translate(820 120) scale(-1 1)"/>
-    <use href="#hv-corn" transform="translate(905 120) scale(-1 1)"/>
-    <use href="#hv-pumpkin" transform="translate(1000 120) scale(1.1)"/>
-    <use href="#hv-olla" transform="translate(1110 120) scale(0.9)"/>
+    <path fill="#5e0f1b" d="M-69 61L-54 93L-62 93L-46 126L-57 126L-39 159L-66 159L-66 170L-73 170L-73 159L-100 159L-82 126L-93 126L-77 93L-84 93ZM5 30L26 72L16 72L38 114L23 114L49 156L10 156L10 170L-0 170L-0 156L-38 156L-12 114L-28 114L-5 72L-16 72ZM92 30L109 72L101 72L120 114L106 114L129 156L96 156L96 170L87 170L87 156L54 156L77 114L63 114L83 72L74 72ZM186 25L205 68L196 68L217 112L202 112L226 155L191 155L191 170L181 170L181 155L146 155L170 112L156 112L176 68L167 68ZM282 55L298 90L290 90L307 124L295 124L315 159L286 159L286 170L278 170L278 159L248 159L268 124L256 124L274 90L266 90ZM387 53L403 88L395 88L413 123L400 123L421 158L391 158L391 170L383 170L383 158L353 158L373 123L361 123L379 88L371 88ZM474 52L490 87L482 87L498 123L487 123L506 158L478 158L478 170L471 170L471 158L443 158L462 123L450 123L467 87L459 87ZM565 26L583 69L574 69L593 112L580 112L602 156L569 156L569 170L560 170L560 156L527 156L549 112L536 112L555 69L546 69ZM621 71L635 101L628 101L643 130L632 130L650 160L624 160L624 170L617 170L617 160L592 160L609 130L599 130L614 101L607 101ZM689 55L707 89L698 89L717 124L704 124L726 158L694 158L694 170L685 170L685 158L653 158L675 124L662 124L680 89L672 89ZM827 29L848 71L838 71L861 114L845 114L872 156L832 156L832 170L821 170L821 156L782 156L809 114L793 114L816 71L805 71ZM860 55L877 89L869 89L887 124L875 124L896 158L865 158L865 170L856 170L856 158L825 158L846 124L834 124L852 89L843 89ZM945 65L961 96L953 96L970 128L958 128L978 159L949 159L949 170L941 170L941 159L912 159L932 128L920 128L937 96L929 96ZM1041 60L1057 93L1049 93L1067 126L1054 126L1075 159L1045 159L1045 170L1037 170L1037 159L1006 159L1027 126L1015 126L1032 93L1024 93ZM1166 14L1188 61L1177 61L1202 108L1185 108L1213 154L1171 154L1171 170L1160 170L1160 154L1119 154L1147 108L1130 108L1154 61L1143 61ZM1211 48L1228 84L1219 84L1238 121L1225 121L1247 158L1215 158L1215 170L1206 170L1206 158L1174 158L1196 121L1183 121L1202 84L1193 84Z"/>
+    <path fill="#6f1221" d="M-80 80L-68 107L-74 107L-60 134L-70 134L-54 161L-77 161L-77 170L-84 170L-84 161L-107 161L-91 134L-101 134L-87 107L-93 107ZM42 61L58 94L50 94L67 126L55 126L75 159L46 159L46 170L37 170L37 159L8 159L28 126L16 126L33 94L25 94ZM121 61L135 94L128 94L143 126L133 126L150 159L124 159L124 170L117 170L117 159L91 159L109 126L98 126L113 94L106 94ZM272 87L284 112L278 112L290 137L282 137L296 162L275 162L275 170L269 170L269 162L248 162L263 137L254 137L267 112L261 112ZM307 57L321 91L314 91L330 125L319 125L338 159L310 159L310 170L303 170L303 159L275 159L294 125L283 125L299 91L292 91ZM419 87L431 112L425 112L438 137L429 137L444 162L422 162L422 170L416 170L416 162L394 162L409 137L400 137L413 112L407 112ZM520 98L530 119L525 119L536 141L528 141L541 163L523 163L523 170L518 170L518 163L500 163L512 141L504 141L515 119L510 119ZM639 55L656 90L648 90L666 124L653 124L675 159L643 159L643 170L635 170L635 159L603 159L625 124L612 124L630 90L622 90ZM757 77L771 105L764 105L779 133L768 133L786 161L760 161L760 170L754 170L754 161L728 161L746 133L735 133L750 105L743 105ZM820 96L830 118L825 118L836 140L829 140L841 163L823 163L823 170L818 170L818 163L800 163L812 140L805 140L815 118L810 118ZM969 68L983 98L976 98L991 129L981 129L999 160L972 160L972 170L965 170L965 160L939 160L957 129L946 129L961 98L954 98ZM1026 93L1037 116L1032 116L1044 139L1036 139L1050 162L1029 162L1029 170L1023 170L1023 162L1002 162L1016 139L1008 139L1020 116L1014 116ZM1125 96L1136 118L1130 118L1142 140L1134 140L1147 163L1128 163L1128 170L1122 170L1122 163L1103 163L1116 140L1108 140L1120 118L1114 118ZM1275 96L1285 118L1280 118L1291 140L1283 140L1296 163L1277 163L1277 170L1272 170L1272 163L1253 163L1266 140L1258 140L1270 118L1264 118Z"/>
+    <path fill="#a22532" d="M-53 98L-44 120L-49 120L-39 141L-46 141L-34 163L-51 163L-51 170L-56 170L-56 163L-73 163L-61 141L-68 141L-58 120L-63 120ZM2 128L8 140L5 140L11 153L7 153L14 166L3 166L3 170L1 170L1 166L-10 166L-3 153L-7 153L-1 140L-4 140ZM82 103L91 123L87 123L96 143L90 143L101 163L84 163L84 170L80 170L80 163L64 163L75 143L68 143L78 123L73 123ZM171 101L180 122L175 122L185 142L178 142L189 163L173 163L173 170L169 170L169 163L153 163L164 142L157 142L167 122L162 122ZM240 125L247 138L244 138L250 152L246 152L253 165L242 165L242 170L239 170L239 165L227 165L235 152L231 152L237 138L234 138ZM307 111L316 129L312 129L321 147L315 147L326 164L309 164L309 170L305 170L305 164L289 164L300 147L293 147L303 129L298 129ZM356 107L364 126L360 126L369 145L363 145L373 164L358 164L358 170L354 170L354 164L340 164L350 145L344 145L352 126L348 126ZM420 120L427 135L423 135L431 150L426 150L435 165L421 165L421 170L418 170L418 165L404 165L413 150L408 150L416 135L412 135ZM486 99L495 121L490 121L500 142L493 142L505 163L488 163L488 170L483 170L483 163L467 163L478 142L471 142L481 121L477 121ZM586 109L596 127L591 127L601 146L594 146L606 164L589 164L589 170L584 170L584 164L567 164L579 146L572 146L582 127L577 127ZM605 92L614 115L609 115L620 139L613 139L625 162L607 162L607 170L602 170L602 162L584 162L596 139L589 139L600 115L595 115ZM710 95L721 118L716 118L727 140L719 140L733 163L713 163L713 170L707 170L707 163L687 163L701 140L693 140L705 118L699 118ZM749 101L759 121L754 121L764 142L757 142L768 163L752 163L752 170L747 170L747 163L731 163L742 142L735 142L745 121L740 121ZM853 114L860 131L856 131L864 147L858 147L867 164L854 164L854 170L851 170L851 164L838 164L847 147L841 147L849 131L846 131ZM883 110L891 128L887 128L896 146L890 146L900 164L885 164L885 170L881 170L881 164L865 164L876 146L870 146L879 128L874 128ZM940 91L952 115L946 115L959 138L950 138L965 162L943 162L943 170L937 170L937 162L916 162L930 138L922 138L934 115L928 115ZM1017 99L1026 120L1022 120L1032 142L1025 142L1036 163L1019 163L1019 170L1014 170L1014 163L997 163L1009 142L1002 142L1012 120L1007 120ZM1119 92L1129 115L1124 115L1135 139L1127 139L1141 162L1121 162L1121 170L1116 170L1116 162L1096 162L1110 139L1102 139L1113 115L1108 115ZM1153 89L1164 113L1158 113L1170 137L1162 137L1175 162L1156 162L1156 170L1150 170L1150 162L1131 162L1144 137L1137 137L1148 113L1143 113ZM1220 113L1227 130L1224 130L1232 147L1226 147L1236 164L1222 164L1222 170L1218 170L1218 164L1204 164L1213 147L1208 147L1216 130L1212 130Z"/>
+    <rect x="0" y="150" width="1200" height="20" fill="#f4fbfd"/>
+    <rect x="0" y="150" width="1200" height="3" fill="#d6eef6"/>
   </svg>
   <div class="intro-stage">
     <svg class="intro-turkey" aria-hidden="true"><use href="#i-season"/></svg>
     <p class="intro-title" aria-label="Bienvenidos" data-intro-en="Welcome"><span style="--i:0">B</span><span style="--i:1">i</span><span style="--i:2">e</span><span style="--i:3">n</span><span style="--i:4">v</span><span style="--i:5">e</span><span style="--i:6">n</span><span style="--i:7">i</span><span style="--i:8">d</span><span style="--i:9">o</span><span style="--i:10">s</span></p>
     <p class="intro-sub" data-intro-en="We Make Food for Events">Hacemos Comida Para Eventos</p>
     <p class="intro-signoff">
-      <span class="intro-holiday" data-intro-en="Happy Thanksgiving">Feliz Día de Acción de Gracias</span>
+      <span class="intro-holiday" data-intro-en="Merry Christmas">Feliz Navidad</span>
       <span class="intro-brand">Buffet Lucia's Fiesta Mexicana · Bronx, NY</span>
     </p>
   </div>
@@ -181,27 +147,9 @@
 
 <!-- Icon sprite: defined once, used with <use href="#i-..."> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <!-- Seasonal art (Día de Acción de Gracias): a folk-art guajolote -->
-  <symbol id="i-season" viewBox="0 0 64 64">
-    <g transform="rotate(-66 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#3c7cc4"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <g transform="rotate(-44 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a9c25c"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <g transform="rotate(-22 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a3283b"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <g><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#eaa53b"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <g transform="rotate(22 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a3283b"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <g transform="rotate(44 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a9c25c"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <g transform="rotate(66 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#3c7cc4"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-    <path d="M28 55v6M36 55v6M26 61h4M34 61h4" stroke="#eaa53b" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse cx="32" cy="42" rx="13" ry="14.5" fill="#7a4326"/>
-    <ellipse cx="32" cy="46" rx="8" ry="8.5" fill="#c75b32"/>
-    <circle cx="32" cy="42.5" r="1.5" fill="#f6c66e"/><circle cx="29" cy="47" r="1.5" fill="#f6c66e"/><circle cx="35" cy="47" r="1.5" fill="#f6c66e"/>
-    <circle cx="32" cy="24" r="7" fill="#8f5232"/>
-    <circle cx="29.6" cy="22.6" r="1.3" fill="#1e110b"/><circle cx="34.4" cy="22.6" r="1.3" fill="#1e110b"/>
-    <path d="M30 25.2h4l-2 3.4z" fill="#eaa53b"/>
-    <path d="M33.2 27.2c2.2 2.4 1.2 5.4-.6 6.4-.9-1.8-.6-4.2.6-6.4z" fill="#a3283b"/>
-  </symbol>
-  <symbol id="i-leaf" viewBox="0 0 24 24">
-    <path fill="currentColor" d="M12 1.5c1 2.8 2.6 4 5 4-.8 1.8-.7 3.2 1.4 4.8-2.1.3-3.2 1.3-3.2 3.3-1.8-.9-2.8-.6-2.7 1.4v7.5h-1v-7.5c.1-2-.9-2.3-2.7-1.4 0-2-1.1-3-3.2-3.3 2.1-1.6 2.2-3 1.4-4.8 2.4 0 4-1.2 5-4z"/>
-  </symbol>
+  <!-- Seasonal art (Navidad): a piñata star; i-leaf is now a snowflake -->
+  <symbol id="i-season" viewBox="0 0 64 64"><g transform="rotate(0.0 32 32)"><path d="M27 24L32 3l5 21z" fill="#e2343f"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#a6dff0"/></g><g transform="rotate(51.4 32 32)"><path d="M27 24L32 3l5 21z" fill="#f2c14e"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#ff7a2f"/></g><g transform="rotate(102.9 32 32)"><path d="M27 24L32 3l5 21z" fill="#2f8a4f"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#ff6fa5"/></g><g transform="rotate(154.3 32 32)"><path d="M27 24L32 3l5 21z" fill="#a6dff0"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#ffffff"/></g><g transform="rotate(205.7 32 32)"><path d="M27 24L32 3l5 21z" fill="#ff7a2f"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#e2343f"/></g><g transform="rotate(257.1 32 32)"><path d="M27 24L32 3l5 21z" fill="#ff6fa5"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#f2c14e"/></g><g transform="rotate(308.6 32 32)"><path d="M27 24L32 3l5 21z" fill="#ffffff"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#2f8a4f"/></g><circle cx="32" cy="32" r="12" fill="#c4182d"/><path d="M20.4 30h23.2" stroke="#f2c14e" stroke-width="3"/><path d="M20.6 35.5h22.8" stroke="#2f8a4f" stroke-width="2.4"/><circle cx="27.5" cy="26.5" r="3.6" fill="#fff" opacity=".35"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9.4 3.6 12 6.2l2.6-2.6M9.4 20.4 12 17.8l2.6 2.6M3.4 10.4l3.5-1-1-3.5M20.6 13.6l-3.5 1 1 3.5M5.9 18.1l1-3.5-3.5-1M18.1 5.9l-1 3.5 3.5 1"/></g></symbol>
   <symbol id="i-chev-left" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chev-right" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -251,7 +199,7 @@
     </div>
 
     <div class="hero-content">
-      <p class="eyebrow" data-t="eyebrow">Día de Acción de Gracias · Fiestas · Toda celebración</p>
+      <p class="eyebrow" data-t="eyebrow">Navidad · Fiestas · Toda celebración</p>
       <h1 data-t-html="heroTitle">Hacemos Comida Para Eventos <span>Menú</span></h1>
       <p class="lede" data-t="lede"></p>
       <ul class="facts">
@@ -420,6 +368,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./src/catering.js?v=7"></script>
+<script src="./src/catering.js?v=8"></script>
+<script defer src="./src/winter.js?v=1"></script>
 </body>
 </html>

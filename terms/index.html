@@ -15,14 +15,16 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/imgs/logo/favicon-192.png">
   <link rel="apple-touch-icon" href="/imgs/logo/favicon-192.png">
 
-  <meta name="theme-color" content="#1e110b">
+  <meta name="theme-color" content="#8d0c1b">
   <script defer src="https://kit.fontawesome.com/075c6894c0.js" crossorigin="anonymous"></script>
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
-  <link rel="preload" href="/fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/nunito-latin.woff2) format('woff2')}</style>
   <link rel="stylesheet" href="/src/catering.css">
   <link rel="stylesheet" href="/src/pages.css">
+  <!-- Winter night theme + scenery (loaded last so it re-skins the page) -->
+  <link rel="preload" href="/fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/solway-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/winter.css?v=1">
 </head>
 <body class="page">
 
@@ -194,6 +196,7 @@
   <p class="footer-copy">&copy; 2026 Buffet Lucia's Fiesta Mexicana · <span data-i18n="footerRights">Todos los derechos reservados</span></p>
 </footer>
 
-  <script defer src="/src/i18n.js?v=6"></script>
+  <script defer src="/src/i18n.js?v=7"></script>
+<script defer src="/src/winter.js?v=1"></script>
 </body>
 </html>

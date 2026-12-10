@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#1e110b">
+  <meta name="theme-color" content="#8d0c1b">
 
   <title>Buffet Lucia's Fiesta Mexicana | Catering Mexicano en Bronx, NY</title>
   <meta name="description" content="Auténtico catering mexicano en Bronx, NY para cumpleaños, bautizos, baby showers y eventos de oficina. Ve el menú, pide una cotización o llámanos hoy.">
@@ -34,8 +34,6 @@
 
   <!-- Google Fonts -->
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
-  <link rel="preload" href="./fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
 
   <!-- Structured data: local catering business -->
@@ -69,7 +67,7 @@
   </script>
 
   <style>
-    /* Seasonal theme: "Día de Acción de Gracias", matching the catering
+    /* Seasonal theme: "Navidad", matching the catering
        menu (src/catering.css). Colors live in :root. */
     :root {
       --bg: #1e110b;
@@ -438,32 +436,18 @@
       .leaves { display: none; }
     }
   </style>
+  <!-- Winter night theme + scenery (loaded last so it re-skins the page) -->
+  <link rel="preload" href="./fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/solway-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/winter.css?v=1">
 </head>
 
 <body>
 
-  <!-- Seasonal art (Día de Acción de Gracias) -->
+  <!-- Seasonal art (Navidad): a piñata star; i-leaf is now a snowflake -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-season" viewBox="0 0 64 64">
-      <g transform="rotate(-66 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#3c7cc4"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <g transform="rotate(-44 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a9c25c"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <g transform="rotate(-22 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a3283b"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <g><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#eaa53b"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <g transform="rotate(22 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a3283b"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <g transform="rotate(44 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#a9c25c"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <g transform="rotate(66 32 36)"><ellipse cx="32" cy="18" rx="5.5" ry="14" fill="#3c7cc4"/><circle cx="32" cy="9" r="2.2" fill="#fbf1e2"/></g>
-      <path d="M28 55v6M36 55v6M26 61h4M34 61h4" stroke="#eaa53b" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="32" cy="42" rx="13" ry="14.5" fill="#7a4326"/>
-      <ellipse cx="32" cy="46" rx="8" ry="8.5" fill="#c75b32"/>
-      <circle cx="32" cy="42.5" r="1.5" fill="#f6c66e"/><circle cx="29" cy="47" r="1.5" fill="#f6c66e"/><circle cx="35" cy="47" r="1.5" fill="#f6c66e"/>
-      <circle cx="32" cy="24" r="7" fill="#8f5232"/>
-      <circle cx="29.6" cy="22.6" r="1.3" fill="#1e110b"/><circle cx="34.4" cy="22.6" r="1.3" fill="#1e110b"/>
-      <path d="M30 25.2h4l-2 3.4z" fill="#eaa53b"/>
-      <path d="M33.2 27.2c2.2 2.4 1.2 5.4-.6 6.4-.9-1.8-.6-4.2.6-6.4z" fill="#a3283b"/>
-    </symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M12 1.5c1 2.8 2.6 4 5 4-.8 1.8-.7 3.2 1.4 4.8-2.1.3-3.2 1.3-3.2 3.3-1.8-.9-2.8-.6-2.7 1.4v7.5h-1v-7.5c.1-2-.9-2.3-2.7-1.4 0-2-1.1-3-3.2-3.3 2.1-1.6 2.2-3 1.4-4.8 2.4 0 4-1.2 5-4z"/>
-    </symbol>
+    <symbol id="i-season" viewBox="0 0 64 64"><g transform="rotate(0.0 32 32)"><path d="M27 24L32 3l5 21z" fill="#e2343f"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#a6dff0"/></g><g transform="rotate(51.4 32 32)"><path d="M27 24L32 3l5 21z" fill="#f2c14e"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#ff7a2f"/></g><g transform="rotate(102.9 32 32)"><path d="M27 24L32 3l5 21z" fill="#2f8a4f"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#ff6fa5"/></g><g transform="rotate(154.3 32 32)"><path d="M27 24L32 3l5 21z" fill="#a6dff0"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#ffffff"/></g><g transform="rotate(205.7 32 32)"><path d="M27 24L32 3l5 21z" fill="#ff7a2f"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#e2343f"/></g><g transform="rotate(257.1 32 32)"><path d="M27 24L32 3l5 21z" fill="#ff6fa5"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#f2c14e"/></g><g transform="rotate(308.6 32 32)"><path d="M27 24L32 3l5 21z" fill="#ffffff"/><path d="M32 3l5 21h-5z" fill="#000" opacity=".14"/><circle cx="32" cy="3.4" r="2.3" fill="#2f8a4f"/></g><circle cx="32" cy="32" r="12" fill="#c4182d"/><path d="M20.4 30h23.2" stroke="#f2c14e" stroke-width="3"/><path d="M20.6 35.5h22.8" stroke="#2f8a4f" stroke-width="2.4"/><circle cx="27.5" cy="26.5" r="3.6" fill="#fff" opacity=".35"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9.4 3.6 12 6.2l2.6-2.6M9.4 20.4 12 17.8l2.6 2.6M3.4 10.4l3.5-1-1-3.5M20.6 13.6l-3.5 1 1 3.5M5.9 18.1l1-3.5-3.5-1M18.1 5.9l-1 3.5 3.5 1"/></g></symbol>
   </svg>
 
   <!-- Falling leaves -->
@@ -506,7 +490,7 @@
       <div class="brand">
         <p class="eyebrow">
           <svg aria-hidden="true"><use href="#i-season"/></svg>
-          <span data-i18n="homeSeason">Feliz Día de Acción de Gracias</span>
+          <span data-i18n="homeSeason">Feliz Navidad</span>
         </p>
         <h1 class="brand-name">Buffet Lucia's Fiesta Mexicana</h1>
         <p class="brand-sub" data-i18n="footerBrandSub">Hacemos comida para eventos</p>
@@ -599,6 +583,7 @@
     </div>
   </div>
 
-  <script defer src="./src/i18n.js?v=6"></script>
+  <script defer src="./src/i18n.js?v=7"></script>
+<script defer src="./src/winter.js?v=1"></script>
 </body>
 </html>

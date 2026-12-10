@@ -1,0 +1,1092 @@
+/* ==========================================================================
+   Winter night theme ("Navidad"), loaded last on every page.
+   Crimson night sky with a moon, wave hills and pine silhouettes, handing
+   off into a deep-teal starry night with snow; white "snow" cards; a Bronx
+   rowhouse street with a delivery truck above a snow-white footer.
+   Type: Titan One (display) + Solway (body).
+
+   It only re-skins: it overrides the theme tokens from catering.css (and the
+   inline :root on home.html / fin-de-semana.html) and restyles components.
+   Scenery is injected by src/winter.js. Remove both files to go back.
+   ========================================================================== */
+
+@font-face { font-family: 'Titan One'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/titan-one-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Solway'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(../fonts/solway-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Solway'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/solway-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Solway'; font-style: normal; font-weight: 800 900; font-display: swap; src: url(../fonts/solway-800-latin.woff2) format('woff2'); }
+
+:root {
+    /* scene */
+    --wx-crimson: #8d0c1b;
+    --wx-crimson-2: #a22532;
+    --wx-hill: #7c0b19;
+    --wx-pine-back: #5e0f1b;
+    --wx-pine-mid: #6f1221;
+    --wx-teal: #0e4452;
+    --wx-ice: #a6dff0;
+    --wx-snow: #f4fbfd;
+    --wx-red: #c4182d;
+    --wx-green: #2f8a4f;
+    --wx-ink: #0b2f3a;
+    --wx-pine-h: clamp(84px, 13vw, 180px);
+    --wx-handoff: clamp(90px, 12vw, 170px);
+
+    /* theme tokens (dark context: night sky) */
+    --bg: #0e4452;
+    --bg-rgb: 14, 68, 82;
+    --bg-2: #0a3642;
+    --surface: #125466;
+    --surface-2: #176378;
+    --line: rgba(214, 240, 248, 0.16);
+
+    --accent: #ffffff;
+    --accent-rgb: 255, 255, 255;
+    --accent-2: #ffffff;
+    --accent-ink: #8d0c1b;
+
+    --alt: #a6dff0;
+    --alt-rgb: 166, 223, 240;
+    --alt-ink: #0b2f3a;
+
+    --danger: #ffb4a8;
+    --text: #ffffff;
+    --muted: #cde6ed;
+
+    --terracotta: #e2343f;
+    --cranberry: #6e0a16;
+    --talavera: #2f8a4f;
+    --glow-1: transparent;
+    --glow-2: transparent;
+
+    --radius: 22px;
+    --radius-sm: 14px;
+    --shadow: 0 14px 34px rgba(3, 22, 28, 0.45);
+    --focus: 0 0 0 3px rgba(166, 223, 240, 0.85);
+
+    --font-display: 'Titan One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+    --font-body: 'Solway', Georgia, 'Times New Roman', serif;
+
+    /* white letters with an ice-blue extrusion (3D) */
+    --wx-extrude:
+        0 1px 0 #e3f5fa, 0 2px 0 #cdeef7, 0 3px 0 #b6e5f3, 0 4px 0 #a6dff0,
+        0 5px 0 #8fcde2, 0 6px 0 #78b9d0, 0 7px 6px rgba(0, 0, 0, 0.3),
+        0 14px 26px rgba(0, 0, 0, 0.28);
+    --wx-extrude-sm:
+        0 1px 0 #d6f0f8, 0 2px 0 #a6dff0, 0 3px 0 #7fc3da, 0 4px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Snow context: white cards and the footer. Tokens flip to ink-on-snow. */
+.steps li,
+.menu .dish,
+.legal-card,
+.quote-card,
+.day,
+.links > .card:not(.card--menu):not(.card--call),
+.site-footer,
+.wx-snowy {
+    --bg-2: #eaf6fa;
+    --surface: #ffffff;
+    --surface-2: #e4f2f7;
+    --line: rgba(11, 47, 58, 0.14);
+    --accent: #c4182d;
+    --accent-rgb: 196, 24, 45;
+    --accent-2: #b3132a;
+    --accent-ink: #ffffff;
+    --alt: #2f8a4f;
+    --alt-rgb: 47, 138, 79;
+    --alt-ink: #ffffff;
+    --text: #0b2f3a;
+    --muted: #3f6471;
+    --danger: #b3261e;
+    --focus: 0 0 0 3px rgba(196, 24, 45, 0.4);
+    color: var(--text);
+    color-scheme: light; /* native checkboxes, date pickers and selects draw light on white */
+}
+
+/* ---------- base ---------- */
+body {
+    font-family: var(--font-body);
+    background-color: var(--wx-teal);
+    /* starfield */
+    background-image:
+        radial-gradient(1.3px 1.3px at 20px 30px, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 90px 120px, rgba(255, 255, 255, 0.8) 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 160px 60px, #fff 50%, transparent 52%),
+        radial-gradient(1px 1px at 210px 180px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+        radial-gradient(1.2px 1.2px at 50px 200px, rgba(255, 255, 255, 0.85) 50%, transparent 52%),
+        radial-gradient(1px 1px at 130px 230px, rgba(255, 255, 255, 0.6) 50%, transparent 52%),
+        radial-gradient(1.4px 1.4px at 240px 100px, #fff 50%, transparent 52%);
+    background-size: 260px 260px;
+    background-attachment: scroll;
+}
+
+body > .page {
+    background: none;
+}
+
+::selection {
+    background: var(--wx-red);
+    color: #fff;
+}
+
+/* autumn leaves are now snowflakes (same markup, new symbol) */
+.leaf,
+.leaves .leaf,
+.intro-leaf {
+    color: #fff !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* papel picado in Christmas colors; its cut-outs show the crimson sky */
+.papel-picado::before {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.papel-picado li {
+    background:
+        radial-gradient(circle at 50% 38%, var(--wx-crimson) 0 3px, transparent 3.5px),
+        radial-gradient(circle at 28% 62%, var(--wx-crimson) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 72% 62%, var(--wx-crimson) 0 2px, transparent 2.5px),
+        var(--flag);
+}
+
+.papel-picado li:nth-child(5n + 1) { --flag: #e2343f; }
+.papel-picado li:nth-child(5n + 2) { --flag: #ffffff; }
+.papel-picado li:nth-child(5n + 3) { --flag: #2f8a4f; }
+.papel-picado li:nth-child(5n + 4) { --flag: #f2c14e; }
+.papel-picado li:nth-child(5n + 5) { --flag: #a6dff0; }
+
+/* ==========================================================================
+   Scene: crimson night sky (injected .wx-sky, absolutely behind the page top)
+   ========================================================================== */
+.wx-sky {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 640px;
+    overflow: hidden;
+    pointer-events: none;
+    /* crimson stops where the hand-off begins, so the fade reaches the teal night */
+    background:
+        radial-gradient(40rem 26rem at 82% 8%, rgba(255, 255, 255, 0.08), transparent 70%),
+        linear-gradient(var(--wx-crimson), var(--wx-crimson)) top / 100% calc(100% - var(--wx-handoff)) no-repeat;
+}
+
+.wx-layer {
+    position: absolute;
+    will-change: transform;
+}
+
+.wx-moon {
+    top: clamp(70px, 9vw, 96px);
+    right: 5%;
+    width: clamp(86px, 15vw, 220px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 36% 32%, #ffffff 0, #f1f1f1 45%, #dcdcdc 100%);
+    box-shadow:
+        inset -10px -8px 0 rgba(0, 0, 0, 0.06),
+        0 0 0 10px rgba(255, 255, 255, 0.04),
+        0 0 60px rgba(255, 255, 255, 0.25);
+}
+
+/* phones: a softer moon tucked at the edge, so white headlines over it stay legible */
+@media (max-width: 767px) {
+    .wx-moon {
+        top: 96px;
+        right: -34px;
+        width: 128px;
+        opacity: 0.38;
+    }
+}
+
+.wx-moon i {
+    position: absolute;
+    border-radius: 50%;
+    background: #d3d3d3;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.wx-moon i:nth-child(1) { left: 22%; top: 58%; width: 20%; height: 12%; }
+.wx-moon i:nth-child(2) { left: 48%; top: 70%; width: 22%; height: 11%; }
+.wx-moon i:nth-child(3) { left: 16%; top: 40%; width: 8%; height: 8%; }
+.wx-moon i:nth-child(4) { left: 40%; top: 56%; width: 10%; height: 6%; }
+
+.wx-hills {
+    left: -4%;
+    width: 108%;
+    bottom: calc(var(--wx-handoff) + var(--wx-pine-h) * 0.35);
+    height: 62%;
+    fill: var(--wx-hill);
+}
+
+.wx-pine-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--wx-handoff);
+    height: calc(var(--wx-pine-h) * 1.6);
+}
+
+.wx-pines {
+    left: -3%;
+    bottom: 0;
+    width: 106%;
+    height: 100%;
+}
+
+.wx-pines-back { fill: var(--wx-pine-back); }
+.wx-pines-mid { fill: var(--wx-pine-mid); height: 82%; }
+.wx-pines-front { fill: var(--wx-crimson-2); height: 62%; }
+
+/* crimson → teal hand-off, like dusk turning to a starry night */
+.wx-handoff {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--wx-handoff);
+    background: linear-gradient(180deg, var(--wx-crimson-2) 0%, var(--wx-crimson-2) 28%, #5a2a3e 62%, rgba(14, 68, 82, 0) 100%);
+}
+
+/* hero blocks leave room for the pines and tip back in 3D on scroll */
+.wx-hero {
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+}
+
+.hero.wx-hero,
+.legal-hero.wx-hero,
+.quote-hero.wx-hero {
+    padding-bottom: calc(var(--wx-pine-h) + 12px);
+}
+
+.col > .brand.wx-hero {
+    margin-bottom: calc(var(--wx-pine-h) * 0.85);
+}
+
+/* ---------- snowfall ---------- */
+.wx-snow {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Header + hero
+   ========================================================================== */
+.site-header .brand {
+    font-family: var(--font-display);
+    color: #fff;
+    letter-spacing: 0.01em;
+    text-shadow: var(--wx-extrude-sm);
+}
+
+.nav-links a {
+    color: #ffe3e6;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.lang-toggle {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.lang-btn {
+    color: #ffe3e6;
+}
+
+.lang-btn[aria-pressed="true"] {
+    background: #fff;
+    color: var(--wx-crimson);
+    box-shadow: 0 3px 0 var(--wx-ice);
+}
+
+.eyebrow {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.16);
+    color: #fff;
+}
+
+.hero h1,
+.legal-hero-title,
+.quote-hero-title,
+.brand-name {
+    font-family: var(--font-display);
+    color: #fff;
+    letter-spacing: 0.01em;
+    text-shadow: var(--wx-extrude);
+}
+
+/* "Menú" rides on a red ribbon banner with notched tails behind it */
+.hero h1 span {
+    position: relative;
+    display: block;
+    width: -moz-fit-content;
+    width: fit-content;
+    margin: 14px 0 0.5em 0.9em;
+    padding: 0.08em 0.45em 0.14em;
+    font-size: 1.35em;
+    color: #fff;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #ef2a3d, #c4182d);
+    box-shadow: 0 7px 0 #6e0a16, 0 16px 24px rgba(0, 0, 0, 0.3);
+    transform: rotate(-3deg);
+    text-shadow: 0 3px 0 #8d0c1b, 0 6px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero h1 span::before,
+.hero h1 span::after {
+    content: '';
+    position: absolute;
+    top: 0.32em;
+    width: 0.7em;
+    height: 100%;
+    background: #a81326;
+    box-shadow: inset 0 -6px 0 #6e0a16;
+}
+
+.hero h1 span::before {
+    left: -0.62em;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%);
+}
+
+.hero h1 span::after {
+    right: -0.62em;
+    clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%);
+}
+
+.lede,
+.legal-intro,
+.quote-hero-subhead {
+    color: #ffe9eb;
+}
+
+.legal-intro strong {
+    color: #fff;
+}
+
+.facts li {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legal-updated {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.16);
+    color: #fff;
+}
+
+.operator-note {
+    background: rgba(0, 0, 0, 0.16);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #ffe9eb;
+}
+
+/* the piñata star floats and swings in 3D */
+@media (min-width: 960px) {
+    .hero-art {
+        right: 26%;
+        top: 60px;
+        bottom: auto;
+        width: 170px;
+        height: 170px;
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+        animation: wx-swing 6s ease-in-out infinite;
+    }
+}
+
+@keyframes wx-swing {
+    0%, 100% { transform: perspective(600px) translateY(0) rotateY(-28deg) rotateZ(-6deg); }
+    50% { transform: perspective(600px) translateY(-14px) rotateY(28deg) rotateZ(6deg); }
+}
+
+/* ==========================================================================
+   Buttons, pills, chips
+   ========================================================================== */
+.btn {
+    font-family: var(--font-body);
+    font-weight: 800;
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, #ffffff, #eaf6fa);
+    color: var(--wx-crimson);
+    box-shadow: 0 5px 0 var(--wx-ice), 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--wx-ice), 0 16px 30px rgba(0, 0, 0, 0.32);
+}
+
+.btn-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--wx-ice), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn-ghost {
+    background: rgba(0, 0, 0, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-ghost:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pill-link {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.section-head h2 {
+    font-family: var(--font-display);
+    color: #fff;
+    letter-spacing: 0.01em;
+    text-shadow: var(--wx-extrude-sm);
+}
+
+.section-head p {
+    color: var(--wx-ice);
+}
+
+.toolbar {
+    background: rgba(10, 54, 66, 0.86);
+    border-bottom: 1px solid rgba(214, 240, 248, 0.16);
+    box-shadow: 0 10px 24px rgba(3, 22, 28, 0.25);
+}
+
+.search input {
+    background: #fff;
+    color: var(--wx-ink);
+    border-color: transparent;
+}
+
+.search input::placeholder {
+    color: #5c7f8a;
+}
+
+.search .icon {
+    color: var(--wx-ink);
+    z-index: 1;
+}
+
+.chip {
+    border-color: rgba(214, 240, 248, 0.22);
+}
+
+.chip[aria-pressed="true"] {
+    background: #fff;
+    border-color: #fff;
+    color: var(--wx-crimson);
+    box-shadow: 0 3px 0 var(--wx-ice);
+}
+
+.view-btn[aria-pressed="true"] {
+    background: #fff;
+    color: var(--wx-crimson);
+}
+
+/* ==========================================================================
+   Snow cards (white, with a snow cap along the top edge)
+   ========================================================================== */
+.steps li,
+.menu .dish,
+.legal-card,
+.quote-card,
+.day,
+.links > .card {
+    position: relative;
+    border: 0;
+    background: var(--surface);
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.55), 0 16px 32px rgba(3, 22, 28, 0.32);
+}
+
+/* snow cap: a lumpy white band that overhangs the card's top edge */
+.steps li::before,
+.legal-card::before,
+.quote-card::before,
+.day::before,
+.links > .card::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: -7px;
+    height: 14px;
+    border-radius: 10px;
+    background:
+        radial-gradient(9px 7px at 12% 100%, #fff 98%, transparent),
+        radial-gradient(7px 6px at 38% 100%, #fff 98%, transparent),
+        radial-gradient(10px 8px at 66% 100%, #fff 98%, transparent),
+        radial-gradient(7px 6px at 88% 100%, #fff 98%, transparent),
+        #fff;
+    box-shadow: 0 1px 2px rgba(11, 47, 58, 0.12);
+    pointer-events: none;
+}
+
+.steps li {
+    background: #fff;
+}
+
+.step-num {
+    background: var(--wx-red);
+    color: #fff;
+    font-family: var(--font-display);
+    box-shadow: 0 3px 0 #8d0c1b;
+}
+
+.steps strong {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: var(--wx-crimson);
+}
+
+/* menu dishes */
+.menu .dish {
+    border-radius: var(--radius);
+}
+
+.menu .dish:hover {
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.8), 0 22px 40px rgba(3, 22, 28, 0.42);
+}
+
+.dish-media {
+    background: #e4f2f7;
+}
+
+.dish-media.is-empty {
+    background: radial-gradient(circle at 50% 45%, rgba(196, 24, 45, 0.12), transparent 70%), #eaf6fa;
+}
+
+.dish-body h3 {
+    color: var(--wx-ink);
+}
+
+.add-btn {
+    border-width: 2px;
+}
+
+.add-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* events strip */
+.event-card {
+    border: 4px solid #fff;
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.55), 0 16px 30px rgba(3, 22, 28, 0.35);
+}
+
+/* legal + quote */
+.legal-card-header h2 {
+    font-family: var(--font-display);
+    color: var(--wx-crimson);
+}
+
+.legal-card-body {
+    color: #284d59;
+}
+
+.legal-card-body li::marker {
+    color: var(--wx-red);
+}
+
+/* select arrow in crimson (pages.css draws it in the old gold) */
+.quote-field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23c4182d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Floating party-list button, drawer, lightbox (night surfaces)
+   ========================================================================== */
+.fab {
+    border: 0;
+    background: linear-gradient(180deg, #e2263a, #b3132a);
+    color: #fff;
+    box-shadow: 0 5px 0 #7a0a18, 0 16px 30px rgba(0, 0, 0, 0.35);
+}
+
+.fab::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: -5px;
+    height: 10px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 0 #d6eef6;
+}
+
+.fab-count {
+    background: #fff;
+    color: var(--wx-crimson);
+}
+
+.drawer,
+.lightbox {
+    background: #0b3a47;
+}
+
+.drawer-head h2,
+.lb-figure h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-shadow: var(--wx-extrude-sm);
+}
+
+/* ==========================================================================
+   Footer: snow-white ground under the rowhouses
+   ========================================================================== */
+.site-footer {
+    border-top: 0;
+    background: var(--wx-snow);
+}
+
+.footer-brand {
+    font-family: var(--font-display);
+    color: var(--wx-crimson);
+    text-shadow: 0 3px 0 #f3c7cc;
+}
+
+.footer-links .pill-link {
+    background: #fff;
+    border-color: rgba(11, 47, 58, 0.14);
+    box-shadow: 0 3px 0 #d6eef6;
+}
+
+.footer-links .pill-link:hover {
+    border-color: var(--wx-red);
+    box-shadow: 0 3px 0 #f3c7cc;
+}
+
+/* ==========================================================================
+   Rowhouse street + truck
+   ========================================================================== */
+.wx-town {
+    position: relative;
+    height: clamp(120px, 17vw, 210px);
+    margin-top: 40px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.wx-town-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+}
+
+.wx-houses {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    flex: none;
+}
+
+.wx-loop {
+    animation: wx-scroll 90s linear infinite;
+}
+
+@keyframes wx-scroll {
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+.wx-truck {
+    position: absolute;
+    right: 7%;
+    bottom: -4%;
+    width: clamp(120px, 19vw, 250px);
+}
+
+.wx-driving .wx-truck-art {
+    animation: wx-bump 0.6s ease-in-out infinite;
+}
+
+.wx-driving .wx-wheel {
+    animation: wx-roll 0.9s linear infinite;
+}
+
+.wx-steam path {
+    animation: wx-steam 2.4s ease-out infinite;
+}
+
+.wx-steam path + path {
+    animation-delay: -1.2s;
+}
+
+.wx-bulb {
+    animation: wx-twinkle 1.6s ease-in-out infinite;
+    animation-delay: calc(var(--k) * -0.4s);
+}
+
+@keyframes wx-bump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes wx-roll {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wx-steam {
+    0% { opacity: 0; transform: translateY(6px); }
+    30% { opacity: 0.85; }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes wx-twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* snow ground under the town on pages without the white footer */
+.wx-ground {
+    height: 48px;
+    background: var(--wx-snow);
+    box-shadow: inset 0 6px 0 #ffffff, inset 0 10px 0 #d6eef6;
+}
+
+/* /home: pinned scene; the street scrolls sideways as the page scrolls */
+.wx-pin {
+    position: relative;
+    height: 240vh;
+    margin-top: 48px;
+}
+
+.wx-pin-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(14, 68, 82, 0) 0%, rgba(14, 68, 82, 0.35) 100%);
+}
+
+.wx-pin-badge {
+    position: absolute;
+    left: 50%;
+    top: 16%;
+    width: min(78vw, 420px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 40%, #ffffff 0 52%, #e6f5fa 70%, #bfe6f2 100%);
+    box-shadow:
+        0 10px 0 #a6dff0,
+        0 24px 50px rgba(0, 0, 0, 0.35),
+        inset 0 -12px 0 rgba(166, 223, 240, 0.5);
+    transform: translate(-50%, 0);
+    will-change: transform;
+}
+
+.wx-pin-badge::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 10px dashed rgba(255, 255, 255, 0.5);
+    animation: wx-roll 40s linear infinite;
+}
+
+.wx-pin-badge img {
+    width: 76%;
+    height: auto;
+    filter: drop-shadow(0 6px 0 rgba(141, 12, 27, 0.25));
+}
+
+.wx-town-pinned {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(150px, 26vh, 260px);
+    margin: 0;
+}
+
+/* ==========================================================================
+   Snowmen peeking in from the sides (desktop: they live in the margins)
+   ========================================================================== */
+.wx-peek {
+    position: absolute;
+    z-index: -1;
+    width: clamp(120px, 13vw, 190px);
+    pointer-events: none;
+    transition: transform 1s cubic-bezier(0.34, 1.4, 0.5, 1);
+    display: none;
+}
+
+.wx-peek-left {
+    left: 0;
+    transform: translateX(-110%) rotate(-30deg);
+    transform-origin: 0 100%;
+}
+
+.wx-peek-right {
+    right: 0;
+    transform: translateX(110%) rotate(30deg) scaleX(-1);
+    transform-origin: 100% 100%;
+}
+
+.wx-peek-left.is-in {
+    transform: translateX(-38%) rotate(14deg);
+}
+
+.wx-peek-right.is-in {
+    transform: translateX(38%) rotate(-14deg) scaleX(-1);
+}
+
+.wx-arm {
+    transform-origin: 150px 140px;
+    animation: wx-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes wx-wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-16deg); }
+}
+
+@media (min-width: 900px) {
+    .wx-peek { display: block; }
+}
+
+/* ==========================================================================
+   3D scroll reveals + tilt
+   ========================================================================== */
+.wx-reveal {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 46px, -90px) rotateX(16deg);
+    transform-origin: 50% 100%;
+    transition:
+        opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wx-d, 0ms),
+        transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wx-d, 0ms),
+        box-shadow 0.25s;
+}
+
+.wx-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+.wx-tilt {
+    position: relative;
+    transition: transform 0.12s ease-out, box-shadow 0.25s !important;
+    will-change: transform;
+}
+
+.wx-tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.35), transparent 55%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   home.html + fin-de-semana.html (link-in-bio layout)
+   ========================================================================== */
+.logo {
+    filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.18)) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.35));
+}
+
+.brand-sub {
+    font-family: var(--font-display);
+    color: var(--wx-ice);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.col > .lang-toggle {
+    margin-bottom: -1.4rem;
+}
+
+.links > .card {
+    min-height: 3.8rem;
+    border-radius: 18px;
+    font-family: var(--font-body);
+    color: var(--text);
+}
+
+.links > .card:not(.card--menu):not(.card--call):hover {
+    background: #fff;
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.8), 0 22px 36px rgba(3, 22, 28, 0.4);
+}
+
+.links > .card .card-icon {
+    color: var(--wx-ink);
+}
+
+.links > .card--menu {
+    background: linear-gradient(180deg, #ffffff, #eaf6fa);
+    color: var(--wx-crimson);
+}
+
+.links > .card--menu:hover {
+    background: #fff;
+}
+
+.card--menu .card-icon {
+    background: var(--wx-red) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+}
+
+.links > .card--call {
+    background: linear-gradient(180deg, #e2263a, #b3132a);
+    color: #fff;
+    box-shadow: 0 6px 0 #7a0a18, 0 16px 32px rgba(3, 22, 28, 0.32);
+}
+
+.links > .card--call:hover {
+    background: linear-gradient(180deg, #ef3045, #c4182d);
+    box-shadow: 0 6px 0 #7a0a18, 0 22px 36px rgba(3, 22, 28, 0.4);
+}
+
+.card--call .card-icon {
+    color: #fff !important;
+}
+
+.card-arrow {
+    color: var(--muted);
+}
+
+.section-title {
+    font-family: var(--font-display) !important;
+    font-weight: 400 !important;
+    color: #fff !important;
+    text-shadow: var(--wx-extrude-sm);
+}
+
+.dishes .dish {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(214, 240, 248, 0.2);
+}
+
+.dishes .dish i,
+.day-row i {
+    color: var(--wx-red);
+}
+
+.dishes .dish i {
+    color: #fff;
+}
+
+.day-name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--wx-crimson);
+}
+
+.tag {
+    background: #eaf6fa;
+    border-color: rgba(11, 47, 58, 0.12);
+    color: var(--wx-ink);
+}
+
+.legal-links,
+.legal-links a,
+.copyright {
+    color: var(--muted);
+}
+
+/* ==========================================================================
+   Welcome intro (index.html): crimson night, moon, pines, snow
+   ========================================================================== */
+.intro {
+    background:
+        radial-gradient(14rem 14rem at 84% 16%, #ffffff 0 34%, rgba(255, 255, 255, 0.18) 36%, transparent 62%),
+        radial-gradient(60rem 40rem at 50% 40%, #a22532, transparent 70%),
+        var(--wx-crimson);
+}
+
+.intro::before {
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, transparent);
+}
+
+.intro-lights li {
+    background: #ff5a5f;
+    box-shadow: 0 0 10px 3px rgba(255, 90, 95, 0.6);
+}
+
+.intro-lights li:nth-child(3n + 2) {
+    background: #5fd38d;
+    box-shadow: 0 0 10px 3px rgba(95, 211, 141, 0.6);
+}
+
+.intro-lights li:nth-child(3n) {
+    background: #ffd36b;
+    box-shadow: 0 0 10px 3px rgba(255, 211, 107, 0.6);
+}
+
+.intro-table {
+    filter: none;
+}
+
+.intro-title {
+    color: #fff;
+}
+
+.intro-title span {
+    text-shadow:
+        0 1px 0 #e3f5fa, 0 2px 0 #cdeef7, 0 3px 0 #b6e5f3, 0 4px 0 #a6dff0,
+        0 5px 0 #96d3e8, 0 6px 0 #86c6dd, 0 7px 0 #75b8d1, 0 8px 0 #64a9c3,
+        0 9px 0 #5399b4, 0 10px 0 #4389a4,
+        0 12px 4px rgba(0, 0, 0, 0.4),
+        0 22px 30px rgba(0, 0, 0, 0.5);
+}
+
+.intro-sub {
+    text-shadow:
+        0 1px 0 #ffd0d5, 0 2px 0 #ef3a4c, 0 3px 0 #d92639, 0 4px 0 #c4182d,
+        0 5px 0 #a81326, 0 6px 0 #8d0c1b, 0 7px 0 #6e0a16,
+        0 8px 3px rgba(0, 0, 0, 0.45), 0 16px 22px rgba(0, 0, 0, 0.55);
+}
+
+.intro-sub::before,
+.intro-sub::after {
+    background: #fff;
+    box-shadow: 0 3px 0 var(--wx-ice), 0 6px 8px rgba(0, 0, 0, 0.4);
+}
+
+.intro-signoff {
+    border-top-color: rgba(255, 255, 255, 0.45);
+}
+
+.intro-holiday {
+    color: var(--wx-ice);
+    text-shadow: 0 1px 0 #7fc3da, 0 2px 0 #4f93ab, 0 3px 0 #2c6577, 0 5px 2px rgba(0, 0, 0, 0.4), 0 10px 16px rgba(0, 0, 0, 0.5);
+}
+
+.intro-brand {
+    color: #ffe3e6;
+}
+
+/* ==========================================================================
+   Reduced motion: scenery stays, motion goes
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .wx-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .wx-pin { height: auto; }
+    .wx-pin-stage { position: relative; height: 80vh; }
+    .wx-peek-left { transform: translateX(-38%) rotate(14deg); }
+    .wx-peek-right { transform: translateX(38%) rotate(-14deg) scaleX(-1); }
+}
