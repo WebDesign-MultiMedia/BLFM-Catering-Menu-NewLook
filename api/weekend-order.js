@@ -11,7 +11,7 @@
 //   SHEETDB_PASS    optional  SheetDB Basic Auth password
 //
 // The tab's row 1 must have exactly these headers:
-//   Fecha | Pedido | Enviado | Dia | Servicio | Platillos | Direccion | Nombre | Notas | Idioma | Estado
+//   Fecha | Pedido | Enviado | Dia | Servicio | Pago | Platillos | Direccion | Nombre | Notas | Idioma | Estado
 //
 // The page posts JSON as text/plain (no CORS preflight) with keepalive, so it
 // still arrives while WhatsApp or the messages app opens. Nothing from the
@@ -110,6 +110,7 @@ module.exports = async function handler(req, res) {
     Enviado: data.channel === 'sms' ? 'Texto' : 'WhatsApp',
     Dia: DAYS[data.day] || DAYS.sat,
     Servicio: delivery ? 'Entrega a domicilio' : 'Para llevar',
+    Pago: ['cash', 'zelle', 'card'].includes(data.pay) ? { cash: 'Efectivo', zelle: 'Zelle', card: 'Tarjeta' }[data.pay] : '',
     Platillos: items.join('\n'),
     Direccion: delivery ? cell(data.address, 200) : '',
     Nombre: cell(data.name, 80),

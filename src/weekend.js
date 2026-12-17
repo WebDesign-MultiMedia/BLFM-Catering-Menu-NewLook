@@ -48,6 +48,8 @@
       day: 'Día',
       service: 'Servicio',
       pickup: 'Para llevar', delivery: 'Entrega a domicilio',
+      pay: '¿Cómo vas a pagar?',
+      pays: { cash: 'Efectivo', zelle: 'Zelle', card: 'Tarjeta' },
       address: 'Dirección de entrega',
       addressPh: 'Calle, número, apto.',
       name: 'Tu nombre',
@@ -62,7 +64,7 @@
       barGo: 'Ver y enviar',
       msgHello: '¡Hola Buffet Lucia\'s! 🎄 Quiero hacer un pedido de fin de semana:',
       msgOrder: 'Pedido #',
-      msgDay: 'Día', msgService: 'Servicio', msgAddress: 'Dirección', msgName: 'Nombre', msgNotes: 'Notas',
+      msgDay: 'Día', msgService: 'Servicio', msgPay: 'Pago', msgAddress: 'Dirección', msgName: 'Nombre', msgNotes: 'Notas',
       msgThanks: '¡Gracias!'
     },
     en: {
@@ -85,6 +87,8 @@
       day: 'Day',
       service: 'Service',
       pickup: 'Pickup', delivery: 'Delivery',
+      pay: 'How will you pay?',
+      pays: { cash: 'Cash', zelle: 'Zelle', card: 'Card' },
       address: 'Delivery address',
       addressPh: 'Street, number, apt.',
       name: 'Your name',
@@ -99,7 +103,7 @@
       barGo: 'Review & send',
       msgHello: 'Hi Buffet Lucia\'s! 🎄 I\'d like to place a weekend order:',
       msgOrder: 'Order #',
-      msgDay: 'Day', msgService: 'Service', msgAddress: 'Address', msgName: 'Name', msgNotes: 'Notes',
+      msgDay: 'Day', msgService: 'Service', msgPay: 'Payment', msgAddress: 'Address', msgName: 'Name', msgNotes: 'Notes',
       msgThanks: 'Thank you!'
     }
   };
@@ -125,7 +129,7 @@
   }
 
   // ---------- state ----------
-  var state = { lines: [], day: defaultDay(), service: 'pickup', address: '', name: '', notes: '' };
+  var state = { lines: [], day: defaultDay(), service: 'pickup', pay: '', address: '', name: '', notes: '' };
   var orderId = null; // short code in the message and the sheet row; new whenever the order changes
   var picks = {}; // per dish: { unit, qty } still being chosen on the card
 
@@ -138,6 +142,7 @@
       });
       if (DAYS[saved.day]) state.day = saved.day;
       if (saved.service === 'delivery') state.service = 'delivery';
+      if (['cash', 'zelle', 'card'].indexOf(saved.pay) !== -1) state.pay = saved.pay;
       state.address = String(saved.address || '').slice(0, 200);
       state.name = String(saved.name || '').slice(0, 80);
       state.notes = String(saved.notes || '').slice(0, 400);
@@ -218,6 +223,8 @@
       '<fieldset class="wk-field wk-days"><legend>' + esc(t('day')) + '</legend>' + radios('wk-day', dayItems, state.day) + '</fieldset>' +
       '<fieldset class="wk-field"><legend>' + esc(t('service')) + '</legend>' +
       radios('wk-service', [['pickup', esc(t('pickup'))], ['delivery', esc(t('delivery'))]], state.service) + '</fieldset>' +
+      '<fieldset class="wk-field"><legend>' + esc(t('pay')) + '</legend>' +
+      radios('wk-pay', ['cash', 'zelle', 'card'].map(function (k) { return [k, esc(t('pays')[k])]; }), state.pay) + '</fieldset>' +
       '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + '</span>' +
       '<input type="text" id="wk-address" autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
       '<label class="wk-input"><span>' + esc(t('name')) + '</span>' +
@@ -287,6 +294,7 @@
     rows.push('');
     rows.push(t('msgDay') + ': ' + d[L] + ' (' + d.addr + ')');
     rows.push(t('msgService') + ': ' + (state.service === 'delivery' ? t('delivery') : t('pickup')));
+    if (state.pay) rows.push(t('msgPay') + ': ' + t('pays')[state.pay]);
     if (state.service === 'delivery' && state.address.trim()) rows.push(t('msgAddress') + ': ' + state.address.trim());
     if (state.name.trim()) rows.push(t('msgName') + ': ' + state.name.trim());
     if (state.notes.trim()) rows.push(t('msgNotes') + ': ' + state.notes.trim());
@@ -332,7 +340,7 @@
     savedIds[id] = true;
     var body = JSON.stringify({
       order_id: id, channel: channel, lang: lang(), lines: state.lines,
-      day: state.day, service: state.service, address: state.address, name: state.name, notes: state.notes
+      day: state.day, service: state.service, pay: state.pay, address: state.address, name: state.name, notes: state.notes
     });
     try {
       fetch(ORDER_API, { method: 'POST', keepalive: true,
@@ -407,6 +415,8 @@
       updateCard(el.dataset.unit);
     } else if (el.name === 'wk-day') {
       state.day = el.value; save(); updateLinks();
+    } else if (el.name === 'wk-pay') {
+      state.pay = el.value; save(); updateLinks();
     } else if (el.name === 'wk-service') {
       state.service = el.value; save();
       document.getElementById('wk-address-wrap').hidden = el.value !== 'delivery';
