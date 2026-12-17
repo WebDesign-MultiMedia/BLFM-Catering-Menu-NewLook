@@ -39,6 +39,8 @@
   var T = {
     es: {
       intro: 'Elige lo que quieres, arma tu pedido y envíanoslo por WhatsApp o mensaje de texto.',
+      soonTitle: 'Pedidos en línea: ¡muy pronto!',
+      soonText: 'Estamos preparando esta página para que puedas ordenar desde aquí. Ya puedes ver el menú; por ahora, llámanos al (347) 686-2462 para hacer tu pedido.',
       favorite: 'Favorito',
       howMuch: '¿Cómo lo quieres?',
       units: { lb: 'Por libra', media: 'Media charola', entera: 'Charola entera', unit: 'Cantidad' },
@@ -91,6 +93,8 @@
     },
     en: {
       intro: 'Pick what you want, build your order and send it to us by WhatsApp or text message.',
+      soonTitle: 'Online orders: coming soon!',
+      soonText: 'We\'re getting this page ready so you can order right here. You can already browse the menu; for now, call us at (347) 686-2462 to place your order.',
       favorite: 'Favorite',
       howMuch: 'How would you like it?',
       units: { lb: 'By the pound', media: 'Half tray', entera: 'Whole tray', unit: 'Quantity' },
@@ -293,6 +297,12 @@
 
   function render() {
     root.innerHTML =
+      (ORDERS_OPEN ? '' :
+        '<div class="wk-soon-banner wx-snowy" role="status">' +
+        '<span class="wk-soon-icon" aria-hidden="true"><i class="fa-solid fa-person-digging"></i></span>' +
+        '<div><strong>' + esc(t('soonTitle')) + '</strong><p>' + esc(t('soonText')) + '</p>' +
+        '<a class="wk-soon-call" href="tel:+13476862462"><i class="fa-solid fa-phone" aria-hidden="true"></i> (347) 686-2462</a></div>' +
+        '</div>') +
       '<p class="wk-intro">' + esc(t('intro')) + '</p>' +
       '<div class="wk-dishes">' + DISHES.map(cardHtml).join('') + '</div>' +
       '<div id="wk-order-slot">' + orderHtml() + '</div>';

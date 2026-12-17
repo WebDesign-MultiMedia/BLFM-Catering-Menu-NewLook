@@ -565,3 +565,58 @@
     line-height: 1.4;
     text-align: center;
 }
+
+/* ---------- "coming soon" banner (while ORDERS_OPEN is false) ---------- */
+.wk-soon-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius, 22px);
+    background: #fff8e1;
+    border: 2px dashed #e0a100;
+    color: var(--wx-ink, #0b2f3a);
+    text-align: left;
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.55), 0 16px 32px rgba(3, 22, 28, 0.32);
+}
+
+.wk-soon-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: #f2c14e;
+    color: #5a3b00;
+    font-size: 1.15rem;
+}
+
+.wk-soon-banner strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.12rem;
+    line-height: 1.2;
+    color: var(--wx-crimson, #8d0c1b);
+}
+
+.wk-soon-banner p {
+    margin: 0.3rem 0 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.wk-soon-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: var(--wx-red, #c4182d);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    text-decoration: none;
+    box-shadow: 0 3px 0 #7a0a18;
+}
