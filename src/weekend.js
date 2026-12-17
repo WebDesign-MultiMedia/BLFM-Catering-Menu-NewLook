@@ -22,7 +22,7 @@
   // Work in progress: while false, customers can build an order but the send
   // buttons (WhatsApp, text, card payment link) are locked and nothing is
   // sent or saved. Set to true when weekend orders open.
-  var ORDERS_OPEN = false;
+  var ORDERS_OPEN = true;
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
   var DISHES = [
