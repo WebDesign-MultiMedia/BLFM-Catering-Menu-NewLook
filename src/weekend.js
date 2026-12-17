@@ -23,6 +23,9 @@
   // buttons (WhatsApp, text, card payment link) are locked and nothing is
   // sent or saved. Set to true when weekend orders open.
   var ORDERS_OPEN = true;
+  // Payment choices shown to customers. Card is hidden until the POS has
+  // weekend prices (planned for January 2027); add 'card' back then.
+  var PAY_OPTIONS = ['cash', 'zelle'];
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
   var DISHES = [
@@ -186,7 +189,7 @@
       });
       if (DAYS[saved.day]) state.day = saved.day;
       if (saved.service === 'delivery') state.service = 'delivery';
-      if (['cash', 'zelle', 'card'].indexOf(saved.pay) !== -1) state.pay = saved.pay;
+      if (PAY_OPTIONS.indexOf(saved.pay) !== -1) state.pay = saved.pay;
       state.address = String(saved.address || '').slice(0, 200);
       state.name = String(saved.name || '').slice(0, 80);
       state.phone = String(saved.phone || '').slice(0, 20);
@@ -269,7 +272,7 @@
       '<fieldset class="wk-field"><legend>' + esc(t('service')) + '</legend>' +
       radios('wk-service', [['pickup', esc(t('pickup'))], ['delivery', esc(t('delivery'))]], state.service) + '</fieldset>' +
       '<fieldset class="wk-field"><legend>' + esc(t('pay')) + '</legend>' +
-      radios('wk-pay', ['cash', 'zelle', 'card'].map(function (k) { return [k, esc(t('pays')[k])]; }), state.pay) + '</fieldset>' +
+      radios('wk-pay', PAY_OPTIONS.map(function (k) { return [k, esc(t('pays')[k])]; }), state.pay) + '</fieldset>' +
       '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + '</span>' +
       '<input type="text" id="wk-address" autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
       '<label class="wk-input"><span>' + esc(t('name')) + '</span>' +
