@@ -19,6 +19,10 @@
   // SheetDB (api/weekend-order.js; the SheetDB ID stays secret on Vercel).
   // Empty = orders aren't saved (sending still works).
   var ORDER_API = 'https://blfm-weekend-orders.vercel.app/api/weekend-order';
+  // Work in progress: while false, customers can build an order but the send
+  // buttons (WhatsApp, text, card payment link) are locked and nothing is
+  // sent or saved. Set to true when weekend orders open.
+  var ORDERS_OPEN = false;
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
   var DISHES = [
@@ -65,6 +69,7 @@
       sendSms: 'Enviar por texto',
       sendHint: 'Se abre WhatsApp o tu app de mensajes con el pedido escrito. Te confirmamos precio y hora.',
       needItems: 'Agrega al menos un platillo para enviar tu pedido.',
+      ordersSoon: 'Muy pronto podrás enviar tu pedido desde aquí. Por ahora, llámanos al (347) 686-2462.',
       bar: function (n) { return 'Tu pedido · ' + n; },
       barGo: 'Ver y enviar',
       phone: 'Tu teléfono',
@@ -116,6 +121,7 @@
       sendSms: 'Send by text',
       sendHint: 'WhatsApp or your messages app opens with the order written out. We\'ll confirm price and time.',
       needItems: 'Add at least one dish to send your order.',
+      ordersSoon: 'Soon you\'ll be able to send your order from here. For now, call us at (347) 686-2462.',
       bar: function (n) { return 'Your order · ' + n; },
       barGo: 'Review & send',
       phone: 'Your phone',
@@ -366,6 +372,25 @@
     var hint = document.getElementById('wk-hint');
     if (hint) hint.textContent = has ? t('sendHint') : t('needItems');
     updateCardPay(has);
+    if (!ORDERS_OPEN) lockSending();
+  }
+
+  // Orders not open yet: grey out every send button and say so.
+  function lockSending() {
+    ['wk-wa', 'wk-sms'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (!a) return;
+      a.removeAttribute('href');
+      a.classList.add('is-off');
+      a.setAttribute('aria-disabled', 'true');
+      a.setAttribute('role', 'link');
+    });
+    var get = document.getElementById('wk-getlink');
+    if (get) { get.disabled = true; get.classList.add('is-off'); }
+    var hint = document.getElementById('wk-hint');
+    if (hint) hint.textContent = t('ordersSoon');
+    var cardMsg = document.getElementById('wk-cardpay-msg');
+    if (cardMsg) cardMsg.textContent = t('ordersSoon');
   }
 
   // ---------- paying by card ----------
@@ -408,6 +433,7 @@
   }
 
   function getPayLink() {
+    if (!ORDERS_OPEN) return;
     if (!count() || payBusy) return;
     if (!phoneDigits()) {
       document.getElementById('wk-cardpay-msg').textContent = t('needPhone');
@@ -460,6 +486,7 @@
   }
 
   function saveToSheet(channel) {
+    if (!ORDERS_OPEN) return;
     if (!ORDER_API || !count() || savedIds[orderId]) return;
     var id = orderId;
     savedIds[id] = true;
@@ -519,6 +546,8 @@
       state.lines.splice(Number(b.dataset.remove), 1);
       save();
       renderOrder();
+    } else if (!ORDERS_OPEN && (b.id === 'wk-getlink' || b.id === 'wk-wa' || b.id === 'wk-sms')) {
+      e.preventDefault(); // orders aren't open yet
     } else if (b.id === 'wk-getlink') {
       getPayLink();
     } else if (b.id === 'wk-wa' || b.id === 'wk-sms') {
