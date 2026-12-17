@@ -9,15 +9,26 @@
 //   SHEETDB_TAB     optional  sheet tab name, default "Pedidos"
 //   SHEETDB_USER    optional  SheetDB Basic Auth user, if the API uses it
 //   SHEETDB_PASS    optional  SheetDB Basic Auth password
+//   POS_BASE_URL         } optional, for card orders: the POS app's address
+//   WEEKEND_LINK_SECRET  } (e.g. https://pos-invoice-manager.vercel.app) and
+//                          the secret shared with it. With both set, a card
+//                          order is also made into a priced POS order and the
+//                          customer gets their own invoice + pay-by-card link.
+//                          The POS sets the prices; until it has them (or if
+//                          it can't be reached) the order is still saved and
+//                          the page says the link will be sent.
 //
 // The tab's row 1 must have exactly these headers:
-//   Fecha | Pedido | Enviado | Dia | Servicio | Pago | Platillos | Direccion | Nombre | Notas | Idioma | Estado
+//   Fecha | Pedido | Enviado | Dia | Servicio | Pago | Platillos | Direccion | Nombre | Notas | Idioma | Estado | Telefono
+// (Telefono is only filled for card orders, where the page asks for a phone.)
 //
 // The page posts JSON as text/plain (no CORS preflight) with keepalive, so it
 // still arrives while WhatsApp or the messages app opens. Nothing from the
 // browser is written as-is: dishes and sizes are rebuilt from fixed lists
 // here, and free text is trimmed and kept from running as a formula.
 // A row means the customer pressed send, not that the message went out.
+
+const crypto = require('node:crypto');
 
 const ALLOWED_ORIGINS = [
   'https://buffetluciasfiestamexicana.com',
@@ -56,6 +67,46 @@ function cell(value, max) {
     .trim()
     .slice(0, max);
   return /^[=+\-@]/.test(s) ? `'${s}` : s;
+}
+
+// A US phone as 347-555-0100, or '' if it isn't one. No leading +
+// (Sheets would read it as a formula).
+function usPhone(value) {
+  var digits = String(value ?? '').replace(/\D/g, '');
+  if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
+  if (digits.length !== 10) return '';
+  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+}
+
+// Card orders: ask the POS (server to server, signed with the shared
+// secret) to make this weekend order a priced order and send back the
+// customer's pay link. Never throws; null when there's no link yet.
+async function posPayLink(pedido, fecha) {
+  const base = String(process.env.POS_BASE_URL || '').trim().replace(/\/+$/, '');
+  const secret = process.env.WEEKEND_LINK_SECRET;
+  if (!base || !secret || !pedido) return null;
+  const ts = Math.floor(Date.now() / 1000);
+  const payload = JSON.stringify({ pedido, fecha });
+  const sig = crypto.createHmac('sha256', secret).update(`${ts}.${payload}`).digest('hex');
+  try {
+    const r = await fetch(`${base}/api/sheets`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'weekendCheckout', ts, payload, sig }),
+      signal: AbortSignal.timeout(9000),
+    });
+    const body = await r.json().catch(() => null);
+    if (!r.ok) {
+      // 409 no_prices just means the owner hasn't set prices yet.
+      if (body?.code !== 'no_prices') console.error('weekend-order: POS returned', r.status, body?.code || body?.error || '');
+      return null;
+    }
+    const ok = (u) => typeof u === 'string' && u.startsWith(`${base}/`);
+    return ok(body?.payUrl) && ok(body?.invoiceUrl) ? { payUrl: body.payUrl, invoiceUrl: body.invoiceUrl } : null;
+  } catch (err) {
+    console.error('weekend-order: POS request failed', err?.name || err);
+    return null;
+  }
 }
 
 function nowNewYork() {
@@ -104,10 +155,13 @@ module.exports = async function handler(req, res) {
   if (!SHEETDB_ID) return res.status(503).json({ ok: false, error: 'Sheet not configured' });
 
   const delivery = data.service === 'delivery';
+  const card = data.pay === 'card';
+  const phone = usPhone(data.phone);
+  if (card && !phone) return res.status(400).json({ ok: false, error: 'Phone needed' });
   const row = {
     Fecha: nowNewYork(),
     Pedido: /^[A-Z0-9]{4,8}$/.test(data.order_id) ? data.order_id : '',
-    Enviado: data.channel === 'sms' ? 'Texto' : 'WhatsApp',
+    Enviado: data.channel === 'sms' ? 'Texto' : data.channel === 'web' ? 'Web' : 'WhatsApp',
     Dia: DAYS[data.day] || DAYS.sat,
     Servicio: delivery ? 'Entrega a domicilio' : 'Para llevar',
     Pago: ['cash', 'zelle', 'card'].includes(data.pay) ? { cash: 'Efectivo', zelle: 'Zelle', card: 'Tarjeta' }[data.pay] : '',
@@ -118,6 +172,9 @@ module.exports = async function handler(req, res) {
     Idioma: data.lang === 'en' ? 'EN' : 'ES',
     Estado: 'Nuevo',
   };
+  // Only card orders send a phone, so a sheet without the Telefono column
+  // keeps working for cash and Zelle orders.
+  if (card) row.Telefono = phone;
 
   const headers = { 'Content-Type': 'application/json' };
   if (SHEETDB_USER && SHEETDB_PASS) {
@@ -140,5 +197,6 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({ ok: false, error: 'Could not save' });
   }
 
-  return res.status(200).json({ ok: true, order: row.Pedido });
+  const pay = card ? await posPayLink(row.Pedido, row.Fecha) : null;
+  return res.status(200).json({ ok: true, order: row.Pedido, pay });
 }

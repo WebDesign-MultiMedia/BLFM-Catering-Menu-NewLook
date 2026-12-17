@@ -4,6 +4,11 @@
 // and send the order as a WhatsApp or text message. While building, the
 // order lives in this browser (localStorage). When they press send, a copy
 // is also saved as a row in the owner's Google Sheet (api/weekend-order.js → SheetDB).
+// Paying by card: the page also asks for a phone, and instead of sending
+// right away the customer taps "Get my payment link". The order is saved
+// and, once the restaurant has set its prices, comes back with the
+// customer's own invoice + pay-by-card link (made by the POS app). The link
+// then also goes in the WhatsApp / text message.
 (function () {
   'use strict';
 
@@ -62,8 +67,20 @@
       needItems: 'Agrega al menos un platillo para enviar tu pedido.',
       bar: function (n) { return 'Tu pedido · ' + n; },
       barGo: 'Ver y enviar',
+      phone: 'Tu teléfono',
+      phonePh: 'Para mandarte tu factura',
+      getLink: 'Obtener mi enlace de pago',
+      getting: 'Guardando tu pedido…',
+      cardHint: 'Guarda tu pedido para recibir tu enlace para pagar con tarjeta.',
+      needPhone: 'Escribe tu teléfono (10 dígitos) para pagar con tarjeta.',
+      payNow: 'Pagar con tarjeta',
+      viewInvoice: 'Ver mi factura',
+      linkReady: function (id) { return '¡Listo! Pedido #' + id + ' guardado. Ve tu factura y paga con tarjeta. Mándanos también el pedido por WhatsApp o texto.'; },
+      linkLater: function (id) { return 'Pedido #' + id + ' guardado. Te mandamos el enlace para pagar con tarjeta. Mándanos el pedido por WhatsApp o texto.'; },
+      saveFailed: 'No se pudo guardar ahora. Mándanos el pedido por WhatsApp o texto y te mandamos el enlace de pago.',
       msgHello: '¡Hola Buffet Lucia\'s! 🎄 Quiero hacer un pedido de fin de semana:',
       msgOrder: 'Pedido #',
+      msgPhone: 'Teléfono', msgPayLink: 'Mi factura y pago con tarjeta',
       msgDay: 'Día', msgService: 'Servicio', msgPay: 'Pago', msgAddress: 'Dirección', msgName: 'Nombre', msgNotes: 'Notas',
       msgThanks: '¡Gracias!'
     },
@@ -101,8 +118,20 @@
       needItems: 'Add at least one dish to send your order.',
       bar: function (n) { return 'Your order · ' + n; },
       barGo: 'Review & send',
+      phone: 'Your phone',
+      phonePh: 'So we can send your invoice',
+      getLink: 'Get my payment link',
+      getting: 'Saving your order…',
+      cardHint: 'Save your order to get your link to pay by card.',
+      needPhone: 'Type your phone (10 digits) to pay by card.',
+      payNow: 'Pay by card',
+      viewInvoice: 'See my invoice',
+      linkReady: function (id) { return 'Done! Order #' + id + ' is saved. See your invoice and pay by card. Please also send us the order by WhatsApp or text.'; },
+      linkLater: function (id) { return 'Order #' + id + ' is saved. We\'ll send you the link to pay by card. Please send us the order by WhatsApp or text.'; },
+      saveFailed: 'We couldn\'t save it right now. Send us the order by WhatsApp or text and we\'ll send you the payment link.',
       msgHello: 'Hi Buffet Lucia\'s! 🎄 I\'d like to place a weekend order:',
       msgOrder: 'Order #',
+      msgPhone: 'Phone', msgPayLink: 'My invoice & card payment',
       msgDay: 'Day', msgService: 'Service', msgPay: 'Payment', msgAddress: 'Address', msgName: 'Name', msgNotes: 'Notes',
       msgThanks: 'Thank you!'
     }
@@ -129,9 +158,14 @@
   }
 
   // ---------- state ----------
-  var state = { lines: [], day: defaultDay(), service: 'pickup', pay: '', address: '', name: '', notes: '' };
+  var state = { lines: [], day: defaultDay(), service: 'pickup', pay: '', address: '', name: '', phone: '', notes: '' };
   var orderId = null; // short code in the message and the sheet row; new whenever the order changes
   var picks = {}; // per dish: { unit, qty } still being chosen on the card
+  // Card orders: the answer for the order # it was asked for
+  // ({ id, payUrl, invoiceUrl } or { id, later } or { id, failed }), and
+  // whether it's being asked for right now.
+  var payResult = null;
+  var payBusy = false;
 
   try {
     var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
@@ -145,6 +179,7 @@
       if (['cash', 'zelle', 'card'].indexOf(saved.pay) !== -1) state.pay = saved.pay;
       state.address = String(saved.address || '').slice(0, 200);
       state.name = String(saved.name || '').slice(0, 80);
+      state.phone = String(saved.phone || '').slice(0, 20);
       state.notes = String(saved.notes || '').slice(0, 400);
     }
   } catch (e) { /* storage blocked or bad data: start fresh */ }
@@ -229,9 +264,18 @@
       '<input type="text" id="wk-address" autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
       '<label class="wk-input"><span>' + esc(t('name')) + '</span>' +
       '<input type="text" id="wk-name" autocomplete="name" maxlength="80" placeholder="' + esc(t('namePh')) + '" value="' + esc(state.name) + '"></label>' +
+      '<label class="wk-input" id="wk-phone-wrap"' + (state.pay === 'card' ? '' : ' hidden') + '><span>' + esc(t('phone')) + '</span>' +
+      '<input type="tel" id="wk-phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="' + esc(t('phonePh')) + '" value="' + esc(state.phone) + '"></label>' +
       '<label class="wk-input"><span>' + esc(t('notes')) + '</span>' +
       '<textarea id="wk-notes" rows="2" maxlength="400" placeholder="' + esc(t('notesPh')) + '">' + esc(state.notes) + '</textarea></label>' +
-      '<div class="wk-send">' +
+      '<div class="wk-cardpay" id="wk-cardpay" hidden>' +
+      '<button type="button" class="wk-btn wk-btn--pay" id="wk-getlink"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> ' + esc(t('getLink')) + '</button>' +
+      '<p class="wk-cardpay-msg" id="wk-cardpay-msg" role="status"></p>' +
+      '<div class="wk-cardpay-links">' +
+      '<a class="wk-btn wk-btn--pay" id="wk-paynow" target="_blank" rel="noopener" hidden><i class="fa-solid fa-credit-card" aria-hidden="true"></i> ' + esc(t('payNow')) + '</a>' +
+      '<a class="wk-btn wk-btn--invoice" id="wk-invoice" target="_blank" rel="noopener" hidden><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> ' + esc(t('viewInvoice')) + '</a>' +
+      '</div></div>' +
+      '<div class="wk-send" id="wk-send">' +
       '<a class="wk-btn wk-btn--wa" id="wk-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ' + esc(t('sendWa')) + '</a>' +
       '<a class="wk-btn wk-btn--sms" id="wk-sms"><i class="fa-solid fa-comment-sms" aria-hidden="true"></i> ' + esc(t('sendSms')) + '</a>' +
       '</div>' +
@@ -297,6 +341,9 @@
     if (state.pay) rows.push(t('msgPay') + ': ' + t('pays')[state.pay]);
     if (state.service === 'delivery' && state.address.trim()) rows.push(t('msgAddress') + ': ' + state.address.trim());
     if (state.name.trim()) rows.push(t('msgName') + ': ' + state.name.trim());
+    if (state.pay === 'card' && state.phone.trim()) rows.push(t('msgPhone') + ': ' + state.phone.trim());
+    var paid = currentPay();
+    if (paid && paid.invoiceUrl) rows.push(t('msgPayLink') + ': ' + paid.invoiceUrl);
     if (state.notes.trim()) rows.push(t('msgNotes') + ': ' + state.notes.trim());
     rows.push('');
     rows.push(t('msgThanks'));
@@ -318,6 +365,76 @@
     });
     var hint = document.getElementById('wk-hint');
     if (hint) hint.textContent = has ? t('sendHint') : t('needItems');
+    updateCardPay(has);
+  }
+
+  // ---------- paying by card ----------
+  function phoneDigits() {
+    var d = state.phone.replace(/\D/g, '');
+    if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    return d.length === 10 ? d : '';
+  }
+
+  // The answer for this exact order (a changed order needs a new link).
+  function currentPay() {
+    return payResult && payResult.id === orderId ? payResult : null;
+  }
+
+  function updateCardPay(has) {
+    var box = document.getElementById('wk-cardpay');
+    if (!box) return;
+    var card = state.pay === 'card';
+    var result = currentPay();
+    var phoneWrap = document.getElementById('wk-phone-wrap');
+    if (phoneWrap) phoneWrap.hidden = !card;
+    box.hidden = !card || !has;
+    // Card orders get their link first; the message buttons come after.
+    document.getElementById('wk-send').hidden = card && has && !result;
+    var get = document.getElementById('wk-getlink');
+    get.hidden = Boolean(result);
+    get.disabled = payBusy;
+    var payNow = document.getElementById('wk-paynow');
+    var invoice = document.getElementById('wk-invoice');
+    payNow.hidden = !(result && result.payUrl);
+    invoice.hidden = !(result && result.invoiceUrl);
+    if (result && result.payUrl) payNow.href = result.payUrl;
+    if (result && result.invoiceUrl) invoice.href = result.invoiceUrl;
+    var msg = document.getElementById('wk-cardpay-msg');
+    msg.textContent = payBusy ? t('getting')
+      : !result ? t('cardHint')
+      : result.failed ? t('saveFailed')
+      : result.payUrl ? t('linkReady')(result.id)
+      : t('linkLater')(result.id);
+  }
+
+  function getPayLink() {
+    if (!count() || payBusy) return;
+    if (!phoneDigits()) {
+      document.getElementById('wk-cardpay-msg').textContent = t('needPhone');
+      var input = document.getElementById('wk-phone');
+      if (input) input.focus();
+      return;
+    }
+    if (!orderId) orderId = newOrderId();
+    var id = orderId;
+    if (!ORDER_API) { payResult = { id: id, failed: true }; updateLinks(); return; }
+    payBusy = true;
+    updateCardPay(true);
+    function done(result) {
+      payBusy = false;
+      if (orderId !== id) return; // the order changed meanwhile
+      payResult = result;
+      if (!result.failed) savedIds[id] = true;
+      updateLinks();
+    }
+    fetch(ORDER_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: orderBody(id, 'web') })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (b) { return { ok: r.ok, b: b }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.b || !x.b.ok) return done({ id: id, failed: true });
+        var pay = x.b.pay;
+        done(pay && pay.payUrl ? { id: id, payUrl: pay.payUrl, invoiceUrl: pay.invoiceUrl } : { id: id, later: true });
+      })
+      .catch(function () { done({ id: id, failed: true }); });
   }
 
   // 4 letters/digits without look-alikes (0/O, 1/I/L)
@@ -334,14 +451,19 @@
   // (same order #) saves it once.
   var savedIds = {};
 
+  function orderBody(id, channel) {
+    return JSON.stringify({
+      order_id: id, channel: channel, lang: lang(), lines: state.lines,
+      day: state.day, service: state.service, pay: state.pay, address: state.address, name: state.name,
+      phone: state.pay === 'card' ? state.phone : '', notes: state.notes
+    });
+  }
+
   function saveToSheet(channel) {
     if (!ORDER_API || !count() || savedIds[orderId]) return;
     var id = orderId;
     savedIds[id] = true;
-    var body = JSON.stringify({
-      order_id: id, channel: channel, lang: lang(), lines: state.lines,
-      day: state.day, service: state.service, pay: state.pay, address: state.address, name: state.name, notes: state.notes
-    });
+    var body = orderBody(id, channel);
     try {
       fetch(ORDER_API, { method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
@@ -397,6 +519,8 @@
       state.lines.splice(Number(b.dataset.remove), 1);
       save();
       renderOrder();
+    } else if (b.id === 'wk-getlink') {
+      getPayLink();
     } else if (b.id === 'wk-wa' || b.id === 'wk-sms') {
       if (!count()) {
         e.preventDefault();
@@ -428,6 +552,7 @@
     var id = e.target.id;
     if (id === 'wk-address') state.address = e.target.value;
     else if (id === 'wk-name') state.name = e.target.value;
+    else if (id === 'wk-phone') state.phone = e.target.value;
     else if (id === 'wk-notes') state.notes = e.target.value;
     else return;
     save();
