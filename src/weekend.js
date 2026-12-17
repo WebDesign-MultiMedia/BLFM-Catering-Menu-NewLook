@@ -13,7 +13,7 @@
   // Vercel function that saves each sent order to the Google Sheet via
   // SheetDB (api/weekend-order.js; the SheetDB ID stays secret on Vercel).
   // Empty = orders aren't saved (sending still works).
-  var ORDER_API = 'https://blfm-weekend-orders-dev-vibes.vercel.app/api/weekend-order';
+  var ORDER_API = 'https://blfm-weekend-orders.vercel.app/api/weekend-order';
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
   var DISHES = [

@@ -95,7 +95,12 @@ module.exports = async function handler(req, res) {
     .map((l) => `${DISHES[l.id]}: ${UNITS[l.unit](l.qty)}`);
   if (items.length === 0) return res.status(400).json({ ok: false, error: 'Empty order' });
 
-  const { SHEETDB_ID, SHEETDB_TAB = 'Pedidos', SHEETDB_USER, SHEETDB_PASS } = process.env;
+  const { SHEETDB_TAB = 'Pedidos', SHEETDB_USER, SHEETDB_PASS } = process.env;
+  // Accept the bare ID or the whole "https://sheetdb.io/api/v1/<ID>" URL.
+  const SHEETDB_ID = String(process.env.SHEETDB_ID || '')
+    .trim()
+    .replace(/^.*sheetdb\.io\/api\/v1\//i, '')
+    .replace(/[/?#].*$/, '');
   if (!SHEETDB_ID) return res.status(503).json({ ok: false, error: 'Sheet not configured' });
 
   const delivery = data.service === 'delivery';
@@ -120,11 +125,13 @@ module.exports = async function handler(req, res) {
 
   try {
     const r = await fetch(
-      `https://sheetdb.io/api/v1/${encodeURIComponent(SHEETDB_ID)}?sheet=${encodeURIComponent(SHEETDB_TAB)}`,
+      `https://sheetdb.io/api/v1/${encodeURIComponent(SHEETDB_ID)}?sheet=${encodeURIComponent(SHEETDB_TAB.trim())}`,
       { method: 'POST', headers, body: JSON.stringify({ data: [row] }) }
     );
     if (!r.ok) {
-      console.error('weekend-order: SheetDB returned', r.status);
+      // SheetDB's own error text (e.g. a missing tab or permission), never the ID
+      const detail = (await r.text().catch(() => '')).slice(0, 300);
+      console.error('weekend-order: SheetDB returned', r.status, detail);
       return res.status(502).json({ ok: false, error: 'Could not save' });
     }
   } catch (err) {
