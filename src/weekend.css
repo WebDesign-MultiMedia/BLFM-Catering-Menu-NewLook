@@ -1,0 +1,517 @@
+/* ==========================================================================
+   Weekend order builder (fin-de-semana.html, rendered by src/weekend.js).
+   White "snow" cards on the winter night; .wx-snowy (src/winter.css)
+   flips the tokens to ink-on-white inside them.
+   ========================================================================== */
+
+#wk-builder {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.wk-intro {
+    margin: -0.25rem 0 0.25rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.wk-dishes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ---------- dish cards ---------- */
+.wk-dish {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 0.9rem;
+    padding: 0.75rem;
+    border-radius: var(--radius, 22px);
+    background: var(--surface, #fff);
+    color: var(--text);
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.55), 0 16px 32px rgba(3, 22, 28, 0.32);
+    text-align: left;
+}
+
+.wk-photo {
+    width: 112px;
+    height: 100%;
+    min-height: 132px;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #e4f2f7;
+}
+
+.wk-photo--icon {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 45%, rgba(196, 24, 45, 0.14), transparent 70%), #eaf6fa;
+}
+
+.wk-photo--icon svg {
+    width: 62px;
+    height: 62px;
+}
+
+.wk-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.wk-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.15;
+    color: var(--wx-crimson, #8d0c1b);
+}
+
+.wk-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--wx-green, #2f8a4f);
+    color: #fff;
+    font-family: var(--font-body, system-ui);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    vertical-align: 3px;
+}
+
+.wk-soon {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* chips (unit, day, service) */
+.wk-opts,
+.wk-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.wk-opts legend,
+.wk-field legend {
+    padding: 0;
+    margin-bottom: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.wk-chip {
+    position: relative;
+    cursor: pointer;
+}
+
+.wk-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.wk-chip span {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.42rem 0.8rem;
+    border: 2px solid rgba(11, 47, 58, 0.14);
+    border-radius: 999px;
+    background: #f2f9fb;
+    color: var(--wx-ink, #0b2f3a);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.15;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.wk-chip span small {
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.wk-chip:hover span {
+    border-color: var(--wx-red, #c4182d);
+}
+
+.wk-chip input:checked + span {
+    background: var(--wx-red, #c4182d);
+    border-color: var(--wx-red, #c4182d);
+    color: #fff;
+    box-shadow: 0 3px 0 #8d0c1b;
+    transform: translateY(-1px);
+}
+
+.wk-chip input:focus-visible + span {
+    outline: 3px solid rgba(196, 24, 45, 0.45);
+    outline-offset: 2px;
+}
+
+/* quantity stepper + add */
+.wk-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.wk-step {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid rgba(11, 47, 58, 0.14);
+    border-radius: 999px;
+    background: #fff;
+}
+
+.wk-step-btn {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--wx-red, #c4182d);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wk-step-btn:hover:not(:disabled) {
+    background: #fde8eb;
+}
+
+.wk-step-btn:disabled {
+    color: rgba(11, 47, 58, 0.25);
+    cursor: default;
+}
+
+.wk-step-val {
+    min-width: 3.2rem;
+    padding: 0 0.2rem;
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--wx-ink, #0b2f3a);
+    white-space: nowrap;
+}
+
+.wk-add {
+    flex: 1 0 auto;
+    min-height: 38px;
+    padding: 0.45rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e2263a, #b3132a);
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 0 #7a0a18;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.wk-add:hover {
+    background: linear-gradient(180deg, #ef3045, #c4182d);
+}
+
+.wk-add:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #7a0a18;
+}
+
+.wk-add.is-done {
+    background: linear-gradient(180deg, #3aa260, #2f8a4f);
+    box-shadow: 0 4px 0 #1d5e34;
+}
+
+/* ---------- order box ---------- */
+.wk-order {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.2rem 1.1rem 1.1rem;
+    border-radius: var(--radius, 22px);
+    background: var(--surface, #fff);
+    color: var(--text);
+    box-shadow: 0 6px 0 rgba(166, 223, 240, 0.55), 0 16px 32px rgba(3, 22, 28, 0.32);
+    text-align: left;
+    scroll-margin-top: 16px;
+}
+
+.wk-order-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.45rem;
+    color: var(--wx-crimson, #8d0c1b);
+}
+
+.wk-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--wx-red, #c4182d);
+    color: #fff;
+    font-family: var(--font-body, system-ui);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.wk-count.is-bump {
+    animation: wk-bump 0.4s ease;
+}
+
+@keyframes wk-bump {
+    40% { transform: scale(1.18); }
+}
+
+.wk-empty {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 2px dashed rgba(11, 47, 58, 0.16);
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.wk-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(11, 47, 58, 0.12);
+}
+
+.wk-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(11, 47, 58, 0.12);
+}
+
+.wk-line-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    color: var(--wx-ink, #0b2f3a);
+}
+
+.wk-line-text strong {
+    font-size: 0.98rem;
+}
+
+.wk-line-text span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.wk-line .wk-step-btn {
+    width: 30px;
+    height: 30px;
+}
+
+.wk-remove {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f9fb;
+    color: var(--muted);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.wk-remove:hover {
+    background: #fde8eb;
+    color: var(--wx-red, #c4182d);
+}
+
+.wk-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.wk-input[hidden] {
+    display: none;
+}
+
+.wk-input > span {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.wk-input input,
+.wk-input textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 2px solid rgba(11, 47, 58, 0.14);
+    border-radius: 12px;
+    background: #f7fbfc;
+    color: var(--wx-ink, #0b2f3a);
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS from zooming in on focus */
+    resize: vertical;
+}
+
+.wk-input input:focus,
+.wk-input textarea:focus {
+    outline: none;
+    border-color: var(--wx-red, #c4182d);
+    box-shadow: 0 0 0 3px rgba(196, 24, 45, 0.18);
+}
+
+.wk-send {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+}
+
+@media (min-width: 420px) {
+    .wk-send { grid-template-columns: 1fr 1fr; }
+}
+
+.wk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: transform 0.12s, box-shadow 0.12s, opacity 0.15s;
+}
+
+.wk-btn i {
+    font-size: 1.2rem;
+}
+
+.wk-btn--wa {
+    background: linear-gradient(180deg, #2fd466, #1fae4f);
+    box-shadow: 0 4px 0 #157a37;
+}
+
+.wk-btn--sms {
+    background: linear-gradient(180deg, #e2263a, #b3132a);
+    box-shadow: 0 4px 0 #7a0a18;
+}
+
+.wk-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.wk-btn.is-off {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.wk-hint {
+    margin: -0.2rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- floating "your order" bar ---------- */
+.wk-bar {
+    position: fixed;
+    left: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: min(440px, calc(100% - 32px));
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e2263a, #b3132a);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #7a0a18, 0 16px 30px rgba(3, 22, 28, 0.45);
+    transform: translate(-50%, 140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.wk-bar.is-on {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.wk-bar.is-on.is-bump {
+    animation: wk-bar-bump 0.4s ease;
+}
+
+@keyframes wk-bar-bump {
+    40% { transform: translate(-50%, 0) scale(1.05); }
+}
+
+.wk-bar span {
+    flex: 1;
+}
+
+.wk-bar strong {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* small phones: photo on top of the card */
+@media (max-width: 359px) {
+    .wk-dish { grid-template-columns: 1fr; }
+    .wk-photo { width: 100%; height: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wk-bar,
+    .wk-chip span,
+    .wk-add,
+    .wk-btn { transition: none; }
+    .wk-count.is-bump,
+    .wk-bar.is-bump,
+    .wk-bar.is-on.is-bump { animation: none; }
+}
