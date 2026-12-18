@@ -4,7 +4,7 @@
 // and send the order as a WhatsApp or text message. While building, the
 // order lives in this browser (localStorage). When they press send, a copy
 // is also saved as a row in the owner's Google Sheet (api/weekend-order.js → SheetDB).
-// Paying by card: the page also asks for a phone, and instead of sending
+// Every order asks for a phone (we call on delivery). Paying by card: instead of sending
 // right away the customer taps "Get my payment link". The order is saved
 // and, once the restaurant has set its prices, comes back with the
 // customer's own invoice + pay-by-card link (made by the POS app). The link
@@ -67,7 +67,9 @@
       address: 'Dirección de entrega',
       addressPh: 'Calle, número, apto.',
       name: 'Tu nombre',
-      namePh: 'Opcional',
+      namePh: 'Nombre y apellido',
+      required: 'obligatorio',
+      missing: function (list) { return 'Para enviar tu pedido falta: ' + list + '.'; },
       notes: 'Notas',
       notesPh: 'Hora de recogida, salsas, etc. (opcional)',
       sendWa: 'Enviar por WhatsApp',
@@ -78,7 +80,9 @@
       bar: function (n) { return 'Tu pedido · ' + n; },
       barGo: 'Ver y enviar',
       phone: 'Tu teléfono',
-      phonePh: 'Para mandarte tu factura',
+      phonePh: '10 dígitos, para avisarte de tu pedido',
+      badPhone: 'teléfono de 10 dígitos',
+      deliveryNote: 'Al llegar te llamamos: baja a la entrada a recoger tu pedido. No subimos a los apartamentos.',
       getLink: 'Obtener mi enlace de pago',
       getting: 'Guardando tu pedido…',
       cardHint: 'Guarda tu pedido para recibir tu enlace para pagar con tarjeta.',
@@ -121,7 +125,9 @@
       address: 'Delivery address',
       addressPh: 'Street, number, apt.',
       name: 'Your name',
-      namePh: 'Optional',
+      namePh: 'First and last name',
+      required: 'required',
+      missing: function (list) { return 'To send your order, please fill in: ' + list + '.'; },
       notes: 'Notes',
       notesPh: 'Pickup time, salsas, etc. (optional)',
       sendWa: 'Send by WhatsApp',
@@ -132,7 +138,9 @@
       bar: function (n) { return 'Your order · ' + n; },
       barGo: 'Review & send',
       phone: 'Your phone',
-      phonePh: 'So we can send your invoice',
+      phonePh: '10 digits, so we can reach you',
+      badPhone: '10-digit phone',
+      deliveryNote: 'We\'ll call when we arrive: please come down to the entrance to get your order. We don\'t go up to apartments.',
       getLink: 'Get my payment link',
       getting: 'Saving your order…',
       cardHint: 'Save your order to get your link to pay by card.',
@@ -162,16 +170,8 @@
   }
   function dish(id) { for (var i = 0; i < DISHES.length; i++) if (DISHES[i].id === id) return DISHES[i]; return null; }
 
-  // Default day: Sunday on Sundays (New York time), otherwise Saturday
-  function defaultDay() {
-    try {
-      var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date());
-      return wd === 'Sun' ? 'sun' : 'sat';
-    } catch (e) { return 'sat'; }
-  }
-
   // ---------- state ----------
-  var state = { lines: [], day: defaultDay(), service: 'pickup', pay: '', address: '', name: '', phone: '', notes: '' };
+  var state = { lines: [], day: '', service: '', pay: '', address: '', name: '', phone: '', notes: '' };
   var orderId = null; // short code in the message and the sheet row; new whenever the order changes
   var picks = {}; // per dish: { unit, qty } still being chosen on the card
   // Card orders: the answer for the order # it was asked for
@@ -188,7 +188,7 @@
         return d && d.units.indexOf(l.unit) !== -1 && l.qty > 0 && l.qty < 1000;
       });
       if (DAYS[saved.day]) state.day = saved.day;
-      if (saved.service === 'delivery') state.service = 'delivery';
+      if (saved.service === 'pickup' || saved.service === 'delivery') state.service = saved.service;
       if (PAY_OPTIONS.indexOf(saved.pay) !== -1) state.pay = saved.pay;
       state.address = String(saved.address || '').slice(0, 200);
       state.name = String(saved.name || '').slice(0, 80);
@@ -252,9 +252,13 @@
 
   function radios(name, items, current) {
     return items.map(function (it) {
-      return '<label class="wk-chip"><input type="radio" name="' + name + '" value="' + it[0] + '"' +
+      return '<label class="wk-chip"><input type="radio" required name="' + name + '" value="' + it[0] + '"' +
         (current === it[0] ? ' checked' : '') + '><span>' + it[1] + '</span></label>';
     }).join('');
+  }
+
+  function req() {
+    return ' <b class="wk-req" aria-hidden="true">*</b><span class="wk-sr">(' + esc(t('required')) + ')</span>';
   }
 
   function orderHtml() {
@@ -268,17 +272,19 @@
       (count()
         ? '<ul class="wk-lines">' + state.lines.map(lineHtml).join('') + '</ul>'
         : '<p class="wk-empty">' + esc(t('empty')) + '</p>') +
-      '<fieldset class="wk-field wk-days"><legend>' + esc(t('day')) + '</legend>' + radios('wk-day', dayItems, state.day) + '</fieldset>' +
-      '<fieldset class="wk-field"><legend>' + esc(t('service')) + '</legend>' +
+      '<fieldset class="wk-field wk-days" id="wk-f-day"><legend>' + esc(t('day')) + req() + '</legend>' + radios('wk-day', dayItems, state.day) + '</fieldset>' +
+      '<fieldset class="wk-field" id="wk-f-service"><legend>' + esc(t('service')) + req() + '</legend>' +
       radios('wk-service', [['pickup', esc(t('pickup'))], ['delivery', esc(t('delivery'))]], state.service) + '</fieldset>' +
-      '<fieldset class="wk-field"><legend>' + esc(t('pay')) + '</legend>' +
+      '<fieldset class="wk-field" id="wk-f-pay"><legend>' + esc(t('pay')) + req() + '</legend>' +
       radios('wk-pay', PAY_OPTIONS.map(function (k) { return [k, esc(t('pays')[k])]; }), state.pay) + '</fieldset>' +
-      '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + '</span>' +
-      '<input type="text" id="wk-address" autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
-      '<label class="wk-input"><span>' + esc(t('name')) + '</span>' +
-      '<input type="text" id="wk-name" autocomplete="name" maxlength="80" placeholder="' + esc(t('namePh')) + '" value="' + esc(state.name) + '"></label>' +
-      '<label class="wk-input" id="wk-phone-wrap"' + (state.pay === 'card' ? '' : ' hidden') + '><span>' + esc(t('phone')) + '</span>' +
-      '<input type="tel" id="wk-phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="' + esc(t('phonePh')) + '" value="' + esc(state.phone) + '"></label>' +
+      '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + req() + '</span>' +
+      '<input type="text" id="wk-address" required autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
+      '<p class="wk-note" id="wk-delivery-note"' + (state.service === 'delivery' ? '' : ' hidden') + '>' +
+      '<i class="fa-solid fa-door-open" aria-hidden="true"></i> ' + esc(t('deliveryNote')) + '</p>' +
+      '<label class="wk-input" id="wk-name-wrap"><span>' + esc(t('name')) + req() + '</span>' +
+      '<input type="text" id="wk-name" required autocomplete="name" maxlength="80" placeholder="' + esc(t('namePh')) + '" value="' + esc(state.name) + '"></label>' +
+      '<label class="wk-input" id="wk-phone-wrap"><span>' + esc(t('phone')) + req() + '</span>' +
+      '<input type="tel" id="wk-phone" required autocomplete="tel" inputmode="tel" maxlength="20" placeholder="' + esc(t('phonePh')) + '" value="' + esc(state.phone) + '"></label>' +
       '<label class="wk-input"><span>' + esc(t('notes')) + '</span>' +
       '<textarea id="wk-notes" rows="2" maxlength="400" placeholder="' + esc(t('notesPh')) + '">' + esc(state.notes) + '</textarea></label>' +
       '<div class="wk-cardpay" id="wk-cardpay" hidden>' +
@@ -355,12 +361,12 @@
       rows.push('• ' + x.name + ': ' + t('qtyLabel')(l.unit, l.qty));
     });
     rows.push('');
-    rows.push(t('msgDay') + ': ' + d[L] + ' (' + d.addr + ')');
-    rows.push(t('msgService') + ': ' + (state.service === 'delivery' ? t('delivery') : t('pickup')));
+    if (d) rows.push(t('msgDay') + ': ' + d[L] + ' (' + d.addr + ')');
+    if (state.service) rows.push(t('msgService') + ': ' + (state.service === 'delivery' ? t('delivery') : t('pickup')));
     if (state.pay) rows.push(t('msgPay') + ': ' + t('pays')[state.pay]);
     if (state.service === 'delivery' && state.address.trim()) rows.push(t('msgAddress') + ': ' + state.address.trim());
     if (state.name.trim()) rows.push(t('msgName') + ': ' + state.name.trim());
-    if (state.pay === 'card' && state.phone.trim()) rows.push(t('msgPhone') + ': ' + state.phone.trim());
+    if (state.phone.trim()) rows.push(t('msgPhone') + ': ' + state.phone.trim());
     var paid = currentPay();
     if (paid && paid.invoiceUrl) rows.push(t('msgPayLink') + ': ' + paid.invoiceUrl);
     if (state.notes.trim()) rows.push(t('msgNotes') + ': ' + state.notes.trim());
@@ -369,21 +375,66 @@
     return rows.join('\n');
   }
 
+  // Required before sending: day, service, payment, name, phone, and the address
+  // for delivery. Returns [{ key, label }] still empty, in form order.
+  function missingFields() {
+    var out = [];
+    if (!DAYS[state.day]) out.push({ key: 'day', label: t('day') });
+    if (state.service !== 'pickup' && state.service !== 'delivery') out.push({ key: 'service', label: t('service') });
+    if (PAY_OPTIONS.indexOf(state.pay) === -1) out.push({ key: 'pay', label: t('msgPay') });
+    if (state.service === 'delivery' && !state.address.trim()) out.push({ key: 'address', label: t('msgAddress') });
+    if (!state.name.trim()) out.push({ key: 'name', label: t('msgName') });
+    if (!phoneDigits()) out.push({ key: 'phone', label: state.phone.trim() ? t('badPhone') : t('msgPhone') });
+    return out;
+  }
+
+  var FIELD_EL = { day: 'wk-f-day', service: 'wk-f-service', pay: 'wk-f-pay', address: 'wk-address-wrap', name: 'wk-name-wrap', phone: 'wk-phone-wrap' };
+  var showMissing = false; // after a send attempt, outline what's still empty
+
+  function markMissing(miss) {
+    Object.keys(FIELD_EL).forEach(function (k) {
+      var el = document.getElementById(FIELD_EL[k]);
+      if (!el) return;
+      var bad = showMissing && miss.some(function (m) { return m.key === k; });
+      el.classList.toggle('is-missing', bad);
+      var input = el.querySelector('input');
+      if (input && el.tagName === 'LABEL') input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    });
+  }
+
+  function focusMissing(miss) {
+    showMissing = true;
+    markMissing(miss);
+    var el = miss.length && document.getElementById(FIELD_EL[miss[0].key]);
+    if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    var input = el.querySelector('input');
+    if (input) input.focus({ preventScroll: true });
+  }
+
   function updateLinks() {
     var wa = document.getElementById('wk-wa');
     var sms = document.getElementById('wk-sms');
     if (!wa) return;
     var has = count() > 0;
+    var miss = missingFields();
+    var ready = has && !miss.length;
     if (!orderId) orderId = newOrderId();
     var msg = encodeURIComponent(message());
     wa.href = 'https://wa.me/' + WHATSAPP_NUMBER + (has ? '?text=' + msg : '');
     sms.href = 'sms:' + SMS_NUMBER + (has ? '?&body=' + msg : '');
     [wa, sms].forEach(function (a) {
-      a.classList.toggle('is-off', !has);
-      a.setAttribute('aria-disabled', has ? 'false' : 'true');
+      a.classList.toggle('is-off', !ready);
+      a.setAttribute('aria-disabled', ready ? 'false' : 'true');
     });
     var hint = document.getElementById('wk-hint');
-    if (hint) hint.textContent = has ? t('sendHint') : t('needItems');
+    if (hint) {
+      hint.textContent = !has ? t('needItems')
+        : miss.length ? t('missing')(miss.map(function (m) { return m.label; }).join(', '))
+        : t('sendHint');
+      hint.classList.toggle('is-warn', has && miss.length > 0);
+    }
+    markMissing(miss);
     updateCardPay(has);
     if (!ORDERS_OPEN) lockSending();
   }
@@ -423,8 +474,6 @@
     if (!box) return;
     var card = state.pay === 'card';
     var result = currentPay();
-    var phoneWrap = document.getElementById('wk-phone-wrap');
-    if (phoneWrap) phoneWrap.hidden = !card;
     box.hidden = !card || !has;
     // Card orders get their link first; the message buttons come after.
     document.getElementById('wk-send').hidden = card && has && !result;
@@ -448,6 +497,8 @@
   function getPayLink() {
     if (!ORDERS_OPEN) return;
     if (!count() || payBusy) return;
+    var missCard = missingFields();
+    if (missCard.length) { focusMissing(missCard); return; }
     if (!phoneDigits()) {
       document.getElementById('wk-cardpay-msg').textContent = t('needPhone');
       var input = document.getElementById('wk-phone');
@@ -494,7 +545,7 @@
     return JSON.stringify({
       order_id: id, channel: channel, lang: lang(), lines: state.lines,
       day: state.day, service: state.service, pay: state.pay, address: state.address, name: state.name,
-      phone: state.pay === 'card' ? state.phone : '', notes: state.notes
+      phone: state.phone, notes: state.notes
     });
   }
 
@@ -568,6 +619,9 @@
         e.preventDefault();
         var first = root.querySelector('.wk-add');
         if (first) first.focus();
+      } else if (missingFields().length) {
+        e.preventDefault();
+        focusMissing(missingFields());
       } else {
         saveToSheet(b.id === 'wk-wa' ? 'whatsapp' : 'sms');
       }
@@ -586,6 +640,7 @@
     } else if (el.name === 'wk-service') {
       state.service = el.value; save();
       document.getElementById('wk-address-wrap').hidden = el.value !== 'delivery';
+      document.getElementById('wk-delivery-note').hidden = el.value !== 'delivery';
       updateLinks();
     }
   });

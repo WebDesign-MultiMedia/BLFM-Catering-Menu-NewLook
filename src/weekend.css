@@ -620,3 +620,62 @@
     text-decoration: none;
     box-shadow: 0 3px 0 #7a0a18;
 }
+
+/* Required fields */
+.wk-req {
+    color: var(--wx-red, #c4182d);
+    font-weight: 900;
+}
+
+.wk-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.wk-field.is-missing legend,
+.wk-input.is-missing > span {
+    color: var(--wx-red, #c4182d);
+}
+
+.wk-field.is-missing .wk-chip span {
+    border-color: var(--wx-red, #c4182d);
+}
+
+.wk-input.is-missing input {
+    border-color: var(--wx-red, #c4182d);
+    background: #fff5f6;
+}
+
+.wk-hint.is-warn {
+    color: var(--wx-red, #c4182d);
+    font-weight: 700;
+}
+
+/* Delivery: customer comes down to get the order */
+.wk-note {
+    display: flex;
+    gap: .55em;
+    align-items: flex-start;
+    margin: 0;
+    padding: .65em .85em;
+    border-left: 4px solid var(--wx-red, #c4182d);
+    border-radius: 8px;
+    background: #fff4e5;
+    color: var(--wx-ink, #0b2f3a);
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.wk-note[hidden] {
+    display: none;
+}
+
+.wk-note i {
+    margin-top: .2em;
+    color: var(--wx-red, #c4182d);
+}
