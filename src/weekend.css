@@ -43,9 +43,9 @@
     height: 100%;
     min-height: 132px;
     max-height: 190px;
-    object-fit: cover;
+    object-fit: contain; /* the photos are cutouts: show the whole dish */
     border-radius: 16px;
-    background: #e4f2f7;
+    background: transparent;
 }
 
 .wk-photo--icon {
@@ -503,7 +503,8 @@
 /* small phones: photo on top of the card */
 @media (max-width: 359px) {
     .wk-dish { grid-template-columns: 1fr; }
-    .wk-photo { width: 100%; height: 150px; }
+    .wk-photo, .wk-zoom .wk-photo { width: 100%; height: 150px; }
+    .wk-zoom { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -719,5 +720,89 @@
     font: inherit;
     font-size: .8rem;
     font-weight: 700;
+    cursor: pointer;
+}
+
+/* Tap a dish photo to see it bigger */
+.wk-zoom {
+    position: relative;
+    display: flex;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.wk-zoom .wk-photo {
+    height: auto;
+    align-self: stretch;
+}
+
+.wk-zoom:focus-visible {
+    outline: 3px solid var(--wx-red, #c4182d);
+    outline-offset: 2px;
+}
+
+.wk-zoom-tag {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: .35em .3em;
+    background: rgba(11, 47, 58, .78);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.wk-lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: min(92vw, 720px);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    cursor: zoom-out;
+}
+
+.wk-lightbox::backdrop {
+    background: rgba(3, 22, 28, .82);
+}
+
+.wk-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 3rem);
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.wk-lb-cap {
+    margin: 0;
+    padding: .6rem 1rem;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+}
+
+.wk-lb-close {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(11, 47, 58, .8);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
     cursor: pointer;
 }

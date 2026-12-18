@@ -98,6 +98,7 @@
       badPhone: 'teléfono de 10 dígitos',
       pickupAt: function (day) { return 'Recoges tu pedido el ' + day.toLowerCase() + ' en'; },
       pickupWhere: 'Lugar de recogida —',
+      zoomHint: 'Toca para ampliar', zoomLabel: 'Ampliar foto', close: 'Cerrar',
       zelleTo: 'Paga por Zelle a:',
       zelleName: function (n) { return 'a nombre de ' + n; },
       zelleWhen: 'Paga cuando te confirmemos el total, y pon tu número de pedido en la nota del Zelle.',
@@ -162,6 +163,7 @@
       badPhone: '10-digit phone',
       pickupAt: function (day) { return 'Pick up your order on ' + day + ' at'; },
       pickupWhere: 'Pickup location —',
+      zoomHint: 'Tap to enlarge', zoomLabel: 'Enlarge photo', close: 'Close',
       zelleTo: 'Pay by Zelle to:',
       zelleName: function (n) { return 'name: ' + n; },
       zelleWhen: 'Pay once we confirm your total, and put your order number in the Zelle memo.',
@@ -246,7 +248,9 @@
   function cardHtml(d) {
     var p = picks[d.id];
     var media = d.img
-      ? '<img class="wk-photo" src="./imgs/catering/sm/' + d.img + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">'
+      ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomLabel') + ': ' + d.name) + '">' +
+        '<img class="wk-photo" src="./imgs/catering/sm/' + d.img + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
+        '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
       : '<div class="wk-photo wk-photo--icon">' + ICON_SOUP + '</div>';
     var opts = d.units.length > 1
       ? '<fieldset class="wk-opts"><legend>' + esc(t('howMuch')) + '</legend>' +
@@ -596,6 +600,28 @@
     } catch (e) { /* old browser: the message still goes out */ }
   }
 
+  // ---------- photo lightbox ----------
+  var lightbox = null;
+
+  function openPhoto(id) {
+    var d = dish(id);
+    if (!d || !d.img) return;
+    if (!lightbox) {
+      lightbox = document.createElement('dialog');
+      lightbox.className = 'wk-lightbox';
+      lightbox.innerHTML = '<button type="button" class="wk-lb-close">×</button><img alt=""><p class="wk-lb-cap"></p>';
+      // Tapping anywhere (photo, backdrop or ×) closes it
+      lightbox.addEventListener('click', function () { lightbox.close(); });
+      document.body.appendChild(lightbox);
+    }
+    var img = lightbox.querySelector('img');
+    img.src = './imgs/catering/full/' + d.img + '.webp';
+    img.alt = d.name;
+    lightbox.querySelector('.wk-lb-cap').textContent = d.name;
+    lightbox.querySelector('.wk-lb-close').setAttribute('aria-label', t('close'));
+    if (lightbox.showModal) lightbox.showModal(); else lightbox.setAttribute('open', '');
+  }
+
   // ---------- actions ----------
   function updateCard(id) {
     var card = root.querySelector('.wk-dish[data-id="' + id + '"]');
@@ -627,7 +653,9 @@
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button, a');
     if (!b) return;
-    if (b.dataset.pick) {
+    if (b.dataset.zoom) {
+      openPhoto(b.dataset.zoom);
+    } else if (b.dataset.pick) {
       var p = picks[b.dataset.pick];
       p.qty = Math.max(1, Math.min(p.qty + Number(b.dataset.delta), 999));
       updateCard(b.dataset.pick);
