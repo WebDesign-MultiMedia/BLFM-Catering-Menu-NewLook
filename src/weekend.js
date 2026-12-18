@@ -26,6 +26,8 @@
   // Payment choices shown to customers. Card is hidden until the POS has
   // weekend prices (planned for January 2027); add 'card' back then.
   var PAY_OPTIONS = ['cash', 'zelle'];
+  // Where Zelle payments go (from the restaurant's Zelle QR code)
+  var ZELLE = { phone: '3476862462', shown: '(347) 686-2462', name: 'LUCIA' };
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
   var DISHES = [
@@ -94,6 +96,10 @@
       badPhone: 'teléfono de 10 dígitos',
       pickupAt: function (day) { return 'Recoges tu pedido el ' + day.toLowerCase() + ' en'; },
       pickupWhere: 'Lugar de recogida —',
+      zelleTo: 'Paga por Zelle a:',
+      zelleName: function (n) { return 'a nombre de ' + n; },
+      zelleWhen: 'Paga cuando te confirmemos el total, y pon tu número de pedido en la nota del Zelle.',
+      copy: 'Copiar', copied: 'Copiado ✓',
       deliveryNote: 'Al llegar te llamamos: baja a la entrada a recoger tu pedido. No subimos a los apartamentos.',
       getLink: 'Obtener mi enlace de pago',
       getting: 'Guardando tu pedido…',
@@ -154,6 +160,10 @@
       badPhone: '10-digit phone',
       pickupAt: function (day) { return 'Pick up your order on ' + day + ' at'; },
       pickupWhere: 'Pickup location —',
+      zelleTo: 'Pay by Zelle to:',
+      zelleName: function (n) { return 'name: ' + n; },
+      zelleWhen: 'Pay once we confirm your total, and put your order number in the Zelle memo.',
+      copy: 'Copy', copied: 'Copied ✓',
       deliveryNote: 'We\'ll call when we arrive: please come down to the entrance to get your order. We don\'t go up to apartments.',
       getLink: 'Get my payment link',
       getting: 'Saving your order…',
@@ -292,6 +302,12 @@
       '<p class="wk-note" id="wk-pickup-note"' + (state.service === 'pickup' ? '' : ' hidden') + '>' + pickupNoteHtml() + '</p>' +
       '<fieldset class="wk-field" id="wk-f-pay"><legend>' + esc(t('pay')) + req() + '</legend>' +
       radios('wk-pay', PAY_OPTIONS.map(function (k) { return [k, esc(t('pays')[k])]; }), state.pay) + '</fieldset>' +
+      '<div class="wk-note wk-zelle" id="wk-zelle-note"' + (state.pay === 'zelle' ? '' : ' hidden') + '>' +
+      '<i class="fa-solid fa-building-columns" aria-hidden="true"></i><div>' +
+      '<p>' + esc(t('zelleTo')) + ' <strong>' + esc(ZELLE.shown) + '</strong> ' +
+      '<button type="button" class="wk-copy" id="wk-zelle-copy">' + esc(t('copy')) + '</button></p>' +
+      '<p>' + esc(t('zelleName')(ZELLE.name)) + '</p>' +
+      '<p class="wk-zelle-when">' + esc(t('zelleWhen')) + '</p></div></div>' +
       '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + req() + '</span>' +
       '<input type="text" id="wk-address" required autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
       '<p class="wk-note" id="wk-delivery-note"' + (state.service === 'delivery' ? '' : ' hidden') + '>' +
@@ -627,6 +643,12 @@
       renderOrder();
     } else if (!ORDERS_OPEN && (b.id === 'wk-getlink' || b.id === 'wk-wa' || b.id === 'wk-sms')) {
       e.preventDefault(); // orders aren't open yet
+    } else if (b.id === 'wk-zelle-copy') {
+      var done = function () {
+        b.textContent = t('copied');
+        setTimeout(function () { b.textContent = t('copy'); }, 1400);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(ZELLE.phone).then(done, function () {});
     } else if (b.id === 'wk-getlink') {
       getPayLink();
     } else if (b.id === 'wk-wa' || b.id === 'wk-sms') {
@@ -653,7 +675,9 @@
       document.getElementById('wk-pickup-note').innerHTML = pickupNoteHtml();
       updateLinks();
     } else if (el.name === 'wk-pay') {
-      state.pay = el.value; save(); updateLinks();
+      state.pay = el.value; save();
+      document.getElementById('wk-zelle-note').hidden = el.value !== 'zelle';
+      updateLinks();
     } else if (el.name === 'wk-service') {
       state.service = el.value; save();
       document.getElementById('wk-address-wrap').hidden = el.value !== 'delivery';

@@ -684,3 +684,40 @@
     color: inherit;
     text-decoration: underline;
 }
+
+/* Zelle: where to send the payment */
+.wk-zelle {
+    background: #f3eefc;
+    border-left-color: #6d1ed4;
+}
+
+.wk-zelle i {
+    color: #6d1ed4;
+}
+
+.wk-zelle p {
+    margin: 0;
+}
+
+.wk-zelle strong {
+    white-space: nowrap;
+}
+
+.wk-zelle-when {
+    margin-top: .3em !important;
+    font-weight: 400;
+    font-size: .88rem;
+}
+
+.wk-copy {
+    margin-left: .3em;
+    padding: .15em .6em;
+    border: 1.5px solid #6d1ed4;
+    border-radius: 999px;
+    background: #fff;
+    color: #6d1ed4;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
