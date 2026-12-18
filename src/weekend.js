@@ -33,7 +33,7 @@
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
-    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-entero', units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', units: ['lb', 'media', 'entera'], popular: true },
     { id: 'carnitas', name: 'Carnitas', img: 'carnitas', units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', units: ['unit'], soon: true }
   ];
