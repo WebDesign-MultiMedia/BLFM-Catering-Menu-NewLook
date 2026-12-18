@@ -30,8 +30,10 @@
   var ZELLE = { phone: '3476862462', shown: '(347) 686-2462', name: 'LUCIA' };
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
+  // name: the menu card title. short: what the order and the message say.
+  // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
-    { id: 'chivo', name: 'Barbacoa de Chivo', img: 'chivo-entero', units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-entero', units: ['lb', 'media', 'entera'], popular: true },
     { id: 'carnitas', name: 'Carnitas', img: 'carnitas', units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', units: ['unit'], soon: true }
   ];
@@ -267,10 +269,10 @@
   function lineHtml(l, i) {
     var d = dish(l.id);
     return '<li class="wk-line">' +
-      '<div class="wk-line-text"><strong>' + esc(d.name) + '</strong>' +
+      '<div class="wk-line-text"><strong>' + esc(d.short || d.name) + '</strong>' +
       (l.unit !== 'unit' ? '<span>' + esc(t('units')[l.unit]) + '</span>' : '') + '</div>' +
       stepper(i, l.qty, t('qtyLabel')(l.unit, l.qty), 'line') +
-      '<button type="button" class="wk-remove" data-remove="' + i + '" aria-label="' + esc(t('remove') + ': ' + d.name) + '">×</button>' +
+      '<button type="button" class="wk-remove" data-remove="' + i + '" aria-label="' + esc(t('remove') + ': ' + (d.short || d.name)) + '">×</button>' +
       '</li>';
   }
 
@@ -389,7 +391,7 @@
     var rows = [t('msgHello'), t('msgOrder') + orderId, ''];
     state.lines.forEach(function (l) {
       var x = dish(l.id);
-      rows.push('• ' + x.name + ': ' + t('qtyLabel')(l.unit, l.qty));
+      rows.push('• ' + (x.short || x.name) + ': ' + t('qtyLabel')(l.unit, l.qty));
     });
     rows.push('');
     if (d) rows.push(t('msgDay') + ': ' + d[L] + ' (' + d.addr + ')');
