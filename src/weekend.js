@@ -22,7 +22,7 @@
   // Work in progress: while false, customers can build an order but the send
   // buttons (WhatsApp, text, card payment link) are locked and nothing is
   // sent or saved. Set to true when weekend orders open.
-  var ORDERS_OPEN = true;
+  var ORDERS_OPEN = false;
   // Payment choices shown to customers. Card is hidden until the POS has
   // weekend prices (planned for January 2027); add 'card' back then.
   var PAY_OPTIONS = ['cash', 'zelle'];
