@@ -39,6 +39,16 @@
     sun: { es: 'Domingo', en: 'Sunday', addr: '1208 Morrison Ave, Bronx, NY 10472' }
   };
 
+  // Where pickup orders are picked up: the address of the chosen day (DAYS).
+  function pickupNoteHtml() {
+    var L = lang(), d = DAYS[state.day];
+    var where = d
+      ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.addr) + '" target="_blank" rel="noopener">' + esc(d.addr) + '</a>'
+      : Object.keys(DAYS).map(function (k) { return esc(DAYS[k][L]) + ': ' + esc(DAYS[k].addr.split(',')[0]); }).join(' · ');
+    return '<i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>' +
+      esc(d ? t('pickupAt')(d[L]) : t('pickupWhere')) + ' ' + where + '</span>';
+  }
+
   var T = {
     es: {
       intro: 'Elige lo que quieres, arma tu pedido y envíanoslo por WhatsApp o mensaje de texto.',
@@ -82,6 +92,8 @@
       phone: 'Tu teléfono',
       phonePh: '10 dígitos, para avisarte de tu pedido',
       badPhone: 'teléfono de 10 dígitos',
+      pickupAt: function (day) { return 'Recoges tu pedido el ' + day.toLowerCase() + ' en'; },
+      pickupWhere: 'Lugar de recogida —',
       deliveryNote: 'Al llegar te llamamos: baja a la entrada a recoger tu pedido. No subimos a los apartamentos.',
       getLink: 'Obtener mi enlace de pago',
       getting: 'Guardando tu pedido…',
@@ -140,6 +152,8 @@
       phone: 'Your phone',
       phonePh: '10 digits, so we can reach you',
       badPhone: '10-digit phone',
+      pickupAt: function (day) { return 'Pick up your order on ' + day + ' at'; },
+      pickupWhere: 'Pickup location —',
       deliveryNote: 'We\'ll call when we arrive: please come down to the entrance to get your order. We don\'t go up to apartments.',
       getLink: 'Get my payment link',
       getting: 'Saving your order…',
@@ -275,6 +289,7 @@
       '<fieldset class="wk-field wk-days" id="wk-f-day"><legend>' + esc(t('day')) + req() + '</legend>' + radios('wk-day', dayItems, state.day) + '</fieldset>' +
       '<fieldset class="wk-field" id="wk-f-service"><legend>' + esc(t('service')) + req() + '</legend>' +
       radios('wk-service', [['pickup', esc(t('pickup'))], ['delivery', esc(t('delivery'))]], state.service) + '</fieldset>' +
+      '<p class="wk-note" id="wk-pickup-note"' + (state.service === 'pickup' ? '' : ' hidden') + '>' + pickupNoteHtml() + '</p>' +
       '<fieldset class="wk-field" id="wk-f-pay"><legend>' + esc(t('pay')) + req() + '</legend>' +
       radios('wk-pay', PAY_OPTIONS.map(function (k) { return [k, esc(t('pays')[k])]; }), state.pay) + '</fieldset>' +
       '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + req() + '</span>' +
@@ -634,13 +649,16 @@
       picks[el.dataset.unit].unit = el.value;
       updateCard(el.dataset.unit);
     } else if (el.name === 'wk-day') {
-      state.day = el.value; save(); updateLinks();
+      state.day = el.value; save();
+      document.getElementById('wk-pickup-note').innerHTML = pickupNoteHtml();
+      updateLinks();
     } else if (el.name === 'wk-pay') {
       state.pay = el.value; save(); updateLinks();
     } else if (el.name === 'wk-service') {
       state.service = el.value; save();
       document.getElementById('wk-address-wrap').hidden = el.value !== 'delivery';
       document.getElementById('wk-delivery-note').hidden = el.value !== 'delivery';
+      document.getElementById('wk-pickup-note').hidden = el.value !== 'pickup';
       updateLinks();
     }
   });

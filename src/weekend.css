@@ -679,3 +679,8 @@
     margin-top: .2em;
     color: var(--wx-red, #c4182d);
 }
+
+.wk-note a {
+    color: inherit;
+    text-decoration: underline;
+}
