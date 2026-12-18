@@ -20,7 +20,7 @@
 //
 // The tab's row 1 must have exactly these headers:
 //   Fecha | Pedido | Enviado | Dia | Servicio | Pago | Platillos | Direccion | Nombre | Notas | Idioma | Estado | Telefono
-// (Telefono is only filled for card orders, where the page asks for a phone.)
+// (Telefono: the customer's phone, asked on every order.)
 //
 // The page posts JSON as text/plain (no CORS preflight) with keepalive, so it
 // still arrives while WhatsApp or the messages app opens. Nothing from the
@@ -172,9 +172,8 @@ module.exports = async function handler(req, res) {
     Idioma: data.lang === 'en' ? 'EN' : 'ES',
     Estado: 'Nuevo',
   };
-  // Only card orders send a phone, so a sheet without the Telefono column
-  // keeps working for cash and Zelle orders.
-  if (card) row.Telefono = phone;
+  // Every order asks for a phone (we call on delivery); card orders need it.
+  row.Telefono = phone;
 
   const headers = { 'Content-Type': 'application/json' };
   if (SHEETDB_USER && SHEETDB_PASS) {
