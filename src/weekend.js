@@ -29,7 +29,7 @@
   // Where Zelle payments go (from the restaurant's Zelle QR code)
   var ZELLE = { phone: '3476862462', shown: '(347) 686-2462', name: 'LUCIA' };
 
-  // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'taco' (chivo tacos) | 'unit' (consomé, for now)
+  // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'taco' (tacos) | 'unit' (consomé, for now)
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
@@ -37,7 +37,7 @@
     // unitImg: a different photo per option; null = no photo for that option
     // (carnitas: no photo for media charola for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra', media: null, entera: 'carnitas-entera-2' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
     { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
   ];
 

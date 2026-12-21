@@ -112,3 +112,11 @@ test('chivo tacos are saved to the sheet', async () => {
   const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
   assert.ok(sheet && String(sheet.init.body).includes('Barbacoa de Chivo: 3 tacos'));
 });
+
+test('carnitas tacos are saved to the sheet', async () => {
+  useFetch({ status: 200, body: {} });
+  const res = await send(order({ pay: 'cash', lines: [{ id: 'carnitas', unit: 'taco', qty: 1 }] }));
+  assert.equal(res.statusCode, 200);
+  const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
+  assert.ok(sheet && String(sheet.init.body).includes('Carnitas: 1 taco'));
+});
