@@ -33,7 +33,7 @@
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
-    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { taco: 'chivo-taco' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
+    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { taco: 'chivo-taco-2' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
     // unitImg: a different photo per option; null = no photo for that option
     // (carnitas: only "por libra" has a photo for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
