@@ -787,6 +787,26 @@ async function copyList() {
     }
 }
 
+/* ---------- keep the page still behind open dialogs ---------- */
+let lockedY = 0;
+
+function openDialog(dialog) {
+    if (dialog.open) return;
+    if (!document.body.classList.contains('scroll-locked')) {
+        lockedY = window.scrollY;
+        document.body.style.top = `-${lockedY}px`;
+        document.body.classList.add('scroll-locked');
+    }
+    dialog.showModal();
+}
+
+function unlockScroll() {
+    if (document.querySelector('dialog[open]')) return;
+    document.body.classList.remove('scroll-locked');
+    document.body.style.top = '';
+    window.scrollTo({ top: lockedY, behavior: 'instant' });
+}
+
 /* ---------- photo / video viewer ---------- */
 let lbItems = []; // one entry per photo: { item, img, n, of }
 let lbIndex = -1;
@@ -800,7 +820,7 @@ function openLightbox(id) {
     });
     lbIndex = lbItems.findIndex(e => e.item.id === id);
     showLightboxItem();
-    if (!$('#lightbox').open) $('#lightbox').showModal();
+    openDialog($('#lightbox'));
 }
 
 function showLightboxItem() {
@@ -951,7 +971,8 @@ function bindEvents() {
         touchX = null;
     });
 
-    $('#fab').addEventListener('click', () => $('#drawer').showModal());
+    $('#fab').addEventListener('click', () => openDialog($('#drawer')));
+    document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close', unlockScroll));
     $('#event-form').addEventListener('input', () => { updateWhatsappLink(); updateFormErrors(); });
     $('#event-type').addEventListener('change', () => {
         const other = $('#event-type').value === 'otro';
