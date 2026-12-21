@@ -37,7 +37,7 @@
     // unitImg: a different photo for one option (carnitas by the pound come in a round container)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
     { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
-    { id: 'consome', name: 'Consomé', units: ['unit'], soon: true }
+    { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
   ];
 
   var DAYS = {
