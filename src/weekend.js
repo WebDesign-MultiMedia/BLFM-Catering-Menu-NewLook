@@ -34,7 +34,8 @@
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
     { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', units: ['lb', 'media', 'entera'], popular: true },
-    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', units: ['lb', 'media', 'entera'], popular: true },
+    // unitImg: a different photo for one option (carnitas by the pound come in a round container)
+    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra' }, units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', units: ['unit'], soon: true }
   ];
 
@@ -245,11 +246,16 @@
       '</div>';
   }
 
+  // The photo for the option picked on the card
+  function photoFor(d, unit) {
+    return (d.unitImg && d.unitImg[unit]) || d.img;
+  }
+
   function cardHtml(d) {
     var p = picks[d.id];
     var media = d.img
       ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomLabel') + ': ' + d.name) + '">' +
-        '<img class="wk-photo" src="./imgs/catering/sm/' + d.img + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
+        '<img class="wk-photo" src="./imgs/catering/sm/' + photoFor(d, p.unit) + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
         '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
       : '<div class="wk-photo wk-photo--icon">' + ICON_SOUP + '</div>';
     var opts = d.units.length > 1
@@ -615,7 +621,7 @@
       document.body.appendChild(lightbox);
     }
     var img = lightbox.querySelector('img');
-    img.src = './imgs/catering/full/' + d.img + '.webp';
+    img.src = './imgs/catering/full/' + photoFor(d, picks[id].unit) + '.webp';
     img.alt = d.name;
     lightbox.querySelector('.wk-lb-cap').textContent = d.name;
     lightbox.querySelector('.wk-lb-close').setAttribute('aria-label', t('close'));
@@ -628,6 +634,8 @@
     var p = picks[id];
     card.querySelector('.wk-step-val').textContent = t('qtyLabel')(p.unit, p.qty);
     card.querySelector('[data-pick][data-delta="-1"]').disabled = p.qty <= 1;
+    var photo = card.querySelector('img.wk-photo');
+    if (photo) photo.src = './imgs/catering/sm/' + photoFor(dish(id), p.unit) + '.webp';
   }
 
   function addPick(id) {
