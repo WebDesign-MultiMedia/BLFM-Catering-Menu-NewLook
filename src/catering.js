@@ -186,7 +186,14 @@ const STRINGS = {
         pickedCount: n => `${n} ${n === 1 ? 'platillo' : 'platillos'} en tu lista`,
         drawerEmpty: 'Tu lista está vacía. Toca <strong>+ Agregar</strong> en cualquier platillo para armar tu menú de fiesta.',
         traySize: 'Tamaño de charola',
-        sizeAny: 'Tamaño…',
+        sizeAny: 'Elige tamaño…',
+        customerName: 'Nombre',
+        depositNote: 'Se requiere un depósito del 50%. Aceptamos Zelle, efectivo y tarjeta.',
+        missingIntro: 'Para enviar tu lista, falta:',
+        missingSize: n => n === 1 ? 'el tamaño de charola de 1 platillo' : `el tamaño de charola de ${n} platillos`,
+        missingGuests: 'el número de invitados',
+        missingDate: 'la fecha del evento',
+        toastMissing: 'Completa los campos marcados',
         sizes: { media: 'Media charola', entera: 'Charola entera' },
         guests: 'Número de invitados',
         eventDate: 'Fecha del evento',
@@ -211,6 +218,7 @@ const STRINGS = {
         toastAddFirst: `Agrega un platillo primero ${SEASON_EMOJI}`,
         msgIntro: `¡Hola! Me gustaría una cotización de catering de Buffet Lucia's Fiesta Mexicana ${SEASON_EMOJI}`,
         msgDishes: 'Platillos:',
+        msgName: 'Nombre',
         msgGuests: 'Invitados',
         msgDate: 'Fecha del evento',
         msgNotes: 'Notas',
@@ -275,7 +283,14 @@ const STRINGS = {
         pickedCount: n => `${n} ${n === 1 ? 'dish' : 'dishes'} on your list`,
         drawerEmpty: 'Your list is empty. Tap <strong>+ Add</strong> on any dish to start building your party menu.',
         traySize: 'Tray size',
-        sizeAny: 'Size…',
+        sizeAny: 'Choose size…',
+        customerName: 'Name',
+        depositNote: 'A 50% deposit is required. We accept Zelle, cash and card.',
+        missingIntro: 'To send your list, please add:',
+        missingSize: n => n === 1 ? 'the tray size for 1 dish' : `the tray size for ${n} dishes`,
+        missingGuests: 'the number of guests',
+        missingDate: 'the event date',
+        toastMissing: 'Please fill in the marked fields',
         sizes: { media: 'Half tray', entera: 'Whole tray' },
         guests: 'Number of guests',
         eventDate: 'Event date',
@@ -300,6 +315,7 @@ const STRINGS = {
         toastAddFirst: `Add a dish first ${SEASON_EMOJI}`,
         msgIntro: `Hola! I'd like a catering quote from Buffet Lucia's Fiesta Mexicana ${SEASON_EMOJI}`,
         msgDishes: 'Dishes:',
+        msgName: 'Name',
         msgGuests: 'Guests',
         msgDate: 'Event date',
         msgNotes: 'Notes',
@@ -583,7 +599,7 @@ function pickedItemHtml(d) {
     return `<li data-id="${d.id}">
         ${d.img ? `<img src="${thumb(d.img)}" alt="" loading="lazy">` : '<svg class="picked-art" aria-hidden="true"><use href="#i-season"/></svg>'}
         <span class="picked-name">${escapeHtml(d.name)}</span>
-        <select class="size-select" data-size="${d.id}" aria-label="${escapeHtml(`${t('traySize')}: ${d.name}`)}">${options}</select>
+        <select class="size-select" data-size="${d.id}" required${showErrors && !size ? ' aria-invalid="true"' : ''} aria-label="${escapeHtml(`${t('traySize')}: ${d.name}`)}">${options}</select>
         <button class="icon-btn" type="button" data-remove="${d.id}" aria-label="${escapeHtml(t('removeAria')(d.name))}">
             <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
@@ -630,7 +646,10 @@ function refreshListUi() {
     $('#picked-count').textContent = t('pickedCount')(count);
     $('#event-form').hidden = empty;
     $('#drawer').classList.toggle('is-empty', empty);
+    if (empty) showErrors = false;
+    $('#form-error').hidden = !showErrors;
     updateWhatsappLink();
+    updateFormErrors();
 }
 
 function buildMessage() {
@@ -638,12 +657,14 @@ function buildMessage() {
         const size = partyList.get(d.name);
         return `• ${d.name}${size ? ` (${t('msgTray')(t('sizes')[size])})` : ''}`;
     });
+    const name = $('#customer-name').value.trim();
     const guests = $('#guests').value.trim();
     const date = $('#event-date').value;
     const notes = $('#notes').value.trim();
 
     const lines = [t('msgIntro'), '', t('msgDishes'), ...dishes];
-    if (guests || date) lines.push('');
+    if (name || guests || date) lines.push('');
+    if (name) lines.push(`${t('msgName')}: ${name}`);
     if (guests) lines.push(`${t('msgGuests')}: ${guests}`);
     if (date) {
         const pretty = new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -664,7 +685,54 @@ function updateWhatsappLink() {
     document.querySelectorAll('#send-whatsapp, #send-sms, #send-email').forEach(link => link.setAttribute('aria-disabled', !hasItems));
 }
 
+// Tray size for every dish, number of guests and event date are required.
+// Problems are only flagged after the first send attempt, then kept current.
+let showErrors = false;
+
+function missingFields() {
+    const noSize = pickedDishes().filter(d => !partyList.get(d.name)).length;
+    const guests = Number($('#guests').value);
+    return {
+        noSize,
+        guests: !(guests >= 1),
+        date: !$('#event-date').value || ($('#event-date').min && $('#event-date').value < $('#event-date').min),
+    };
+}
+
+function updateFormErrors() {
+    if (!showErrors) return true;
+    const m = missingFields();
+    $('#picked').querySelectorAll('[data-size]').forEach(sel => {
+        sel.toggleAttribute('aria-invalid', !sel.value);
+    });
+    $('#guests').toggleAttribute('aria-invalid', m.guests);
+    $('#event-date').toggleAttribute('aria-invalid', m.date);
+    const parts = [
+        m.noSize ? t('missingSize')(m.noSize) : '',
+        m.guests ? t('missingGuests') : '',
+        m.date ? t('missingDate') : '',
+    ].filter(Boolean);
+    const box = $('#form-error');
+    box.hidden = parts.length === 0;
+    box.textContent = parts.length ? `${t('missingIntro')} ${parts.join(', ')}.` : '';
+    return parts.length === 0;
+}
+
+// Returns true when the list can be sent; otherwise shows what's missing
+function checkForm() {
+    showErrors = true;
+    if (updateFormErrors()) return true;
+    const first = $('#picked [data-size][aria-invalid]') || $('#event-form [aria-invalid]');
+    if (first) {
+        first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        first.focus({ preventScroll: true });
+    }
+    toast(t('toastMissing'));
+    return false;
+}
+
 async function copyList() {
+    if (!checkForm()) return;
     try {
         await navigator.clipboard.writeText(buildMessage());
         toast(t('toastCopied'));
@@ -804,6 +872,7 @@ function bindEvents() {
         partyList.set(byId.get(select.dataset.size).name, select.value);
         saveList();
         updateWhatsappLink();
+        updateFormErrors();
     });
 
     // Close dialogs when clicking the backdrop
@@ -837,13 +906,15 @@ function bindEvents() {
     });
 
     $('#fab').addEventListener('click', () => $('#drawer').showModal());
-    $('#event-form').addEventListener('input', updateWhatsappLink);
+    $('#event-form').addEventListener('input', () => { updateWhatsappLink(); updateFormErrors(); });
     $('#event-form').addEventListener('submit', e => e.preventDefault());
     $('#copy-list').addEventListener('click', copyList);
     document.querySelectorAll('#send-whatsapp, #send-sms, #send-email').forEach(link => link.addEventListener('click', e => {
         if (partyList.size === 0) {
             e.preventDefault();
             toast(t('toastAddFirst'));
+        } else if (!checkForm()) {
+            e.preventDefault();
         }
     }));
     $('#clear-list').addEventListener('click', () => {

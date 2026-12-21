@@ -32,7 +32,7 @@
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
-  <link rel="stylesheet" href="./src/catering.css">
+  <link rel="stylesheet" href="./src/catering.css?v=2">
   <!-- Without JavaScript nothing can play or close the intro: skip it -->
   <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -461,14 +461,18 @@
     <p class="picked-count" id="picked-count"></p>
     <ul class="picked" id="picked"></ul>
 
-    <form class="event-form" id="event-form">
-      <div class="field">
-        <label for="guests" data-t="guests">Número de invitados</label>
-        <input id="guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="40">
+    <form class="event-form" id="event-form" novalidate>
+      <div class="field field-wide">
+        <label for="customer-name"><span data-t="customerName">Nombre</span> <span class="optional" data-t="optional">(opcional)</span></label>
+        <input id="customer-name" name="name" type="text" autocomplete="name">
       </div>
       <div class="field">
-        <label for="event-date" data-t="eventDate">Fecha del evento</label>
-        <input id="event-date" name="date" type="date">
+        <label for="guests"><span data-t="guests">Número de invitados</span> <span class="required" aria-hidden="true">*</span></label>
+        <input id="guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="40" required>
+      </div>
+      <div class="field">
+        <label for="event-date"><span data-t="eventDate">Fecha del evento</span> <span class="required" aria-hidden="true">*</span></label>
+        <input id="event-date" name="date" type="date" required>
       </div>
       <div class="field field-wide">
         <label for="notes"><span data-t="notes">Notas</span> <span class="optional" data-t="optional">(opcional)</span></label>
@@ -478,6 +482,8 @@
   </div>
 
   <div class="drawer-foot">
+    <p class="deposit-note"><span data-t="depositNote">Se requiere un depósito del 50%. Aceptamos Zelle, efectivo y tarjeta.</span></p>
+    <p class="form-error" id="form-error" role="alert" hidden></p>
     <a class="btn btn-whatsapp" id="send-whatsapp" href="https://wa.me/13476862462" target="_blank" rel="noopener">
       <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> <span data-t="sendWhatsapp">Enviar lista por WhatsApp</span>
     </a>
@@ -516,7 +522,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./src/catering.js?v=8"></script>
+<script src="./src/catering.js?v=9"></script>
 <script defer src="./src/winter.js?v=1"></script>
 </body>
 </html>
