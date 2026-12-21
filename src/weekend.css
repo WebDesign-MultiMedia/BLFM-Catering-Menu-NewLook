@@ -824,3 +824,19 @@
     min-height: 0;
     max-height: none;
 }
+
+/* Wide-photo cards: the "tap to enlarge" label goes under the photo,
+   not over it, so the whole tray / container stays visible */
+.wk-dish--top .wk-zoom {
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+}
+
+.wk-dish--top .wk-zoom-tag {
+    position: static;
+    align-self: center;
+    margin-top: .4rem;
+    padding: .3em .9em;
+    border-radius: 999px;
+}
