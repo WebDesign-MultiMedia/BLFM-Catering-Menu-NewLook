@@ -118,11 +118,6 @@ const EVENTS = [
     { img: 'evento-pollo-rostizado', es: 'Pollo rostizado en charola', en: 'Roast chicken trays' },
     { img: 'evento-pollo-ejotes', es: 'Pollo en salsa con ejotes', en: 'Chicken in sauce with green beans' },
     { img: 'evento-pastas', es: 'Mesa de pastas y carnes', en: 'Pasta and meats' },
-    { img: 'evento-bistec', es: 'Bistec a la mexicana', en: 'Mexican-style steak' },
-    { img: 'evento-pernil', es: 'Pernil enchilado', en: 'Spicy roast pork' },
-    { img: 'evento-pollo-frito', es: 'Pollo frito', en: 'Fried chicken' },
-    { img: 'evento-mole', es: 'Mole poblano', en: 'Mole poblano' },
-    { img: 'evento-adobo', es: 'Adobo de puerco', en: 'Pork adobo' },
 ].map((ev, i) => ({ ...ev, id: `e${i}` }));
 
 const TRAY_SIZES = ['media', 'entera'];
