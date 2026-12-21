@@ -1479,6 +1479,7 @@ dialog::backdrop {
 }
 
 .field input,
+.field select,
 .field textarea {
     display: block;
     width: 100%;
@@ -1515,6 +1516,7 @@ dialog::backdrop {
 }
 
 .field input:focus,
+.field select:focus,
 .field textarea:focus,
 .size-select:focus {
     outline: none;
@@ -2223,6 +2225,7 @@ dialog::backdrop {
 }
 
 .field input[aria-invalid],
+.field select[aria-invalid],
 .size-select[aria-invalid] {
     border-color: var(--danger);
     box-shadow: 0 0 0 2px var(--danger);
@@ -2251,4 +2254,8 @@ dialog::backdrop {
     font-size: 0.88rem;
     font-weight: 700;
     text-align: center;
+}
+
+.field[hidden] {
+    display: none;
 }

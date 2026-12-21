@@ -188,6 +188,16 @@ const STRINGS = {
         traySize: 'Tamaño de charola',
         sizeAny: 'Elige tamaño…',
         customerName: 'Nombre',
+        eventType: 'Tipo de evento',
+        eventTypeAny: 'Elige el tipo de evento…',
+        eventTypeOther: '¿Qué tipo de evento?',
+        eventTypes: {
+            cumpleanos: 'Cumpleaños', bautizo: 'Bautizo', comunion: 'Primera Comunión',
+            quinceanera: 'Quinceañera', boda: 'Boda', babyshower: 'Baby Shower',
+            graduacion: 'Graduación', oficina: 'Evento de oficina', navidad: 'Fiesta navideña / Posada',
+            otro: 'Otro',
+        },
+        missingEventType: 'el tipo de evento',
         depositNote: 'Se requiere un depósito del 50%. Aceptamos Zelle, efectivo y tarjeta.',
         missingIntro: 'Para enviar tu lista, falta:',
         missingSize: n => n === 1 ? 'el tamaño de charola de 1 platillo' : `el tamaño de charola de ${n} platillos`,
@@ -219,6 +229,7 @@ const STRINGS = {
         msgIntro: `¡Hola! Me gustaría una cotización de catering de Buffet Lucia's Fiesta Mexicana ${SEASON_EMOJI}`,
         msgDishes: 'Platillos:',
         msgName: 'Nombre',
+        msgEventType: 'Tipo de evento',
         msgGuests: 'Invitados',
         msgDate: 'Fecha del evento',
         msgNotes: 'Notas',
@@ -285,6 +296,16 @@ const STRINGS = {
         traySize: 'Tray size',
         sizeAny: 'Choose size…',
         customerName: 'Name',
+        eventType: 'Event type',
+        eventTypeAny: 'Choose the event type…',
+        eventTypeOther: 'What kind of event?',
+        eventTypes: {
+            cumpleanos: 'Birthday', bautizo: 'Baptism', comunion: 'First Communion',
+            quinceanera: 'Quinceañera', boda: 'Wedding', babyshower: 'Baby Shower',
+            graduacion: 'Graduation', oficina: 'Office event', navidad: 'Holiday party / Posada',
+            otro: 'Other',
+        },
+        missingEventType: 'the event type',
         depositNote: 'A 50% deposit is required. We accept Zelle, cash and card.',
         missingIntro: 'To send your list, please add:',
         missingSize: n => n === 1 ? 'the tray size for 1 dish' : `the tray size for ${n} dishes`,
@@ -316,6 +337,7 @@ const STRINGS = {
         msgIntro: `Hola! I'd like a catering quote from Buffet Lucia's Fiesta Mexicana ${SEASON_EMOJI}`,
         msgDishes: 'Dishes:',
         msgName: 'Name',
+        msgEventType: 'Event type',
         msgGuests: 'Guests',
         msgDate: 'Event date',
         msgNotes: 'Notes',
@@ -402,6 +424,7 @@ function applyStaticText() {
     document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.lang === state.lang));
     $('#search').placeholder = t('searchPlaceholder');
     $('#notes').placeholder = t('notesPlaceholder');
+    renderEventTypes();
     $('#chips').setAttribute('aria-label', t('filterLabel'));
 }
 
@@ -652,19 +675,37 @@ function refreshListUi() {
     updateFormErrors();
 }
 
+// Event type: stored by key, shown and sent in the current language
+function renderEventTypes() {
+    const select = $('#event-type');
+    const current = select.value;
+    select.innerHTML = `<option value="">${t('eventTypeAny')}</option>` +
+        Object.entries(t('eventTypes')).map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
+    select.value = current;
+}
+
+function eventTypeText() {
+    const key = $('#event-type').value;
+    if (!key) return '';
+    if (key === 'otro') return $('#event-type-other').value.trim();
+    return t('eventTypes')[key];
+}
+
 function buildMessage() {
     const dishes = pickedDishes().map(d => {
         const size = partyList.get(d.name);
         return `• ${d.name}${size ? ` (${t('msgTray')(t('sizes')[size])})` : ''}`;
     });
     const name = $('#customer-name').value.trim();
+    const eventType = eventTypeText();
     const guests = $('#guests').value.trim();
     const date = $('#event-date').value;
     const notes = $('#notes').value.trim();
 
     const lines = [t('msgIntro'), '', t('msgDishes'), ...dishes];
-    if (name || guests || date) lines.push('');
+    if (name || eventType || guests || date) lines.push('');
     if (name) lines.push(`${t('msgName')}: ${name}`);
+    if (eventType) lines.push(`${t('msgEventType')}: ${eventType}`);
     if (guests) lines.push(`${t('msgGuests')}: ${guests}`);
     if (date) {
         const pretty = new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
@@ -685,7 +726,7 @@ function updateWhatsappLink() {
     document.querySelectorAll('#send-whatsapp, #send-sms, #send-email').forEach(link => link.setAttribute('aria-disabled', !hasItems));
 }
 
-// Tray size for every dish, number of guests and event date are required.
+// Tray size for every dish, event type, number of guests and event date are required.
 // Problems are only flagged after the first send attempt, then kept current.
 let showErrors = false;
 
@@ -694,6 +735,7 @@ function missingFields() {
     const guests = Number($('#guests').value);
     return {
         noSize,
+        eventType: !eventTypeText(),
         guests: !(guests >= 1),
         date: !$('#event-date').value || ($('#event-date').min && $('#event-date').value < $('#event-date').min),
     };
@@ -705,10 +747,14 @@ function updateFormErrors() {
     $('#picked').querySelectorAll('[data-size]').forEach(sel => {
         sel.toggleAttribute('aria-invalid', !sel.value);
     });
+    const type = $('#event-type').value;
+    $('#event-type').toggleAttribute('aria-invalid', !type);
+    $('#event-type-other').toggleAttribute('aria-invalid', type === 'otro' && m.eventType);
     $('#guests').toggleAttribute('aria-invalid', m.guests);
     $('#event-date').toggleAttribute('aria-invalid', m.date);
     const parts = [
         m.noSize ? t('missingSize')(m.noSize) : '',
+        m.eventType ? t('missingEventType') : '',
         m.guests ? t('missingGuests') : '',
         m.date ? t('missingDate') : '',
     ].filter(Boolean);
@@ -907,6 +953,13 @@ function bindEvents() {
 
     $('#fab').addEventListener('click', () => $('#drawer').showModal());
     $('#event-form').addEventListener('input', () => { updateWhatsappLink(); updateFormErrors(); });
+    $('#event-type').addEventListener('change', () => {
+        const other = $('#event-type').value === 'otro';
+        $('#event-type-other-field').hidden = !other;
+        if (other) $('#event-type-other').focus();
+        updateWhatsappLink();
+        updateFormErrors();
+    });
     $('#event-form').addEventListener('submit', e => e.preventDefault());
     $('#copy-list').addEventListener('click', copyList);
     document.querySelectorAll('#send-whatsapp, #send-sms, #send-email').forEach(link => link.addEventListener('click', e => {

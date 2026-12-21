@@ -32,7 +32,7 @@
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
-  <link rel="stylesheet" href="./src/catering.css?v=2">
+  <link rel="stylesheet" href="./src/catering.css?v=3">
   <!-- Without JavaScript nothing can play or close the intro: skip it -->
   <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -466,6 +466,14 @@
         <label for="customer-name"><span data-t="customerName">Nombre</span> <span class="optional" data-t="optional">(opcional)</span></label>
         <input id="customer-name" name="name" type="text" autocomplete="name">
       </div>
+      <div class="field field-wide">
+        <label for="event-type"><span data-t="eventType">Tipo de evento</span> <span class="required" aria-hidden="true">*</span></label>
+        <select id="event-type" name="event-type" required></select>
+      </div>
+      <div class="field field-wide" id="event-type-other-field" hidden>
+        <label for="event-type-other" data-t="eventTypeOther">¿Qué tipo de evento?</label>
+        <input id="event-type-other" name="event-type-other" type="text" maxlength="60" required>
+      </div>
       <div class="field">
         <label for="guests"><span data-t="guests">Número de invitados</span> <span class="required" aria-hidden="true">*</span></label>
         <input id="guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="40" required>
@@ -522,7 +530,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./src/catering.js?v=9"></script>
+<script src="./src/catering.js?v=10"></script>
 <script defer src="./src/winter.js?v=1"></script>
 </body>
 </html>
