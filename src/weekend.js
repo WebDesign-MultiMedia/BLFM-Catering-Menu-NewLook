@@ -37,7 +37,7 @@
     // unitImg: a different photo per option; null = no photo for that option
     // (carnitas: no photo for media charola for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
+    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra-2', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
     { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
   ];
 
