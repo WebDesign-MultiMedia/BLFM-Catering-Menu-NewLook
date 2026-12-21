@@ -840,3 +840,7 @@
     padding: .3em .9em;
     border-radius: 999px;
 }
+
+.wk-zoom[hidden] {
+    display: none;
+}

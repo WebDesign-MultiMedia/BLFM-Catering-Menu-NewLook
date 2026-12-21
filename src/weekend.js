@@ -34,9 +34,10 @@
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
     { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
-    // unitImg: a different photo per option (carnitas: round container by the pound, its own whole-tray photo)
+    // unitImg: a different photo per option; null = no photo for that option
+    // (carnitas: only "por libra" has a photo for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra', entera: 'carnitas-entera' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra', media: null, entera: null }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
   ];
 
@@ -249,14 +250,20 @@
 
   // The photo for the option picked on the card
   function photoFor(d, unit) {
-    return (d.unitImg && d.unitImg[unit]) || d.img;
+    if (d.unitImg && unit in d.unitImg) return d.unitImg[unit];
+    return d.img || null;
+  }
+
+  function hasPhotos(d) {
+    return !!d.img || (d.unitImg && Object.keys(d.unitImg).some(function (u) { return d.unitImg[u]; }));
   }
 
   function cardHtml(d) {
     var p = picks[d.id];
-    var media = d.img
-      ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomLabel') + ': ' + d.name) + '">' +
-        '<img class="wk-photo" src="./imgs/catering/sm/' + photoFor(d, p.unit) + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
+    var photo = photoFor(d, p.unit);
+    var media = hasPhotos(d)
+      ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomLabel') + ': ' + d.name) + '"' + (photo ? '' : ' hidden') + '>' +
+        '<img class="wk-photo" src="./imgs/catering/sm/' + (photo || photoFor(d, d.units[0])) + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
         '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
       : '<div class="wk-photo wk-photo--icon">' + ICON_SOUP + '</div>';
     var opts = d.units.length > 1
@@ -612,7 +619,7 @@
 
   function openPhoto(id) {
     var d = dish(id);
-    if (!d || !d.img) return;
+    if (!d || !photoFor(d, picks[id].unit)) return;
     if (!lightbox) {
       lightbox = document.createElement('dialog');
       lightbox.className = 'wk-lightbox';
@@ -636,7 +643,10 @@
     card.querySelector('.wk-step-val').textContent = t('qtyLabel')(p.unit, p.qty);
     card.querySelector('[data-pick][data-delta="-1"]').disabled = p.qty <= 1;
     var photo = card.querySelector('img.wk-photo');
-    if (photo) photo.src = './imgs/catering/sm/' + photoFor(dish(id), p.unit) + '.webp';
+    var src = photoFor(dish(id), p.unit);
+    if (photo && src) photo.src = './imgs/catering/sm/' + src + '.webp';
+    var zoom = card.querySelector('.wk-zoom');
+    if (zoom) zoom.hidden = !src;
   }
 
   function addPick(id) {
