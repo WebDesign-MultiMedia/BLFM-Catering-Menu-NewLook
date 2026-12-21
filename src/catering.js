@@ -112,7 +112,6 @@ const RENAMED = {
 // Photos from real events (viewer only, not orderable)
 const EVENTS = [
     { img: 'evento-mesa', es: 'Mesa de catering', en: 'Catering table' },
-    { img: 'evento-costillas', es: 'Costillas en salsa', en: 'Ribs in sauce' },
     { img: 'evento-mesa-completa', es: 'Mesa completa de catering', en: 'Full catering spread' },
     { img: 'evento-mariscos', es: 'Mariscos y guarniciones', en: 'Seafood and sides' },
     { img: 'evento-pollo-rostizado', es: 'Pollo rostizado en charola', en: 'Roast chicken trays' },
