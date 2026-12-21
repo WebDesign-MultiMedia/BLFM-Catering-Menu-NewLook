@@ -34,9 +34,9 @@
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
     { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', units: ['lb', 'media', 'entera'], popular: true },
-    // unitImg: a different photo for one option (carnitas by the pound come in a round container)
+    // unitImg: a different photo per option (carnitas: round container by the pound, its own whole-tray photo)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra', entera: 'carnitas-entera' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
   ];
 
