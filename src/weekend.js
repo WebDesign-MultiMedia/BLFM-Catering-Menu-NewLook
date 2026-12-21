@@ -35,7 +35,8 @@
   var DISHES = [
     { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', units: ['lb', 'media', 'entera'], popular: true },
     // unitImg: a different photo for one option (carnitas by the pound come in a round container)
-    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra' }, units: ['lb', 'media', 'entera'], popular: true },
+    // photoTop: the photo goes across the top of the card, full width (wide photos)
+    { id: 'carnitas', name: 'Carnitas', img: 'carnitas', unitImg: { lb: 'carnitas-libra' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', units: ['unit'], soon: true }
   ];
 
@@ -265,7 +266,7 @@
             (p.unit === u ? ' checked' : '') + '><span>' + esc(t('units')[u]) + '</span></label>';
         }).join('') + '</fieldset>'
       : '';
-    return '<article class="wk-dish wx-snowy" data-id="' + d.id + '">' + media +
+    return '<article class="wk-dish wx-snowy' + (d.photoTop ? ' wk-dish--top' : '') + '" data-id="' + d.id + '">' + media +
       '<div class="wk-body">' +
       '<h3 class="wk-name">' + esc(d.name) +
       (d.popular ? ' <span class="wk-badge">' + esc(t('favorite')) + '</span>' : '') + '</h3>' +

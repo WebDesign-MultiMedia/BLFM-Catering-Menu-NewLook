@@ -806,3 +806,21 @@
     line-height: 1;
     cursor: pointer;
 }
+
+/* Cards with a wide photo (carnitas): photo across the top, full width */
+.wk-dish--top {
+    grid-template-columns: 1fr;
+}
+
+.wk-dish--top .wk-zoom {
+    width: 100%;
+    justify-content: center;
+}
+
+.wk-dish--top .wk-photo,
+.wk-dish--top .wk-zoom .wk-photo {
+    width: 100%;
+    height: 220px;
+    min-height: 0;
+    max-height: none;
+}
