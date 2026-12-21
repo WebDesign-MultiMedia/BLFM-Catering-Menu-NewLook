@@ -80,7 +80,7 @@
     margin-left: 4px;
     padding: 2px 8px;
     border-radius: 999px;
-    background: var(--wx-green, #2f8a4f);
+    background: #2b8049; /* a shade darker than --wx-green: white text needs 4.5:1 */
     color: #fff;
     font-family: var(--font-body, system-ui);
     font-size: 0.66rem;
@@ -843,4 +843,12 @@
 
 .wk-zoom[hidden] {
     display: none;
+}
+
+/* Until src/weekend.js has drawn the order builder, hold a screen's worth of
+   space for it: the Saturday/Sunday box below then starts off-screen instead
+   of being pushed down after the first paint (a layout shift). Only when
+   JavaScript runs (the "js" class is set in <head>). */
+.js #wk-builder:not(.is-ready) {
+    min-height: 100vh;
 }

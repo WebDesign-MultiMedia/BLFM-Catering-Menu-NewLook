@@ -264,7 +264,7 @@
     var p = picks[d.id];
     var photo = photoFor(d, p.unit);
     var media = hasPhotos(d)
-      ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomLabel') + ': ' + d.name) + '"' + (photo ? '' : ' hidden') + '>' +
+      ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomHint') + ': ' + d.name) + '"' + (photo ? '' : ' hidden') + '>' +
         '<img class="wk-photo" src="./imgs/catering/sm/' + (photo || photoFor(d, d.units[0])) + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
         '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
       : '<div class="wk-photo wk-photo--icon">' + ICON_SOUP + '</div>';
@@ -750,6 +750,7 @@
   });
 
   render();
+  root.classList.add('is-ready'); // releases the space held for it (no layout shift)
 
   // Hide the floating bar while the order box itself is on screen
   if ('IntersectionObserver' in window) {

@@ -258,13 +258,16 @@ body > .page {
     will-change: transform, opacity;
 }
 
-.hero.wx-hero,
-.legal-hero.wx-hero,
-.quote-hero.wx-hero {
+/* The room is reserved from the first paint (not only once winter.js has
+   added .wx-hero): otherwise everything below jumped down when the script
+   ran, a large layout shift in Lighthouse. Each page has one of these. */
+.hero,
+.legal-hero,
+.quote-hero {
     padding-bottom: calc(var(--wx-pine-h) + 12px);
 }
 
-.col > .brand.wx-hero {
+.col > .brand {
     margin-bottom: calc(var(--wx-pine-h) * 0.85);
 }
 
