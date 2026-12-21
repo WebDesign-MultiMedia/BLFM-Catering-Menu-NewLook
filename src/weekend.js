@@ -29,11 +29,11 @@
   // Where Zelle payments go (from the restaurant's Zelle QR code)
   var ZELLE = { phone: '3476862462', shown: '(347) 686-2462', name: 'LUCIA' };
 
-  // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'unit' (consomé, for now)
+  // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'taco' (chivo tacos) | 'unit' (consomé, for now)
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
-    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { taco: 'chivo-taco' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
     // unitImg: a different photo per option; null = no photo for that option
     // (carnitas: only "por libra" has a photo for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
@@ -63,11 +63,12 @@
       soonText: 'Estamos preparando esta página para que puedas ordenar desde aquí. Ya puedes ver el menú; por ahora, llámanos al (347) 686-2462 para hacer tu pedido.',
       favorite: 'Favorito',
       howMuch: '¿Cómo lo quieres?',
-      units: { lb: 'Por libra', media: 'Media charola', entera: 'Charola entera', unit: 'Cantidad' },
+      units: { lb: 'Por libra', media: 'Media charola', entera: 'Charola entera', taco: 'Tacos', unit: 'Cantidad' },
       qtyLabel: function (u, n) {
         if (u === 'lb') return n + ' lb';
         if (u === 'media') return n + (n === 1 ? ' media charola' : ' medias charolas');
         if (u === 'entera') return n + (n === 1 ? ' charola entera' : ' charolas enteras');
+        if (u === 'taco') return n + (n === 1 ? ' taco' : ' tacos');
         return String(n);
       },
       soon: 'Tamaños de consomé: muy pronto',
@@ -128,11 +129,12 @@
       soonText: 'We\'re getting this page ready so you can order right here. You can already browse the menu; for now, call us at (347) 686-2462 to place your order.',
       favorite: 'Favorite',
       howMuch: 'How would you like it?',
-      units: { lb: 'By the pound', media: 'Half tray', entera: 'Whole tray', unit: 'Quantity' },
+      units: { lb: 'By the pound', media: 'Half tray', entera: 'Whole tray', taco: 'Tacos', unit: 'Quantity' },
       qtyLabel: function (u, n) {
         if (u === 'lb') return n + ' lb';
         if (u === 'media') return n + (n === 1 ? ' half tray' : ' half trays');
         if (u === 'entera') return n + (n === 1 ? ' whole tray' : ' whole trays');
+        if (u === 'taco') return n + (n === 1 ? ' taco' : ' tacos');
         return String(n);
       },
       soon: 'Consomé sizes: coming soon',

@@ -41,6 +41,7 @@ const UNITS = {
   lb: (n) => `${n} lb`,
   media: (n) => (n === 1 ? '1 media charola' : `${n} medias charolas`),
   entera: (n) => (n === 1 ? '1 charola entera' : `${n} charolas enteras`),
+  taco: (n) => (n === 1 ? '1 taco' : `${n} tacos`),
   unit: (n) => `${n}`,
 };
 const DAYS = { sat: 'Sábado (1980 Unionport Rd)', sun: 'Domingo (1208 Morrison Ave)' };

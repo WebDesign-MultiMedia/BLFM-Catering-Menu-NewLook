@@ -104,3 +104,11 @@ test('without the POS settings a card order still saves', async () => {
   assert.equal(res.body.pay, null);
   assert.equal(calls.length, 1);
 });
+
+test('chivo tacos are saved to the sheet', async () => {
+  useFetch({ status: 200, body: {} });
+  const res = await send(order({ pay: 'cash', lines: [{ id: 'chivo', unit: 'taco', qty: 3 }] }));
+  assert.equal(res.statusCode, 200);
+  const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
+  assert.ok(sheet && String(sheet.init.body).includes('Barbacoa de Chivo: 3 tacos'));
+});
