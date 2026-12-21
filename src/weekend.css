@@ -857,3 +857,83 @@
 .wk-dish--nophoto {
     grid-template-columns: 1fr;
 }
+
+/* Dish options in a 2 x 2 grid of compact chips: four options used to wrap
+   onto three ragged rows and made the cards tall with empty space */
+.wk-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.wk-opts legend {
+    grid-column: 1 / -1;
+    margin-bottom: 0.1rem;
+}
+
+.wk-opts .wk-chip span {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.wk-dish .wk-body {
+    gap: 0.5rem;
+}
+
+/* Side photo: centred in its column with the "tap to enlarge" label right
+   under it (not pinned to the bottom of a tall card) */
+.wk-dish:not(.wk-dish--top) .wk-zoom {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    overflow: visible;
+}
+
+.wk-dish:not(.wk-dish--top) .wk-zoom .wk-photo {
+    height: auto;
+    min-height: 0;
+    max-height: 170px;
+    align-self: center;
+}
+
+.wk-dish:not(.wk-dish--top) .wk-zoom-tag {
+    position: static;
+    padding: 0.25em 0.7em;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+}
+
+/* Counter and Agregar share a row when they fit */
+.wk-dish .wk-step-btn {
+    width: 30px;
+    height: 30px;
+}
+
+.wk-dish .wk-step-val {
+    min-width: 2.6rem;
+    font-size: 0.82rem;
+}
+
+.wk-dish .wk-add {
+    flex: 1 1 5.5rem;
+    min-height: 36px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.88rem;
+}
+
+.wk-dish .wk-row {
+    gap: 0.4rem;
+}
+
+.wk-dish .wk-add {
+    flex: 1 0 auto;
+    padding: 0.4rem 0.55rem;
+    white-space: nowrap;
+}
