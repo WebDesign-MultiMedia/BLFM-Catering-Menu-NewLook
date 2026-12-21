@@ -33,6 +33,8 @@
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
   <link rel="stylesheet" href="./src/catering.css">
+  <!-- Without JavaScript nothing can play or close the intro: skip it -->
+  <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
   <script>(function () { var seen = !!location.hash; try { seen = seen || !!sessionStorage.getItem('blfm-intro'); } catch (e) {} if (seen) document.documentElement.classList.add('intro-seen'); })();</script>
 
