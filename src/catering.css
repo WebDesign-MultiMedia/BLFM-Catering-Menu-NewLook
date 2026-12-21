@@ -2200,3 +2200,18 @@ dialog::backdrop {
         display: none;
     }
 }
+
+/* Plain dish list in index.html (search engines, no JavaScript); replaced by the cards on load */
+.menu-static {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+}
+.menu-static li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+}
