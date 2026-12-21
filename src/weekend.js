@@ -35,9 +35,9 @@
   var DISHES = [
     { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { taco: 'chivo-taco-2' }, photoTop: true, units: ['lb', 'media', 'entera', 'taco'], popular: true },
     // unitImg: a different photo per option; null = no photo for that option
-    // (carnitas: only "por libra" has a photo for now)
+    // (carnitas: no photo for media charola for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra', media: null, entera: null }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
+    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra', media: null, entera: 'carnitas-entera-2' }, photoTop: true, units: ['lb', 'media', 'entera'], popular: true },
     { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
   ];
 
