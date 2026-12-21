@@ -852,3 +852,8 @@
 .js #wk-builder:not(.is-ready) {
     min-height: 100vh;
 }
+
+/* An option with no photo (carnitas media charola): text uses the full width */
+.wk-dish--nophoto {
+    grid-template-columns: 1fr;
+}

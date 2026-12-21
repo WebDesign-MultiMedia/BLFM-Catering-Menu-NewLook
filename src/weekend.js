@@ -33,12 +33,12 @@
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
-    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { lb: 'chivo-libra', entera: 'chivo-entera-weekend', taco: 'chivo-taco-2' }, photoTop: true, units: ['taco', 'lb', 'media', 'entera'], popular: true },
+    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { lb: 'chivo-libra', entera: 'chivo-entera-weekend', taco: 'chivo-taco-2' }, units: ['taco', 'lb', 'media', 'entera'], popular: true },
     // unitImg: a different photo per option; null = no photo for that option
     // (carnitas: no photo for media charola for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra-2', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, photoTop: true, units: ['taco', 'lb', 'media', 'entera'], popular: true },
-    { id: 'consome', name: 'Consomé', img: 'consome', photoTop: true, units: ['unit'], soon: true }
+    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra-2', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, units: ['taco', 'lb', 'media', 'entera'], popular: true },
+    { id: 'consome', name: 'Consomé', img: 'consome', units: ['unit'], soon: true }
   ];
 
   var DAYS = {
@@ -275,7 +275,7 @@
             (p.unit === u ? ' checked' : '') + '><span>' + esc(t('units')[u]) + '</span></label>';
         }).join('') + '</fieldset>'
       : '';
-    return '<article class="wk-dish wx-snowy' + (d.photoTop ? ' wk-dish--top' : '') + '" data-id="' + d.id + '">' + media +
+    return '<article class="wk-dish wx-snowy' + (d.photoTop ? ' wk-dish--top' : '') + (photo ? '' : ' wk-dish--nophoto') + '" data-id="' + d.id + '">' + media +
       '<div class="wk-body">' +
       '<h3 class="wk-name">' + esc(d.name) +
       (d.popular ? ' <span class="wk-badge">' + esc(t('favorite')) + '</span>' : '') + '</h3>' +
@@ -649,6 +649,7 @@
     if (photo && src) photo.src = './imgs/catering/sm/' + src + '.webp';
     var zoom = card.querySelector('.wk-zoom');
     if (zoom) zoom.hidden = !src;
+    if (zoom) card.classList.toggle('wk-dish--nophoto', !src);
   }
 
   function addPick(id) {
