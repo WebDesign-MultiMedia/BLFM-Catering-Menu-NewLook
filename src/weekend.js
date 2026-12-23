@@ -256,6 +256,11 @@
     return d.img || null;
   }
 
+  // Describes the photo for search engines (the button's own label is what screen readers say)
+  function photoAlt(d, unit) {
+    return d.name + (d.units.length > 1 ? ' – ' + t('units')[unit] : '');
+  }
+
   function hasPhotos(d) {
     return !!d.img || (d.unitImg && Object.keys(d.unitImg).some(function (u) { return d.unitImg[u]; }));
   }
@@ -265,7 +270,7 @@
     var photo = photoFor(d, p.unit);
     var media = hasPhotos(d)
       ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomHint') + ': ' + d.name) + '"' + (photo ? '' : ' hidden') + '>' +
-        '<img class="wk-photo" src="./imgs/catering/sm/' + (photo || photoFor(d, d.units[0])) + '.webp" alt="" width="400" height="533" loading="lazy" decoding="async">' +
+        '<img class="wk-photo" src="./imgs/catering/sm/' + (photo || photoFor(d, d.units[0])) + '.webp" alt="' + esc(photoAlt(d, p.unit)) + '" width="400" height="533" loading="lazy" decoding="async">' +
         '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
       : '<div class="wk-photo wk-photo--icon">' + ICON_SOUP + '</div>';
     var opts = d.units.length > 1
@@ -646,7 +651,7 @@
     card.querySelector('[data-pick][data-delta="-1"]').disabled = p.qty <= 1;
     var photo = card.querySelector('img.wk-photo');
     var src = photoFor(dish(id), p.unit);
-    if (photo && src) photo.src = './imgs/catering/sm/' + src + '.webp';
+    if (photo && src) { photo.src = './imgs/catering/sm/' + src + '.webp'; photo.alt = photoAlt(dish(id), p.unit); }
     var zoom = card.querySelector('.wk-zoom');
     if (zoom) zoom.hidden = !src;
     if (zoom) card.classList.toggle('wk-dish--nophoto', !src);
