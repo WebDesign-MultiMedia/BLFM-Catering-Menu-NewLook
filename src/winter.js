@@ -9,7 +9,7 @@
    - Snowmen in sombreros that slide in from the sides.
    - 3D scroll reveals and pointer tilt on cards.
    - A Bronx rowhouse street with a delivery truck above the footer
-     (pinned, horizontally scrolling version on /home).
+     (bigger version with the logo badge on /home; it plays on its own).
    Reduced motion: the scenery still renders, but nothing moves.
    ========================================================================== */
 (function () {
@@ -327,14 +327,11 @@
             pin = make('section', 'wx-pin',
                 '<div class="wx-pin-stage">' +
                 '<div class="wx-pin-badge">' + (src ? '<img src="' + src + '" alt="" width="290" height="110">' : '') + '</div>' +
-                '<div class="wx-town wx-town-pinned"><div class="wx-town-track">' + houses + houses + '</div>' +
-                '<div class="wx-truck">' + TRUCK + '</div></div>' +
+                '<div class="wx-town wx-town-pinned"><div class="wx-town-track wx-loop">' + houses + houses + '</div>' +
+                '<div class="wx-truck wx-driving">' + TRUCK + '</div></div>' +
                 '</div>');
             page.parentNode.insertBefore(pin, page.nextSibling);
             pin.parentNode.insertBefore(make('div', 'wx-ground'), pin.nextSibling);
-            pin.track = $('.wx-town-track', pin);
-            pin.badge = $('.wx-pin-badge', pin);
-            pin.wheels = $$('.wx-wheel', pin);
             return;
         }
 
@@ -432,17 +429,6 @@
             var p = clamp((y - Math.max(0, heroBottom - vh * 0.55)) / (vh * 0.45), 0, 1);
             hero.style.transform = p ? 'perspective(1200px) translate3d(0,' + (p * 40).toFixed(1) + 'px,0) rotateX(' + (p * 14).toFixed(2) + 'deg)' : '';
             hero.style.opacity = p ? (1 - p * 0.55).toFixed(3) : '';
-        }
-
-        if (pin && !reduce) {
-            var top = docTop(pin) - y;
-            var span = pin.offsetHeight - vh;
-            var prog = clamp(-top / span, 0, 1);
-            var tw = pin.track.scrollWidth / 2;
-            pin.track.style.transform = 'translate3d(' + (-prog * Math.max(0, tw * 2 - window.innerWidth - tw * 0.02)).toFixed(1) + 'px,0,0)';
-            pin.badge.style.transform = 'translate(-50%,0) perspective(900px) rotateY(' + (-25 + prog * 50).toFixed(2) + 'deg) rotateX(' + (8 - prog * 8).toFixed(2) + 'deg) scale(' + (0.9 + Math.sin(prog * Math.PI) * 0.15).toFixed(3) + ')';
-            var spin = 'rotate(' + (prog * 2400).toFixed(1) + 'deg)';
-            pin.wheels.forEach(function (w) { w.style.transform = spin; });
         }
 
         if (Math.abs(pointer.tx - pointer.x) > 0.002 || Math.abs(pointer.ty - pointer.y) > 0.002) requestFrame();

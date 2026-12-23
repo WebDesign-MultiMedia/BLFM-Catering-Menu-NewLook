@@ -762,18 +762,17 @@ body > .page {
     box-shadow: inset 0 6px 0 #ffffff, inset 0 10px 0 #d6eef6;
 }
 
-/* /home: pinned scene; the street scrolls sideways as the page scrolls */
+/* /home: the logo badge over the street. It all moves on its own: the street
+   rolls past, the truck drives and the badge sways (no scrolling needed). */
 .wx-pin {
     position: relative;
-    height: 240vh;
     margin-top: 48px;
 }
 
 .wx-pin-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
+    position: relative;
+    height: clamp(560px, 92vh, 900px);
+    height: clamp(560px, 92svh, 900px);
     overflow: hidden;
     background: linear-gradient(180deg, rgba(14, 68, 82, 0) 0%, rgba(14, 68, 82, 0.35) 100%);
 }
@@ -795,6 +794,17 @@ body > .page {
         inset 0 -12px 0 rgba(166, 223, 240, 0.5);
     transform: translate(-50%, 0);
     will-change: transform;
+    animation: wx-badge-sway 9s ease-in-out infinite;
+}
+
+@keyframes wx-badge-sway {
+    0%, 100% { transform: translate(-50%, 0) perspective(900px) rotateY(-22deg) rotateX(7deg) scale(0.93); }
+    50% { transform: translate(-50%, 0) perspective(900px) rotateY(22deg) rotateX(2deg) scale(1.03); }
+}
+
+/* the street on /home rolls a little faster than the footer streets */
+.wx-pin .wx-loop {
+    animation-duration: 50s;
 }
 
 .wx-pin-badge::before {
@@ -1088,8 +1098,12 @@ body > .page {
         transform: none !important;
     }
 
-    .wx-pin { height: auto; }
-    .wx-pin-stage { position: relative; height: 80vh; }
+    .wx-pin-badge,
+    .wx-pin-badge::before,
+    .wx-loop,
+    .wx-driving .wx-truck-art,
+    .wx-driving .wx-wheel { animation: none; }
+    .wx-pin-stage { height: 80vh; }
     .wx-peek-left { transform: translateX(-38%) rotate(14deg); }
     .wx-peek-right { transform: translateX(38%) rotate(-14deg) scaleX(-1); }
 }
