@@ -2282,3 +2282,10 @@ body.scroll-locked {
     background: rgba(255, 255, 255, 0.06);
     font-weight: 800;
 }
+
+/* Welcome intro: fixed line heights, so the text block keeps its height
+   when the web fonts swap in. The block is centred on screen, and any
+   change in its height re-centred it (a layout shift in Lighthouse). */
+.intro-sub { line-height: 1.5; }      /* the fonts' own spacing, measured */
+.intro-holiday { line-height: 1.5; }
+.intro-brand { line-height: 1.54; }

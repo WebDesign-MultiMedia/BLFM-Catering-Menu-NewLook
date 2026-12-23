@@ -32,7 +32,7 @@
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
-  <link rel="stylesheet" href="./src/catering.css?v=5">
+  <link rel="stylesheet" href="./src/catering.css?v=7">
   <!-- Without JavaScript nothing can play or close the intro: skip it -->
   <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -80,6 +80,9 @@
   <!-- Winter night theme + scenery (loaded last so it re-skins the page) -->
   <link rel="preload" href="./fonts/titan-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/solway-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- the bold weights too (welcome intro, buttons): found late otherwise, and the swap moved the intro (layout shift) -->
+  <link rel="preload" href="./fonts/solway-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/solway-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/winter.css?v=4">
 </head>
 <body>
@@ -213,7 +216,7 @@
     <div class="hero-content">
       <p class="eyebrow" data-t="eyebrow">Navidad · Fiestas · Toda celebración</p>
       <h1 data-t-html="heroTitle">Hacemos Comida Para Eventos <span>Menú</span></h1>
-      <p class="lede" data-t="lede"></p>
+      <p class="lede" data-t="lede">Esta Navidad, reúne a tu familia alrededor de una mesa bien mexicana. Elige tus platillos favoritos, agrégalos a tu lista y envíanosla por WhatsApp para tu cotización.</p>
       <ul class="facts">
         <li data-t="factDelivery">Entregas en toda la ciudad de Nueva York</li>
         <li data-t="factMinimum">Pedido mínimo: 20 personas</li>
@@ -244,7 +247,7 @@
   <section class="events" aria-labelledby="events-title">
     <div class="section-head">
       <h2 id="events-title" data-t="eventsTitle">Eventos reales</h2>
-      <p data-t="eventsSubtitle"></p>
+      <p data-t="eventsSubtitle">Así lucen nuestras charolas en eventos reales</p>
     </div>
     <div class="events-strip" id="events-strip"></div>
     <div class="events-links">
