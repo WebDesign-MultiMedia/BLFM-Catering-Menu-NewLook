@@ -525,6 +525,9 @@
     .day-row i { color: var(--accent); width: 1.1rem; margin-top: 0.2rem; text-align: center; flex-shrink: 0; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .areas { margin-top: 0.9rem; }
+    .areas-text { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+    .areas-list { margin: 0; padding: 0; list-style: none; }
 
     .tag {
       padding: 0.3rem 0.7rem;
@@ -653,6 +656,24 @@
         </section>
         </div>
 
+        <!-- Delivery area: plain text so search engines see every borough and town -->
+        <section class="day areas" aria-labelledby="weekendAreasTitle">
+          <div class="day-head">
+            <h2 class="day-name" id="weekendAreasTitle" data-i18n="weekendAreasTitle">Entregamos en todo NYC</h2>
+          </div>
+          <p class="areas-text" data-i18n="weekendAreasText">Llevamos tu pedido a los cinco condados de la ciudad de Nueva York. También hemos entregado en White Plains, Yonkers y Harrison: pregúntanos por tu zona.</p>
+          <ul class="tags areas-list">
+            <li class="tag">Bronx</li>
+            <li class="tag">Manhattan</li>
+            <li class="tag">Brooklyn</li>
+            <li class="tag">Queens</li>
+            <li class="tag">Staten Island</li>
+            <li class="tag">White Plains</li>
+            <li class="tag">Yonkers</li>
+            <li class="tag">Harrison</li>
+          </ul>
+        </section>
+
         <a href="tel:+13476862462"
            class="card card--primary card--call"
            aria-label="Llamar a Buffet Lucia's Fiesta Mexicana" data-i18n-aria="homeCallAria">
@@ -704,7 +725,7 @@
       setInterval(update, 60000);
     })();
   </script>
-  <script defer src="./src/i18n.js?v=7"></script>
+  <script defer src="./src/i18n.js?v=8"></script>
 <script defer src="./src/weekend.js?v=33"></script>
 <script defer src="./src/winter.js?v=1"></script>
 </body>
