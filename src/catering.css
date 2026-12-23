@@ -2289,3 +2289,74 @@ body.scroll-locked {
 .intro-sub { line-height: 1.5; }      /* the fonts' own spacing, measured */
 .intro-holiday { line-height: 1.5; }
 .intro-brand { line-height: 1.54; }
+
+/* Party list: pickup / delivery choice */
+.choice-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.choice-field legend {
+    padding: 0;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice {
+    position: relative;
+    cursor: pointer;
+}
+
+.choice input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    height: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.choice input:checked + span {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.choice input:focus-visible + span {
+    box-shadow: var(--focus);
+}
+
+.choice input[aria-invalid] + span {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 2px var(--danger);
+}
+
+.field-note {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}

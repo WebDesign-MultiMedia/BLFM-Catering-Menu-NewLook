@@ -187,6 +187,26 @@ const STRINGS = {
         eventType: 'Tipo de evento',
         eventTypeAny: 'Elige el tipo de evento…',
         eventTypeOther: '¿Qué tipo de evento?',
+        service: '¿Recoger o entrega?',
+        servicePickup: 'Recoger en 1980 Unionport Rd',
+        serviceDelivery: 'Entrega a domicilio',
+        zone: 'Zona de entrega',
+        zoneAny: 'Elige la zona…',
+        zones: {
+            bronx: 'Bronx', manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens',
+            staten: 'Staten Island', whiteplains: 'White Plains', yonkers: 'Yonkers', harrison: 'Harrison',
+            otra: 'Otra zona',
+        },
+        zoneOther: '¿Qué zona o ciudad?',
+        zonePlaceholder: 'Ej.: New Rochelle',
+        eventAddress: 'Dirección del evento',
+        addressPlaceholder: 'Calle y número, apto o nombre del salón',
+        deliveryFeeNote: 'La entrega tiene un cargo adicional según la zona; te confirmamos el costo con tu cotización.',
+        missingService: 'elegir recoger o entrega',
+        missingZone: 'la zona de entrega',
+        msgPickup: 'Recoger en 1980 Unionport Rd, Bronx',
+        msgDelivery: 'Entrega',
+        msgAddress: 'Dirección',
         eventTypes: {
             cumpleanos: 'Cumpleaños', bautizo: 'Bautizo', comunion: 'Primera Comunión',
             quinceanera: 'Quinceañera', boda: 'Boda', babyshower: 'Baby Shower',
@@ -205,7 +225,7 @@ const STRINGS = {
         eventDate: 'Fecha del evento',
         notes: 'Notas',
         optional: '(opcional)',
-        notesPlaceholder: 'Recoger o entrega, alergias, cualquier otra cosa…',
+        notesPlaceholder: 'Alergias, hora de entrega, cualquier otra cosa…',
         sendWhatsapp: 'Enviar lista por WhatsApp',
         sendSms: 'Texto (SMS)',
         sendEmail: 'Correo',
@@ -297,6 +317,26 @@ const STRINGS = {
         eventType: 'Event type',
         eventTypeAny: 'Choose the event type…',
         eventTypeOther: 'What kind of event?',
+        service: 'Pickup or delivery?',
+        servicePickup: 'Pickup at 1980 Unionport Rd',
+        serviceDelivery: 'Delivery',
+        zone: 'Delivery area',
+        zoneAny: 'Choose the area…',
+        zones: {
+            bronx: 'Bronx', manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens',
+            staten: 'Staten Island', whiteplains: 'White Plains', yonkers: 'Yonkers', harrison: 'Harrison',
+            otra: 'Other area',
+        },
+        zoneOther: 'Which area or town?',
+        zonePlaceholder: 'e.g. New Rochelle',
+        eventAddress: 'Event address',
+        addressPlaceholder: 'Street and number, apt or venue name',
+        deliveryFeeNote: 'Delivery has an extra fee depending on the area; we confirm the cost with your quote.',
+        missingService: 'pickup or delivery',
+        missingZone: 'the delivery area',
+        msgPickup: 'Pickup at 1980 Unionport Rd, Bronx',
+        msgDelivery: 'Delivery',
+        msgAddress: 'Address',
         eventTypes: {
             cumpleanos: 'Birthday', bautizo: 'Baptism', comunion: 'First Communion',
             quinceanera: 'Quinceañera', boda: 'Wedding', babyshower: 'Baby Shower',
@@ -315,7 +355,7 @@ const STRINGS = {
         eventDate: 'Event date',
         notes: 'Notes',
         optional: '(optional)',
-        notesPlaceholder: 'Pickup or delivery, allergies, anything else…',
+        notesPlaceholder: 'Allergies, delivery time, anything else…',
         sendWhatsapp: 'Send list on WhatsApp',
         sendSms: 'Text (SMS)',
         sendEmail: 'Email',
@@ -422,7 +462,10 @@ function applyStaticText() {
     document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.lang === state.lang));
     $('#search').placeholder = t('searchPlaceholder');
     $('#notes').placeholder = t('notesPlaceholder');
+    $('#zone-other').placeholder = t('zonePlaceholder');
+    $('#event-address').placeholder = t('addressPlaceholder');
     renderEventTypes();
+    renderZones();
     $('#chips').setAttribute('aria-label', t('filterLabel'));
 }
 
@@ -682,6 +725,35 @@ function renderEventTypes() {
     select.value = current;
 }
 
+// Pickup or delivery, and where: zones stored by key, sent in the current language
+function renderZones() {
+    const select = $('#delivery-zone');
+    const current = select.value;
+    select.innerHTML = `<option value="">${t('zoneAny')}</option>` +
+        Object.entries(t('zones')).map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
+    select.value = current;
+}
+
+function serviceValue() {
+    const checked = document.querySelector('#service-field input:checked');
+    return checked ? checked.value : '';
+}
+
+function zoneText() {
+    const key = $('#delivery-zone').value;
+    if (!key) return '';
+    if (key === 'otra') return $('#zone-other').value.trim();
+    return t('zones')[key];
+}
+
+// Shows the zone, "other area" and address fields only when they apply
+function syncDeliveryFields() {
+    const delivery = serviceValue() === 'delivery';
+    $('#zone-field').hidden = !delivery;
+    $('#address-field').hidden = !delivery;
+    $('#zone-other-field').hidden = !(delivery && $('#delivery-zone').value === 'otra');
+}
+
 function eventTypeText() {
     const key = $('#event-type').value;
     if (!key) return '';
@@ -708,6 +780,14 @@ function buildMessage() {
     if (date) {
         const pretty = new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
         lines.push(`${t('msgDate')}: ${pretty}`);
+    }
+    const service = serviceValue();
+    if (service === 'pickup') lines.push(t('msgPickup'));
+    if (service === 'delivery') {
+        const zone = zoneText();
+        const address = $('#event-address').value.trim();
+        lines.push(`${t('msgDelivery')}${zone ? `: ${zone}` : ''}`);
+        if (address) lines.push(`${t('msgAddress')}: ${address}`);
     }
     if (notes) lines.push('', `${t('msgNotes')}: ${notes}`);
     return lines.join('\n');
@@ -736,6 +816,8 @@ function missingFields() {
         eventType: !eventTypeText(),
         guests: !(guests >= 1),
         date: !$('#event-date').value || ($('#event-date').min && $('#event-date').value < $('#event-date').min),
+        service: !serviceValue(),
+        zone: serviceValue() === 'delivery' && !zoneText(),
     };
 }
 
@@ -750,11 +832,17 @@ function updateFormErrors() {
     $('#event-type-other').toggleAttribute('aria-invalid', type === 'otro' && m.eventType);
     $('#guests').toggleAttribute('aria-invalid', m.guests);
     $('#event-date').toggleAttribute('aria-invalid', m.date);
+    document.querySelectorAll('#service-field input').forEach(r => r.toggleAttribute('aria-invalid', m.service));
+    const zoneKey = $('#delivery-zone').value;
+    $('#delivery-zone').toggleAttribute('aria-invalid', m.zone && !zoneKey);
+    $('#zone-other').toggleAttribute('aria-invalid', m.zone && zoneKey === 'otra');
     const parts = [
         m.noSize ? t('missingSize')(m.noSize) : '',
         m.eventType ? t('missingEventType') : '',
         m.guests ? t('missingGuests') : '',
         m.date ? t('missingDate') : '',
+        m.service ? t('missingService') : '',
+        m.zone ? t('missingZone') : '',
     ].filter(Boolean);
     const box = $('#form-error');
     box.hidden = parts.length === 0;
@@ -972,6 +1060,17 @@ function bindEvents() {
     $('#fab').addEventListener('click', () => openDialog($('#drawer')));
     document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close', unlockScroll));
     $('#event-form').addEventListener('input', () => { updateWhatsappLink(); updateFormErrors(); });
+    $('#service-field').addEventListener('change', () => {
+        syncDeliveryFields();
+        updateWhatsappLink();
+        updateFormErrors();
+    });
+    $('#delivery-zone').addEventListener('change', () => {
+        syncDeliveryFields();
+        if ($('#delivery-zone').value === 'otra') $('#zone-other').focus();
+        updateWhatsappLink();
+        updateFormErrors();
+    });
     $('#event-type').addEventListener('change', () => {
         const other = $('#event-type').value === 'otro';
         $('#event-type-other-field').hidden = !other;

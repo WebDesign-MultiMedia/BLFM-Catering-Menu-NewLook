@@ -32,7 +32,7 @@
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
-  <link rel="stylesheet" href="./src/catering.css?v=7">
+  <link rel="stylesheet" href="./src/catering.css?v=8">
   <!-- Without JavaScript nothing can play or close the intro: skip it -->
   <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -509,6 +509,26 @@
         <label for="event-date"><span data-t="eventDate">Fecha del evento</span> <span class="required" aria-hidden="true">*</span></label>
         <input id="event-date" name="date" type="date" required>
       </div>
+      <fieldset class="field field-wide choice-field" id="service-field">
+        <legend><span data-t="service">¿Recoger o entrega?</span> <span class="required" aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="service" value="pickup" required><span data-t="servicePickup">Recoger en 1980 Unionport Rd</span></label>
+          <label class="choice"><input type="radio" name="service" value="delivery" required><span data-t="serviceDelivery">Entrega a domicilio</span></label>
+        </div>
+      </fieldset>
+      <div class="field field-wide" id="zone-field" hidden>
+        <label for="delivery-zone"><span data-t="zone">Zona de entrega</span> <span class="required" aria-hidden="true">*</span></label>
+        <select id="delivery-zone" name="zone" required></select>
+      </div>
+      <div class="field field-wide" id="zone-other-field" hidden>
+        <label for="zone-other"><span data-t="zoneOther">¿Qué zona o ciudad?</span> <span class="required" aria-hidden="true">*</span></label>
+        <input id="zone-other" name="zone-other" type="text" maxlength="60" autocomplete="address-level2" required>
+      </div>
+      <div class="field field-wide" id="address-field" hidden>
+        <label for="event-address"><span data-t="eventAddress">Dirección del evento</span> <span class="optional" data-t="optional">(opcional)</span></label>
+        <input id="event-address" name="address" type="text" maxlength="160" autocomplete="street-address">
+        <p class="field-note" data-t="deliveryFeeNote">La entrega tiene un cargo adicional según la zona; te confirmamos el costo con tu cotización.</p>
+      </div>
       <div class="field field-wide">
         <label for="notes"><span data-t="notes">Notas</span> <span class="optional" data-t="optional">(opcional)</span></label>
         <textarea id="notes" name="notes" rows="2"></textarea>
@@ -557,7 +577,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./src/catering.js?v=15"></script>
+<script src="./src/catering.js?v=16"></script>
 <script defer src="./src/winter.js?v=1"></script>
 </body>
 </html>
