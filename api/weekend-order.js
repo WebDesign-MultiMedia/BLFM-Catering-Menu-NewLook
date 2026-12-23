@@ -19,7 +19,7 @@
 //                          the page says the link will be sent.
 //
 // The tab's row 1 must have exactly these headers:
-//   Fecha | Pedido | Enviado | Dia | Servicio | Pago | Platillos | Direccion | Nombre | Notas | Idioma | Estado | Telefono
+//   Fecha | Pedido | Enviado | Dia | Servicio | Pago | Platillos | Direccion (area — address) | Nombre | Notas | Idioma | Estado | Telefono
 // (Telefono: the customer's phone, asked on every order.)
 //
 // The page posts JSON as text/plain (no CORS preflight) with keepalive, so it
@@ -167,7 +167,8 @@ module.exports = async function handler(req, res) {
     Servicio: delivery ? 'Entrega a domicilio' : 'Para llevar',
     Pago: ['cash', 'zelle', 'card'].includes(data.pay) ? { cash: 'Efectivo', zelle: 'Zelle', card: 'Tarjeta' }[data.pay] : '',
     Platillos: items.join('\n'),
-    Direccion: delivery ? cell(data.address, 200) : '',
+    // Delivery area first ("Queens — 123 Main St"), so the sheet needs no new column
+    Direccion: delivery ? [cell(data.zone, 60), cell(data.address, 200)].filter(Boolean).join(' — ').slice(0, 260) : '',
     Nombre: cell(data.name, 80),
     Notas: cell(data.notes, 400),
     Idioma: data.lang === 'en' ? 'EN' : 'ES',

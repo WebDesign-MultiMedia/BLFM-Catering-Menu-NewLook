@@ -378,6 +378,7 @@
 }
 
 .wk-input input,
+.wk-input select,
 .wk-input textarea {
     width: 100%;
     padding: 0.65rem 0.8rem;
@@ -391,6 +392,7 @@
 }
 
 .wk-input input:focus,
+.wk-input select:focus,
 .wk-input textarea:focus {
     outline: none;
     border-color: var(--wx-red, #c4182d);
@@ -646,7 +648,8 @@
     border-color: var(--wx-red, #c4182d);
 }
 
-.wk-input.is-missing input {
+.wk-input.is-missing input,
+.wk-input.is-missing select {
     border-color: var(--wx-red, #c4182d);
     background: #fff5f6;
 }

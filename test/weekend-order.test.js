@@ -120,3 +120,19 @@ test('carnitas tacos are saved to the sheet', async () => {
   const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
   assert.ok(sheet && String(sheet.init.body).includes('Carnitas: 1 taco'));
 });
+
+test('delivery area goes first in the address column', async () => {
+  useFetch({ status: 200, body: {} });
+  const res = await send(order({ pay: 'cash', service: 'delivery', zone: 'Queens', address: '45-10 Greenpoint Ave' }));
+  assert.equal(res.statusCode, 200);
+  const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
+  assert.ok(String(sheet.init.body).includes('Queens — 45-10 Greenpoint Ave'));
+});
+
+test('pickup orders leave the address column empty even if an area was sent', async () => {
+  useFetch({ status: 200, body: {} });
+  const res = await send(order({ pay: 'cash', service: 'pickup', zone: 'Queens', address: 'x' }));
+  assert.equal(res.statusCode, 200);
+  const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
+  assert.ok(!String(sheet.init.body).includes('Queens'));
+});

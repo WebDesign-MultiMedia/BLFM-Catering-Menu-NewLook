@@ -84,6 +84,11 @@
       pays: { cash: 'Efectivo', zelle: 'Zelle', card: 'Tarjeta' },
       address: 'Dirección de entrega',
       addressPh: 'Calle, número, apto.',
+      zone: 'Zona de entrega',
+      zoneAny: 'Elige la zona…',
+      zones: { bronx: 'Bronx', manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens', staten: 'Staten Island', whiteplains: 'White Plains', yonkers: 'Yonkers', harrison: 'Harrison', otra: 'Otra zona' },
+      zoneOther: '¿Qué zona o ciudad?',
+      zoneOtherPh: 'Ej.: New Rochelle',
       name: 'Tu nombre',
       namePh: 'Nombre y apellido',
       required: 'obligatorio',
@@ -150,6 +155,11 @@
       pays: { cash: 'Cash', zelle: 'Zelle', card: 'Card' },
       address: 'Delivery address',
       addressPh: 'Street, number, apt.',
+      zone: 'Delivery area',
+      zoneAny: 'Choose the area…',
+      zones: { bronx: 'Bronx', manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens', staten: 'Staten Island', whiteplains: 'White Plains', yonkers: 'Yonkers', harrison: 'Harrison', otra: 'Other area' },
+      zoneOther: 'Which area or town?',
+      zoneOtherPh: 'e.g. New Rochelle',
       name: 'Your name',
       namePh: 'First and last name',
       required: 'required',
@@ -204,7 +214,8 @@
   function dish(id) { for (var i = 0; i < DISHES.length; i++) if (DISHES[i].id === id) return DISHES[i]; return null; }
 
   // ---------- state ----------
-  var state = { lines: [], day: '', service: '', pay: '', address: '', name: '', phone: '', notes: '' };
+  var state = { lines: [], day: '', service: '', pay: '', zone: '', zoneOther: '', address: '', name: '', phone: '', notes: '' };
+  var ZONE_KEYS = ['bronx', 'manhattan', 'brooklyn', 'queens', 'staten', 'whiteplains', 'yonkers', 'harrison', 'otra'];
   var orderId = null; // short code in the message and the sheet row; new whenever the order changes
   var picks = {}; // per dish: { unit, qty } still being chosen on the card
   // Card orders: the answer for the order # it was asked for
@@ -223,6 +234,8 @@
       if (DAYS[saved.day]) state.day = saved.day;
       if (saved.service === 'pickup' || saved.service === 'delivery') state.service = saved.service;
       if (PAY_OPTIONS.indexOf(saved.pay) !== -1) state.pay = saved.pay;
+      if (ZONE_KEYS.indexOf(saved.zone) !== -1) state.zone = saved.zone;
+      state.zoneOther = String(saved.zoneOther || '').slice(0, 60);
       state.address = String(saved.address || '').slice(0, 200);
       state.name = String(saved.name || '').slice(0, 80);
       state.phone = String(saved.phone || '').slice(0, 20);
@@ -308,6 +321,13 @@
     }).join('');
   }
 
+  // Delivery area as text in the current language ("Queens", or what they typed for "Otra zona")
+  function zoneText() {
+    if (!state.zone) return '';
+    if (state.zone === 'otra') return state.zoneOther.trim();
+    return t('zones')[state.zone];
+  }
+
   function req() {
     return ' <b class="wk-req" aria-hidden="true">*</b><span class="wk-sr">(' + esc(t('required')) + ')</span>';
   }
@@ -335,6 +355,12 @@
       '<button type="button" class="wk-copy" id="wk-zelle-copy">' + esc(t('copy')) + '</button></p>' +
       '<p>' + esc(t('zelleName')(ZELLE.name)) + '</p>' +
       '<p class="wk-zelle-when">' + esc(t('zelleWhen')) + '</p></div></div>' +
+      '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-zone-wrap"><span>' + esc(t('zone')) + req() + '</span>' +
+      '<select id="wk-zone" required><option value="">' + esc(t('zoneAny')) + '</option>' +
+      ZONE_KEYS.map(function (k) { return '<option value="' + k + '"' + (state.zone === k ? ' selected' : '') + '>' + esc(t('zones')[k]) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<label class="wk-input"' + (state.service === 'delivery' && state.zone === 'otra' ? '' : ' hidden') + ' id="wk-zone-other-wrap"><span>' + esc(t('zoneOther')) + req() + '</span>' +
+      '<input type="text" id="wk-zone-other" required autocomplete="address-level2" maxlength="60" placeholder="' + esc(t('zoneOtherPh')) + '" value="' + esc(state.zoneOther) + '"></label>' +
       '<label class="wk-input"' + (state.service === 'delivery' ? '' : ' hidden') + ' id="wk-address-wrap"><span>' + esc(t('address')) + req() + '</span>' +
       '<input type="text" id="wk-address" required autocomplete="street-address" maxlength="200" placeholder="' + esc(t('addressPh')) + '" value="' + esc(state.address) + '"></label>' +
       '<p class="wk-note" id="wk-delivery-note"' + (state.service === 'delivery' ? '' : ' hidden') + '>' +
@@ -420,7 +446,7 @@
     });
     rows.push('');
     if (d) rows.push(t('msgDay') + ': ' + d[L] + ' (' + d.addr + ')');
-    if (state.service) rows.push(t('msgService') + ': ' + (state.service === 'delivery' ? t('delivery') : t('pickup')));
+    if (state.service) rows.push(t('msgService') + ': ' + (state.service === 'delivery' ? t('delivery') + (zoneText() ? ' (' + zoneText() + ')' : '') : t('pickup')));
     if (state.pay) rows.push(t('msgPay') + ': ' + t('pays')[state.pay]);
     if (state.service === 'delivery' && state.address.trim()) rows.push(t('msgAddress') + ': ' + state.address.trim());
     if (state.name.trim()) rows.push(t('msgName') + ': ' + state.name.trim());
@@ -433,20 +459,22 @@
     return rows.join('\n');
   }
 
-  // Required before sending: day, service, payment, name, phone, and the address
-  // for delivery. Returns [{ key, label }] still empty, in form order.
+  // Required before sending: day, service, payment, name, phone, and the area
+  // and address for delivery. Returns [{ key, label }] still empty, in form order.
   function missingFields() {
     var out = [];
     if (!DAYS[state.day]) out.push({ key: 'day', label: t('day') });
     if (state.service !== 'pickup' && state.service !== 'delivery') out.push({ key: 'service', label: t('service') });
     if (PAY_OPTIONS.indexOf(state.pay) === -1) out.push({ key: 'pay', label: t('msgPay') });
+    if (state.service === 'delivery' && !state.zone) out.push({ key: 'zone', label: t('zone') });
+    if (state.service === 'delivery' && state.zone === 'otra' && !state.zoneOther.trim()) out.push({ key: 'zoneOther', label: t('zone') });
     if (state.service === 'delivery' && !state.address.trim()) out.push({ key: 'address', label: t('msgAddress') });
     if (!state.name.trim()) out.push({ key: 'name', label: t('msgName') });
     if (!phoneDigits()) out.push({ key: 'phone', label: state.phone.trim() ? t('badPhone') : t('msgPhone') });
     return out;
   }
 
-  var FIELD_EL = { day: 'wk-f-day', service: 'wk-f-service', pay: 'wk-f-pay', address: 'wk-address-wrap', name: 'wk-name-wrap', phone: 'wk-phone-wrap' };
+  var FIELD_EL = { day: 'wk-f-day', service: 'wk-f-service', pay: 'wk-f-pay', zone: 'wk-zone-wrap', zoneOther: 'wk-zone-other-wrap', address: 'wk-address-wrap', name: 'wk-name-wrap', phone: 'wk-phone-wrap' };
   var showMissing = false; // after a send attempt, outline what's still empty
 
   function markMissing(miss) {
@@ -455,7 +483,7 @@
       if (!el) return;
       var bad = showMissing && miss.some(function (m) { return m.key === k; });
       el.classList.toggle('is-missing', bad);
-      var input = el.querySelector('input');
+      var input = el.querySelector('input, select');
       if (input && el.tagName === 'LABEL') input.setAttribute('aria-invalid', bad ? 'true' : 'false');
     });
   }
@@ -602,7 +630,7 @@
   function orderBody(id, channel) {
     return JSON.stringify({
       order_id: id, channel: channel, lang: lang(), lines: state.lines,
-      day: state.day, service: state.service, pay: state.pay, address: state.address, name: state.name,
+      day: state.day, service: state.service, pay: state.pay, zone: zoneText(), address: state.address, name: state.name,
       phone: state.phone, notes: state.notes
     });
   }
@@ -735,8 +763,16 @@
       state.pay = el.value; save();
       document.getElementById('wk-zelle-note').hidden = el.value !== 'zelle';
       updateLinks();
+    } else if (el.id === 'wk-zone') {
+      state.zone = ZONE_KEYS.indexOf(el.value) !== -1 ? el.value : ''; save();
+      var other = document.getElementById('wk-zone-other-wrap');
+      other.hidden = state.zone !== 'otra';
+      if (state.zone === 'otra') document.getElementById('wk-zone-other').focus();
+      updateLinks();
     } else if (el.name === 'wk-service') {
       state.service = el.value; save();
+      document.getElementById('wk-zone-wrap').hidden = el.value !== 'delivery';
+      document.getElementById('wk-zone-other-wrap').hidden = !(el.value === 'delivery' && state.zone === 'otra');
       document.getElementById('wk-address-wrap').hidden = el.value !== 'delivery';
       document.getElementById('wk-delivery-note').hidden = el.value !== 'delivery';
       document.getElementById('wk-pickup-note').hidden = el.value !== 'pickup';
@@ -747,6 +783,7 @@
   root.addEventListener('input', function (e) {
     var id = e.target.id;
     if (id === 'wk-address') state.address = e.target.value;
+    else if (id === 'wk-zone-other') state.zoneOther = e.target.value;
     else if (id === 'wk-name') state.name = e.target.value;
     else if (id === 'wk-phone') state.phone = e.target.value;
     else if (id === 'wk-notes') state.notes = e.target.value;
