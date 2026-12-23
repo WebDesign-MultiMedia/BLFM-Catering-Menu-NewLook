@@ -133,7 +133,9 @@ const STRINGS = {
         lede: 'Esta Navidad, reúne a tu familia alrededor de una mesa bien mexicana. Elige tus platillos favoritos, agrégalos a tu lista y envíanosla por WhatsApp para tu cotización.',
         emptyText: term => `Ningún platillo coincide con <strong>"${term}"</strong>. ¡Se lo acabaron en la sobremesa!`,
         // end seasonal
-        factDelivery: 'Entregas en el Bronx y zonas cercanas',
+        factDelivery: 'Entregas en toda la ciudad de Nueva York',
+        areasTitle: 'Entregamos en todo NYC',
+        areasText: 'Llevamos tu catering mexicano a fiestas, oficinas y eventos en los cinco condados de la ciudad de Nueva York. Recoger en 1980 Unionport Rd, Bronx, también está disponible.',
         factMinimum: 'Pedido mínimo: 20 personas',
         factTrays: 'Charolas: media o entera',
         browse: 'Ver el menú',
@@ -241,7 +243,9 @@ const STRINGS = {
         lede: 'This Christmas, gather your family around a truly Mexican table. Pick your favorite dishes, add them to your party list, and send it to us on WhatsApp for a quote.',
         emptyText: term => `No dishes match <strong>"${term}"</strong>. Looks like they were gone before dessert!`,
         // end seasonal
-        factDelivery: 'Delivery in the Bronx & nearby',
+        factDelivery: 'Delivery across all of New York City',
+        areasTitle: 'We deliver across NYC',
+        areasText: 'We bring Mexican catering to parties, offices and events in all five boroughs of New York City. Pickup at 1980 Unionport Rd, Bronx, is available too.',
         factMinimum: 'Minimum order: 20 guests',
         factTrays: 'Trays: half or whole',
         browse: 'Browse the menu',

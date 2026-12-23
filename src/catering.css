@@ -2251,3 +2251,34 @@ body.scroll-locked {
     width: 100%;
     overflow: hidden;
 }
+
+/* ---------- delivery area (all of NYC) ---------- */
+.areas {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 10px var(--gutter) 40px;
+}
+
+.areas-text {
+    max-width: 62ch;
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.areas-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.areas-list li {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    font-weight: 800;
+}

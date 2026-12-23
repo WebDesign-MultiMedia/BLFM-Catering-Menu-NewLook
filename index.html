@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <meta name="theme-color" content="#8d0c1b">
 
-  <title>Menú de Catering Mexicano en Bronx, NY | Buffet Lucia's Fiesta Mexicana</title>
-  <meta name="description" content="Catering mexicano auténtico en Bronx, NY para cumpleaños, bautizos, baby showers y eventos de oficina. Media charola o charola entera. Pide tu cotización hoy.">
-  <meta name="keywords" content="catering mexicano Bronx, Mexican catering Bronx NY, Buffet Lucia's Fiesta Mexicana, comida para eventos, charolas de comida mexicana">
+  <title>Menú de Catering Mexicano en NYC | Buffet Lucia's Fiesta Mexicana</title>
+  <meta name="description" content="Catering mexicano auténtico con entrega en todo NYC: Bronx, Manhattan, Brooklyn, Queens y Staten Island. Cumpleaños, bautizos y eventos de oficina. Cotiza hoy.">
+  <meta name="keywords" content="catering mexicano NYC, Mexican catering NYC, catering mexicano Bronx, Mexican catering Manhattan, catering Brooklyn, catering Queens, office catering NYC, Buffet Lucia's Fiesta Mexicana, charolas de comida mexicana">
   <meta name="author" content="Buffet Lucia's Fiesta Mexicana">
   <link rel="canonical" href="https://buffetluciasfiestamexicana.com/">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Menú de Catering Mexicano en Bronx, NY | Buffet Lucia's Fiesta Mexicana">
-  <meta property="og:description" content="Catering mexicano auténtico en Bronx, NY para cumpleaños, bautizos, baby showers y eventos de oficina. Media charola o charola entera.">
+  <meta property="og:title" content="Menú de Catering Mexicano en NYC | Buffet Lucia's Fiesta Mexicana">
+  <meta property="og:description" content="Catering mexicano auténtico con entrega en todo NYC: Bronx, Manhattan, Brooklyn, Queens y Staten Island. Media charola o charola entera.">
   <meta property="og:image" content="https://buffetluciasfiestamexicana.com/imgs/gallery/spread-1.jpg">
   <meta property="og:url" content="https://buffetluciasfiestamexicana.com/">
   <meta property="og:locale" content="es_US">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Buffet Lucia's Fiesta Mexicana">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Menú de Catering Mexicano en Bronx, NY | Buffet Lucia's Fiesta Mexicana">
-  <meta name="twitter:description" content="Catering mexicano auténtico en Bronx, NY para cumpleaños, bautizos, baby showers y eventos de oficina.">
+  <meta name="twitter:title" content="Menú de Catering Mexicano en NYC | Buffet Lucia's Fiesta Mexicana">
+  <meta name="twitter:description" content="Catering mexicano auténtico con entrega en todo NYC: Bronx, Manhattan, Brooklyn, Queens y Staten Island.">
   <meta name="twitter:image" content="https://buffetluciasfiestamexicana.com/imgs/gallery/spread-1.jpg">
 
   <!-- Favicon -->
@@ -32,7 +32,7 @@
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
-  <link rel="stylesheet" href="./src/catering.css?v=4">
+  <link rel="stylesheet" href="./src/catering.css?v=5">
   <!-- Without JavaScript nothing can play or close the intro: skip it -->
   <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -59,10 +59,14 @@
       "addressRegion": "NY",
       "addressCountry": "US"
     },
-    "areaServed": {
-      "@type": "City",
-      "name": "Bronx, NY"
-    },
+    "areaServed": [
+      { "@type": "City", "name": "New York City", "sameAs": "https://en.wikipedia.org/wiki/New_York_City" },
+      { "@type": "AdministrativeArea", "name": "Bronx, NY" },
+      { "@type": "AdministrativeArea", "name": "Manhattan, NY" },
+      { "@type": "AdministrativeArea", "name": "Brooklyn, NY" },
+      { "@type": "AdministrativeArea", "name": "Queens, NY" },
+      { "@type": "AdministrativeArea", "name": "Staten Island, NY" }
+    ],
     "sameAs": [
       "https://www.facebook.com/BuffetLuciasFiestaMExicana/",
       "https://www.instagram.com/buffetluciasfiestamexicana/",
@@ -208,7 +212,7 @@
       <h1 data-t-html="heroTitle">Hacemos Comida Para Eventos <span>Menú</span></h1>
       <p class="lede" data-t="lede"></p>
       <ul class="facts">
-        <li data-t="factDelivery">Entregas en el Bronx y zonas cercanas</li>
+        <li data-t="factDelivery">Entregas en toda la ciudad de Nueva York</li>
         <li data-t="factMinimum">Pedido mínimo: 20 personas</li>
         <li data-t="factTrays">Charolas: media o entera</li>
       </ul>
@@ -420,6 +424,20 @@
     <p id="empty-text"></p>
     <button class="btn btn-ghost" id="clear-search" type="button" data-t="clearSearch">Borrar búsqueda</button>
   </div>
+  <!-- Delivery area: plain text so search engines see every borough -->
+  <section class="areas" aria-labelledby="areas-title">
+    <div class="section-head">
+      <h2 id="areas-title" data-t="areasTitle">Entregamos en todo NYC</h2>
+    </div>
+    <p class="areas-text" data-t="areasText">Llevamos tu catering mexicano a fiestas, oficinas y eventos en los cinco condados de la ciudad de Nueva York. Recoger en 1980 Unionport Rd, Bronx, también está disponible.</p>
+    <ul class="areas-list">
+      <li>Bronx</li>
+      <li>Manhattan</li>
+      <li>Brooklyn</li>
+      <li>Queens</li>
+      <li>Staten Island</li>
+    </ul>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -530,7 +548,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./src/catering.js?v=13"></script>
+<script src="./src/catering.js?v=14"></script>
 <script defer src="./src/winter.js?v=1"></script>
 </body>
 </html>
