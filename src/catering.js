@@ -36,7 +36,7 @@ const CATEGORIES = [
 
 const MENU = [
     // One Chivo dish; tray size (media / entera) is picked in the party list
-    { name: 'Chivo', cat: 'chivo', imgs: ['chivo-entera-2', 'chivo-media-charola'], popular: true },
+    { name: 'Chivo', cat: 'chivo', imgs: ['chivo-entera-3', 'chivo-media-charola'], popular: true },
 
     { name: 'Carnitas', cat: 'puerco', img: 'carnitas', popular: true },
     { name: 'Pernil', cat: 'puerco' },
