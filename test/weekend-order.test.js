@@ -136,3 +136,12 @@ test('pickup orders leave the address column empty even if an area was sent', as
   const sheet = calls.find((c) => c.url.startsWith('https://sheetdb.io/'));
   assert.ok(!String(sheet.init.body).includes('Queens'));
 });
+
+test('half-litre sodas are saved to the sheet', async () => {
+  useFetch({ status: 200, body: {} });
+  const res = await send(order({ pay: 'cash', lines: [{ id: 'refresco', unit: 'coca', qty: 2 }, { id: 'refresco', unit: 'pepsi', qty: 1 }] }));
+  assert.equal(res.statusCode, 200);
+  const body = String(calls.find((c) => c.url.startsWith('https://sheetdb.io/')).init.body);
+  assert.ok(body.includes('Refresco medio litro: 2 Coca-Cola'));
+  assert.ok(body.includes('Refresco medio litro: 1 Pepsi'));
+});

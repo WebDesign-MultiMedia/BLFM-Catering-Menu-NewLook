@@ -30,6 +30,7 @@
   var ZELLE = { phone: '3476862462', shown: '(347) 686-2462', name: 'LUCIA' };
 
   // unit: 'lb' (by the pound) | 'media' (half tray) | 'entera' (whole tray) | 'taco' (tacos) | 'unit' (consomé, for now)
+  //       | 'coca' / 'pepsi' (half-litre sodas: for drinks the options are the flavours)
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
@@ -38,7 +39,9 @@
     // (carnitas: no photo for media charola for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
     { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra-2', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, units: ['taco', 'lb', 'media', 'entera'], popular: true },
-    { id: 'consome', name: 'Consomé', img: 'consome', units: ['unit'], soon: true }
+    { id: 'consome', name: 'Consomé', img: 'consome', units: ['unit'], soon: true },
+    // icon: drawn instead of a photo. optsLabel: the options' question ('Which one?')
+    { id: 'refresco', name: 'Refresco (medio litro)', short: 'Refresco', icon: 'drink', optsLabel: 'whichOne', units: ['coca', 'pepsi'] }
   ];
 
   var DAYS = {
@@ -63,12 +66,15 @@
       soonText: 'Estamos preparando esta página para que puedas ordenar desde aquí. Ya puedes ver el menú; por ahora, llámanos al (347) 686-2462 para hacer tu pedido.',
       favorite: 'Favorito',
       howMuch: '¿Cómo lo quieres?',
-      units: { lb: 'Por libra', media: 'Media charola', entera: 'Charola entera', taco: 'Tacos', unit: 'Cantidad' },
+      units: { lb: 'Por libra', media: 'Media charola', entera: 'Charola entera', taco: 'Tacos', coca: 'Coca-Cola', pepsi: 'Pepsi', unit: 'Cantidad' },
+      whichOne: '¿Cuál quieres?',
       qtyLabel: function (u, n) {
         if (u === 'lb') return n + ' lb';
         if (u === 'media') return n + (n === 1 ? ' media charola' : ' medias charolas');
         if (u === 'entera') return n + (n === 1 ? ' charola entera' : ' charolas enteras');
         if (u === 'taco') return n + (n === 1 ? ' taco' : ' tacos');
+        if (u === 'coca') return n + ' Coca-Cola';
+        if (u === 'pepsi') return n + ' Pepsi';
         return String(n);
       },
       soon: 'Tamaños de consomé: muy pronto',
@@ -134,12 +140,15 @@
       soonText: 'We\'re getting this page ready so you can order right here. You can already browse the menu; for now, call us at (347) 686-2462 to place your order.',
       favorite: 'Favorite',
       howMuch: 'How would you like it?',
-      units: { lb: 'By the pound', media: 'Half tray', entera: 'Whole tray', taco: 'Tacos', unit: 'Quantity' },
+      units: { lb: 'By the pound', media: 'Half tray', entera: 'Whole tray', taco: 'Tacos', coca: 'Coca-Cola', pepsi: 'Pepsi', unit: 'Quantity' },
+      whichOne: 'Which one?',
       qtyLabel: function (u, n) {
         if (u === 'lb') return n + ' lb';
         if (u === 'media') return n + (n === 1 ? ' half tray' : ' half trays');
         if (u === 'entera') return n + (n === 1 ? ' whole tray' : ' whole trays');
         if (u === 'taco') return n + (n === 1 ? ' taco' : ' tacos');
+        if (u === 'coca') return n + ' Coca-Cola';
+        if (u === 'pepsi') return n + ' Pepsi';
         return String(n);
       },
       soon: 'Consomé sizes: coming soon',
@@ -255,6 +264,8 @@
   // ---------- rendering ----------
   var ICON_SOUP = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M42 12c-3 4 3 6 0 10" fill="none" stroke="#c4182d" stroke-width="3" stroke-linecap="round"/><path d="M8 30h48c0 13-10 22-24 22S8 43 8 30z" fill="#c4182d"/><path d="M8 30h48" stroke="#8d0c1b" stroke-width="4" stroke-linecap="round"/><path d="M20 56h24" stroke="#8d0c1b" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="38" r="3" fill="#fff" opacity=".35"/></svg>';
 
+  var ICON_DRINK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 4h10v8c0 3 6 6 6 13v31a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4V25c0-7 6-10 6-13z" fill="#c4182d"/><rect x="26" y="2" width="12" height="5" rx="1.5" fill="#8d0c1b"/><rect x="21" y="30" width="22" height="14" fill="#fff" opacity=".9"/><path d="M25 37h14" stroke="#c4182d" stroke-width="3" stroke-linecap="round"/><path d="M26 50v4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>';
+
   function stepper(id, value, label, kind) {
     return '<div class="wk-step" role="group" aria-label="' + esc(t('units').unit) + '">' +
       '<button type="button" class="wk-step-btn" data-' + kind + '="' + id + '" data-delta="-1" aria-label="' + esc(t('less')) + '"' + (value <= 1 && kind === 'pick' ? ' disabled' : '') + '>−</button>' +
@@ -285,15 +296,15 @@
       ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomHint') + ': ' + d.name) + '"' + (photo ? '' : ' hidden') + '>' +
         '<img class="wk-photo" src="./imgs/catering/sm/' + (photo || photoFor(d, d.units[0])) + '.webp" alt="' + esc(photoAlt(d, p.unit)) + '" width="400" height="533" loading="lazy" decoding="async">' +
         '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
-      : '<div class="wk-photo wk-photo--icon">' + ICON_SOUP + '</div>';
+      : '<div class="wk-photo wk-photo--icon">' + (d.icon === 'drink' ? ICON_DRINK : ICON_SOUP) + '</div>';
     var opts = d.units.length > 1
-      ? '<fieldset class="wk-opts"><legend>' + esc(t('howMuch')) + '</legend>' +
+      ? '<fieldset class="wk-opts"><legend>' + esc(t(d.optsLabel || 'howMuch')) + '</legend>' +
         d.units.map(function (u) {
           return '<label class="wk-chip"><input type="radio" name="wk-u-' + d.id + '" value="' + u + '" data-unit="' + d.id + '"' +
             (p.unit === u ? ' checked' : '') + '><span>' + esc(t('units')[u]) + '</span></label>';
         }).join('') + '</fieldset>'
       : '';
-    return '<article class="wk-dish wx-snowy' + (d.photoTop ? ' wk-dish--top' : '') + (photo ? '' : ' wk-dish--nophoto') + '" data-id="' + d.id + '">' + media +
+    return '<article class="wk-dish wx-snowy' + (d.photoTop ? ' wk-dish--top' : '') + (photo || !hasPhotos(d) ? '' : ' wk-dish--nophoto') + '" data-id="' + d.id + '">' + media +
       '<div class="wk-body">' +
       '<h3 class="wk-name">' + esc(d.name) +
       (d.popular ? ' <span class="wk-badge">' + esc(t('favorite')) + '</span>' : '') + '</h3>' +

@@ -36,12 +36,14 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8123',
 ];
 
-const DISHES = { chivo: 'Barbacoa de Chivo', carnitas: 'Carnitas', consome: 'Consomé' };
+const DISHES = { chivo: 'Barbacoa de Chivo', carnitas: 'Carnitas', consome: 'Consomé', refresco: 'Refresco medio litro' };
 const UNITS = {
   lb: (n) => `${n} lb`,
   media: (n) => (n === 1 ? '1 media charola' : `${n} medias charolas`),
   entera: (n) => (n === 1 ? '1 charola entera' : `${n} charolas enteras`),
   taco: (n) => (n === 1 ? '1 taco' : `${n} tacos`),
+  coca: (n) => `${n} Coca-Cola`,
+  pepsi: (n) => `${n} Pepsi`,
   unit: (n) => `${n}`,
 };
 const DAYS = { sat: 'Sábado (1980 Unionport Rd)', sun: 'Domingo (1208 Morrison Ave)' };
