@@ -174,6 +174,13 @@ const STRINGS = {
         lbAdd: 'Agregar a la lista',
         lbAdded: 'En tu lista',
         prev: 'Anterior',
+        showWord: 'presentación de fotos',
+        slideWord: 'foto',
+        slideOf: (i, n) => `Foto ${i} de ${n}`,
+        showPrev: 'Foto anterior',
+        showNext: 'Foto siguiente',
+        showPause: 'Pausar la presentación',
+        showPlay: 'Reanudar la presentación',
         next: 'Siguiente',
         close: 'Cerrar',
         partyList: 'Lista de fiesta',
@@ -304,6 +311,13 @@ const STRINGS = {
         lbAdd: 'Add to party list',
         lbAdded: 'In your list',
         prev: 'Previous',
+        showWord: 'slideshow',
+        slideWord: 'photo',
+        slideOf: (i, n) => `Photo ${i} of ${n}`,
+        showPrev: 'Previous photo',
+        showNext: 'Next photo',
+        showPause: 'Pause the slideshow',
+        showPlay: 'Play the slideshow',
         next: 'Next',
         close: 'Close',
         partyList: 'Party list',
@@ -585,11 +599,97 @@ function centerChip(chip) {
     scroller.scrollTo({ left: chip.offsetLeft - (scroller.clientWidth - chip.offsetWidth) / 2, behavior: scrollBehavior() });
 }
 
+/* ---------- real events slideshow ----------
+   One photo at a time, fading to the next every few seconds. It pauses
+   while a finger or the mouse is on it, while it is off screen or the tab
+   is hidden, and when the visitor pauses it; with reduced motion it only
+   moves when asked. Tapping a photo opens it in the photo viewer. */
+const SLIDE_MS = 4500;
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show = { index: 0, timer: null, hover: false, hidden: false, offscreen: true, paused: false, ready: false };
+
 function renderEvents() {
-    $('#events-strip').innerHTML = EVENTS.map(ev => `
-        <button class="event-card" type="button" data-open="${ev.id}" aria-label="${escapeHtml(t('viewPhoto')(ev[state.lang]))}">
-            <img src="${thumb(ev.img)}" srcset="${cardSrcset(ev.img)}" sizes="(min-width: 600px) 200px, 42vw" alt="" loading="lazy" decoding="async" width="540" height="720">
-        </button>`).join('');
+    const n = EVENTS.length;
+    const playing = !show.paused && !REDUCED_MOTION;
+    $('#events-strip').innerHTML = `
+        <div class="show-stage">
+            ${EVENTS.map((ev, i) => `
+            <button class="show-slide${i === show.index ? ' is-on' : ''}" type="button" data-open="${ev.id}"
+                    role="group" aria-roledescription="${escapeHtml(t('slideWord'))}" aria-label="${escapeHtml(t('slideOf')(i + 1, n) + ': ' + ev[state.lang])}"
+                    ${i === show.index ? '' : 'aria-hidden="true" tabindex="-1"'}>
+                <img src="${thumb(ev.img)}" srcset="${cardSrcset(ev.img)}, ${fullPhoto(ev.img)} 1050w"
+                     sizes="(min-width: 600px) 440px, 92vw" alt="" ${i === 0 ? '' : 'loading="lazy"'} decoding="async" width="540" height="720">
+                <span class="show-caption">${escapeHtml(ev[state.lang])}</span>
+            </button>`).join('')}
+            <button class="show-arrow show-prev" type="button" data-step="-1" aria-label="${escapeHtml(t('showPrev'))}"><svg class="icon" aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+            <button class="show-arrow show-next" type="button" data-step="1" aria-label="${escapeHtml(t('showNext'))}"><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
+        </div>
+        <div class="show-bar">
+            <div class="show-dots">
+                ${EVENTS.map((ev, i) => `<button class="show-dot" type="button" data-go="${i}" aria-label="${escapeHtml(t('slideOf')(i + 1, n))}" aria-current="${i === show.index}"></button>`).join('')}
+            </div>
+            <button class="show-toggle" type="button" data-toggle aria-pressed="${!playing}" aria-label="${escapeHtml(playing ? t('showPause') : t('showPlay'))}">
+                <span aria-hidden="true">${playing ? '❚❚' : '▶'}</span>
+            </button>
+        </div>`;
+    $('#events-strip').setAttribute('aria-roledescription', t('showWord'));
+    $('#events-strip').setAttribute('aria-label', t('eventsTitle'));
+    if (!show.ready) initShow();
+    scheduleShow();
+}
+
+function goSlide(i) {
+    const n = EVENTS.length;
+    show.index = (i + n) % n;
+    document.querySelectorAll('#events-strip .show-slide').forEach((el, k) => {
+        const on = k === show.index;
+        el.classList.toggle('is-on', on);
+        el.toggleAttribute('aria-hidden', !on);
+        if (on) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1');
+    });
+    document.querySelectorAll('#events-strip .show-dot').forEach((el, k) => el.setAttribute('aria-current', k === show.index));
+    // warm up the next photo so the fade never shows an empty frame
+    const next = document.querySelectorAll('#events-strip .show-slide img')[(show.index + 1) % n];
+    if (next) next.loading = 'eager';
+    scheduleShow();
+}
+
+function scheduleShow() {
+    clearTimeout(show.timer);
+    if (REDUCED_MOTION || show.paused || show.hover || show.hidden || show.offscreen) return;
+    show.timer = setTimeout(() => goSlide(show.index + 1), SLIDE_MS);
+}
+
+function initShow() {
+    show.ready = true;
+    const box = $('#events-strip');
+    box.addEventListener('click', e => {
+        const step = e.target.closest('[data-step]');
+        const dot = e.target.closest('[data-go]');
+        if (step) goSlide(show.index + Number(step.dataset.step));
+        else if (dot) goSlide(Number(dot.dataset.go));
+        else if (e.target.closest('[data-toggle]')) { show.paused = !show.paused; renderEvents(); box.querySelector('[data-toggle]').focus(); }
+    });
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { show.hover = true; scheduleShow(); } });
+    box.addEventListener('pointerleave', () => { show.hover = false; scheduleShow(); });
+    box.addEventListener('focusin', () => { show.hover = true; scheduleShow(); });
+    box.addEventListener('focusout', () => { show.hover = false; scheduleShow(); });
+    // swipe left/right on touch screens
+    let startX = null;
+    box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; show.hover = true; scheduleShow(); }, { passive: true });
+    box.addEventListener('touchend', e => {
+        const dx = startX === null ? 0 : e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goSlide(show.index + (dx < 0 ? 1 : -1));
+        startX = null;
+        show.hover = false;
+        scheduleShow();
+    });
+    document.addEventListener('visibilitychange', () => { show.hidden = document.hidden; scheduleShow(); });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { show.offscreen = !entries[0].isIntersecting; scheduleShow(); }, { threshold: 0.3 }).observe(box);
+    } else {
+        show.offscreen = false;
+    }
 }
 
 /* ---------- grid / list view ---------- */
