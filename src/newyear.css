@@ -461,3 +461,24 @@
         top: clamp(116px, 11vw, 136px);
     }
 }
+
+/* the New Year logo is full of detail: show it bigger (home + weekend) */
+.logo {
+    width: min(300px, 78vw);
+}
+
+@media (min-width: 600px) {
+    .logo { width: 340px; }
+}
+
+@media (min-width: 960px) {
+    .logo { width: 380px; }
+}
+
+/* phones, home + weekend: the bigger logo fills the top, and the "Feliz
+   Año Nuevo 2027" badge under it already shows the year */
+@media (max-width: 767px) {
+    body:not(.ny-hero-page):not(.ny-header-page) .ny-year {
+        display: none;
+    }
+}
