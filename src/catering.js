@@ -592,6 +592,46 @@ function renderEvents() {
         </button>`).join('');
 }
 
+/* Real events row: glides one photo to the left every few seconds and
+   loops back to the first. It stays the same swipeable row; a touch,
+   swipe, hover or keyboard focus pauses it for a while, and it rests
+   while off screen, while the tab is hidden, and with reduced motion. */
+function autoSlideEvents() {
+    const strip = $('#events-strip');
+    if (!strip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const STEP_MS = 3000;
+    const REST_MS = 6000; // after the visitor touches it
+    let visible = false;
+    let hover = false;
+    let restUntil = 0;
+
+    function tick() {
+        if (!visible || hover || document.hidden || Date.now() < restUntil) return;
+        const max = strip.scrollWidth - strip.clientWidth;
+        const card = strip.querySelector('.event-card');
+        const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 10) : strip.clientWidth / 2;
+        if (max < step * 0.75) return; // (nearly) every photo already fits: nothing to slide
+        if (strip.scrollLeft >= max - 4) strip.scrollTo({ left: 0, behavior: 'smooth' });
+        else strip.scrollBy({ left: step, behavior: 'smooth' });
+    }
+
+    const rest = () => { restUntil = Date.now() + REST_MS; };
+    strip.addEventListener('pointerdown', rest);
+    strip.addEventListener('touchstart', rest, { passive: true });
+    strip.addEventListener('wheel', rest, { passive: true });
+    strip.addEventListener('keydown', rest);
+    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    strip.addEventListener('pointerleave', () => { hover = false; });
+    strip.addEventListener('focusin', () => { hover = true; });
+    strip.addEventListener('focusout', () => { hover = false; });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(strip);
+    } else {
+        visible = true;
+    }
+    setInterval(tick, STEP_MS);
+}
+
 /* ---------- grid / list view ---------- */
 function setView(view) {
     state.view = view;
@@ -1106,6 +1146,7 @@ $('#year').textContent = today.getFullYear();
 applyStaticText();
 renderChips();
 renderEvents();
+autoSlideEvents();
 renderMenu();
 setView(state.view);
 applyFilters();
