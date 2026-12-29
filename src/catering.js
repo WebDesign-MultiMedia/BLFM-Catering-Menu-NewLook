@@ -49,7 +49,7 @@ const MENU = [
     { name: 'Guisado de Puerco', cat: 'puerco' },
 
     { name: 'Pollo Enchilado', cat: 'pollo', img: 'pollo-enchilado' },
-    { name: 'Pollo Rostizado', cat: 'pollo', img: 'pollo-rostizado' },
+    { name: 'Pollo Rostizado', cat: 'pollo', img: 'pollo-rostizado-2' },
     { name: 'Mixiotes de Pollo', cat: 'pollo' },
     { name: 'Mixiotes de Pollo con Nopales', cat: 'pollo', img: 'mixiotes-pollo-nopales' },
     { name: 'Mole Poblano de Pollo', cat: 'pollo', img: 'mole-poblano-pollo', popular: true },
