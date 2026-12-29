@@ -482,3 +482,94 @@
         display: none;
     }
 }
+
+/* ==========================================================================
+   More gold, like the New Year logo
+   ========================================================================== */
+
+/* headings: white letters with a gold 3D edge (the logo's lettering) */
+:root {
+    --wx-extrude:
+        0 1px 0 #fff3cf, 0 2px 0 #f6dc96, 0 3px 0 #e3bd62, 0 4px 0 #d4ac52,
+        0 5px 0 #c99a3e, 0 6px 0 #a8812f, 0 7px 6px rgba(0, 0, 0, 0.35),
+        0 14px 26px rgba(0, 0, 0, 0.3);
+    --wx-extrude-sm:
+        0 1px 0 #f6dc96, 0 2px 0 #e3bd62, 0 3px 0 #a8812f, 0 4px 4px rgba(0, 0, 0, 0.35);
+    --ny-gold-rim: 0 0 0 2px rgba(227, 189, 98, 0.95), 0 6px 0 #c99a3e;
+}
+
+/* white cards: a thin gold rim and a gold edge underneath (the logo's frame) */
+.steps li,
+.menu .dish,
+.legal-card,
+.quote-card,
+.day,
+.links > .card,
+.menu.is-list .grid,
+.wk-dish,
+.wk-order,
+.wk-soon-banner {
+    box-shadow: var(--ny-gold-rim), 0 16px 32px rgba(3, 10, 30, 0.45);
+}
+
+.menu .dish:hover,
+.links > .card:not(.card--menu):not(.card--call):hover {
+    box-shadow: 0 0 0 2px #f6dc96, 0 6px 0 #c99a3e, 0 22px 40px rgba(3, 10, 30, 0.5);
+}
+
+/* the red call card keeps its red base, with the gold rim */
+.links > .card--call,
+.links > .card--call:hover {
+    box-shadow: 0 0 0 2px rgba(227, 189, 98, 0.95), 0 6px 0 #7a0a18, 0 16px 32px rgba(3, 10, 30, 0.45);
+}
+
+/* real-events photos get a gold frame instead of the white one */
+.event-card {
+    border-color: #e3bd62;
+    box-shadow: 0 6px 0 #a8812f, 0 16px 30px rgba(3, 10, 30, 0.45);
+}
+
+/* ---------- gold snowflakes drifting down every page (src/newyear.js) ---------- */
+.ny-snowflakes {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ny-snowflakes span {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    opacity: var(--o);
+    will-change: transform;
+    animation: ny-snowfall var(--d) linear var(--delay) infinite;
+}
+
+.ny-snowflakes svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 4px rgba(246, 220, 150, 0.6));
+    will-change: transform;
+    animation: ny-spin var(--spin) linear infinite;
+}
+
+@keyframes ny-snowfall {
+    from { transform: translate3d(0, -12vh, 0); }
+    to { transform: translate3d(var(--dx), 112vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ny-snowflakes span {
+        animation: none;
+        transform: translate3d(0, var(--rest), 0);
+    }
+
+    .ny-snowflakes svg {
+        animation: none;
+    }
+}

@@ -290,6 +290,25 @@
         afterLoad(function () { requestAnimationFrame(frame); });
     }
 
+    /* ---------- gold snowflakes drifting down every page ---------- */
+
+    (function snowflakes() {
+        var box = make('div', 'ny-snowflakes');
+        var count = window.innerWidth < 768 ? 10 : 18;
+        var html = '';
+        for (var i = 0; i < count; i++) {
+            var size = 14 + Math.random() * 22;            // 14-36px
+            var fall = 14 + Math.random() * 14;            // 14-28s to cross the screen
+            html += '<span style="--x:' + (Math.random() * 96).toFixed(1) + '%;--s:' + size.toFixed(0) + 'px;' +
+                '--o:' + (0.55 + Math.random() * 0.4).toFixed(2) + ';--d:' + fall.toFixed(1) + 's;' +
+                '--delay:-' + (Math.random() * fall).toFixed(1) + 's;--dx:' + ((Math.random() - 0.5) * 120).toFixed(0) + 'px;' +
+                '--spin:' + (8 + Math.random() * 10).toFixed(1) + 's;--rest:' + (Math.random() * 90).toFixed(0) + 'vh">' +
+                '<svg viewBox="0 0 40 40">' + flakeSvg(20, 20, 17, '') + '</svg></span>';
+        }
+        box.innerHTML = html;
+        document.body.insertBefore(box, document.body.firstChild);
+    })();
+
     /* ---------- gold glitter behind the page ---------- */
 
     (function glitter() {
