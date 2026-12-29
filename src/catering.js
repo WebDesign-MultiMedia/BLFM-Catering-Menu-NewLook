@@ -39,7 +39,7 @@ const MENU = [
     { name: 'Chivo', cat: 'chivo', imgs: ['chivo-entera-3', 'chivo-media-charola'], popular: true },
 
     { name: 'Carnitas', cat: 'puerco', img: 'carnitas', popular: true },
-    { name: 'Pernil', cat: 'puerco' },
+    { name: 'Pernil', cat: 'puerco', img: 'pernil' },
     { name: 'Costillas Fritas', cat: 'puerco', img: 'costillas-fritas' },
     { name: 'Costillas en Salsa Verde', cat: 'puerco' },
     { name: 'Costillas de Puerco en Salsa Verde', cat: 'puerco', img: 'costillas-puerco-salsa-verde' },
