@@ -53,7 +53,7 @@ const MENU = [
     { name: 'Mixiotes de Pollo', cat: 'pollo' },
     { name: 'Mixiotes de Pollo con Nopales', cat: 'pollo', img: 'mixiotes-pollo-nopales' },
     { name: 'Mole Poblano de Pollo', cat: 'pollo', img: 'mole-poblano-pollo', popular: true },
-    { name: 'Adobo de Pollo', cat: 'pollo', img: 'adobo-pollo' },
+    { name: 'Adobo de Pollo', cat: 'pollo', imgs: ['adobo-pollo', 'adobo-pollo-2'] },
     { name: 'Guisado de Pollo', cat: 'pollo' },
     { name: 'Tinga de Pollo', cat: 'pollo' },
     { name: 'Alas en BBQ', cat: 'pollo', img: 'alas-bbq' },
