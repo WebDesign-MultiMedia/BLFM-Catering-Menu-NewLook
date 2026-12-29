@@ -306,7 +306,8 @@
                 '<svg viewBox="0 0 40 40">' + flakeSvg(20, 20, 17, '') + '</svg></span>';
         }
         box.innerHTML = html;
-        document.body.insertBefore(box, document.body.firstChild);
+        // added once the page has loaded, so they never slow its first paint
+        afterLoad(function () { document.body.insertBefore(box, document.body.firstChild); });
     })();
 
     /* ---------- gold glitter behind the page ---------- */

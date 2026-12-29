@@ -553,7 +553,6 @@
     display: block;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 0 4px rgba(246, 220, 150, 0.6));
     will-change: transform;
     animation: ny-spin var(--spin) linear infinite;
 }
