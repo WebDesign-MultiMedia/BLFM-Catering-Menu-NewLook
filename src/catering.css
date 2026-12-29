@@ -2368,12 +2368,17 @@ body.scroll-locked {
     background: linear-gradient(180deg, #f8e3a6, #e3bd62);
     color: #3d2b06;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    animation: badge-new-glow 2.4s ease-in-out infinite;
 }
 
-@keyframes badge-new-glow {
-    0%, 100% { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
-    50% { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 12px rgba(246, 220, 150, 0.9); }
+/* a soft gold glow (still: animating it slowed the page down) */
+.badge-new::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 0 12px rgba(246, 220, 150, 0.95);
+    opacity: 0.8;
 }
 
 .menu.is-list .badge-inline-new {
@@ -2381,6 +2386,3 @@ body.scroll-locked {
     color: #3d2b06;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .badge-new { animation: none; }
-}
