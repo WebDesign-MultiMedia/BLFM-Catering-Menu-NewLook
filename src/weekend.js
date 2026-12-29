@@ -34,12 +34,12 @@
   // name: the menu card title. short: what the order and the message say.
   // The sheet keeps the full name (the POS prices orders by it).
   var DISHES = [
-    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { lb: 'chivo-libra', entera: 'chivo-entera-3', taco: 'chivo-taco-2' }, units: ['taco', 'lb', 'media', 'entera'], popular: true },
+    { id: 'chivo', name: 'Barbacoa de Chivo', short: 'Chivo', img: 'chivo-media-weekend', unitImg: { lb: 'chivo-libra', entera: 'chivo-entera-3', taco: 'chivo-taco-2' }, units: ['taco', 'lb', 'media', 'entera'], popular: true, isNew: true },
     // unitImg: a different photo per option; null = no photo for that option
     // (carnitas: no photo for media charola for now)
     // photoTop: the photo goes across the top of the card, full width (wide photos)
-    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra-2', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, units: ['taco', 'lb', 'media', 'entera'], popular: true },
-    { id: 'consome', name: 'Consomé', img: 'consome', units: ['unit'], soon: true },
+    { id: 'carnitas', name: 'Carnitas', unitImg: { lb: 'carnitas-libra-2', media: null, entera: 'carnitas-entera-2', taco: 'carnitas-taco' }, units: ['taco', 'lb', 'media', 'entera'], popular: true, isNew: true },
+    { id: 'consome', name: 'Consomé', img: 'consome', units: ['unit'], soon: true, isNew: true },
     // icon: drawn instead of a photo. optsLabel: the options' question ('Which one?')
     { id: 'refresco', name: 'Refresco (medio litro)', short: 'Refresco', icon: 'drink', optsLabel: 'whichOne', units: ['coca', 'pepsi'] }
   ];
@@ -113,7 +113,7 @@
       badPhone: 'teléfono de 10 dígitos',
       pickupAt: function (day) { return 'Recoges tu pedido el ' + day.toLowerCase() + ' en'; },
       pickupWhere: 'Lugar de recogida —',
-      zoomHint: 'Toca para ampliar', zoomLabel: 'Ampliar foto', close: 'Cerrar',
+      zoomHint: 'Toca para ampliar', zoomLabel: 'Ampliar foto', close: 'Cerrar', newPhoto: 'Nuevo',
       zelleTo: 'Paga por Zelle a:',
       zelleName: function (n) { return 'a nombre de ' + n; },
       zelleWhen: 'Paga cuando te confirmemos el total, y pon tu número de pedido en la nota del Zelle.',
@@ -187,7 +187,7 @@
       badPhone: '10-digit phone',
       pickupAt: function (day) { return 'Pick up your order on ' + day + ' at'; },
       pickupWhere: 'Pickup location —',
-      zoomHint: 'Tap to enlarge', zoomLabel: 'Enlarge photo', close: 'Close',
+      zoomHint: 'Tap to enlarge', zoomLabel: 'Enlarge photo', close: 'Close', newPhoto: 'New',
       zelleTo: 'Pay by Zelle to:',
       zelleName: function (n) { return 'name: ' + n; },
       zelleWhen: 'Pay once we confirm your total, and put your order number in the Zelle memo.',
@@ -295,6 +295,7 @@
     var media = hasPhotos(d)
       ? '<button type="button" class="wk-zoom" data-zoom="' + d.id + '" aria-label="' + esc(t('zoomHint') + ': ' + d.name) + '"' + (photo ? '' : ' hidden') + '>' +
         '<img class="wk-photo" src="./imgs/catering/sm/' + (photo || photoFor(d, d.units[0])) + '.webp" alt="' + esc(photoAlt(d, p.unit)) + '" width="400" height="533" loading="lazy" decoding="async">' +
+        (d.isNew ? '<span class="wk-new">✨ ' + esc(t('newPhoto')) + '</span>' : '') +
         '<span class="wk-zoom-tag" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> ' + esc(t('zoomHint')) + '</span></button>'
       : '<div class="wk-photo wk-photo--icon">' + (d.icon === 'drink' ? ICON_DRINK : ICON_SOUP) + '</div>';
     var opts = d.units.length > 1

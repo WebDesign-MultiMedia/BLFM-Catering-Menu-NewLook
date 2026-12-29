@@ -940,3 +940,21 @@
     padding: 0.4rem 0.55rem;
     white-space: nowrap;
 }
+
+/* "Nuevo" on dishes with new photos (DISHES isNew in src/weekend.js) */
+.wk-new {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f8e3a6, #e3bd62);
+    color: #3d2b06;
+    font-family: var(--font-body, system-ui);
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 0 10px rgba(246, 220, 150, 0.8);
+    pointer-events: none;
+}
