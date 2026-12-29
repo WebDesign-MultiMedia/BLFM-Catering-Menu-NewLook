@@ -86,7 +86,7 @@ const MENU = [
     { name: 'Espagueti Estilo Marisol', cat: 'pastas' },
     { name: 'Espagueti con Crema y Queso', cat: 'pastas', img: 'espagueti-crema-queso' },
     { name: 'Macaroni and Cheese', cat: 'pastas', img: 'macaroni-cheese' },
-    { name: 'Pasta Penne Vodka', cat: 'pastas', img: 'penne-vodka' },
+    { name: 'Pasta Penne Vodka', cat: 'pastas', img: 'penne-vodka-2' },
     { name: 'Lasagna', cat: 'pastas', img: 'lasagna' },
 
     { name: 'Chiles Rellenos', cat: 'antojitos', img: 'chiles-rellenos' },
