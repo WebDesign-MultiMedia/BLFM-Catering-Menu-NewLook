@@ -201,7 +201,12 @@
 
     // the catering welcome intro (index.html), if it is showing
     var intro = $('#intro');
-    if (intro && intro.isConnected) intro.appendChild(yearEl('ny-intro-year'));
+    // inside the intro's centred column, just above the ornament, so it stays
+    // centred and clear of everything else on every screen size
+    if (intro && intro.isConnected) {
+        var stage = $('.intro-stage', intro);
+        if (stage) stage.insertBefore(yearEl('ny-intro-year'), stage.firstChild);
+    }
 
     /* ---------- the truck: 12 grapes and the luck suitcase ---------- */
 

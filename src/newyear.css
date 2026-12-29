@@ -357,6 +357,7 @@
 
 /* --- silver 2027 with flourishes (where the moon was) --- */
 .ny-year {
+    text-align: center;
     top: clamp(62px, 8vw, 92px);
     right: 5%;
     display: grid;
@@ -423,13 +424,29 @@
 }
 
 /* the welcome intro gets the same silver 2027 above "Bienvenidos" */
+/* the welcome intro's 2027 takes the ornament's place at the top of its
+   centred column (about the same height, so nothing else moves) */
 .ny-intro-year {
-    position: absolute;
-    top: clamp(70px, 14vh, 150px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: clamp(140px, 34vw, 300px);
+    width: clamp(150px, 32vw, 260px);
+    margin-bottom: 6px;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    text-align: center;
     pointer-events: none;
+}
+
+.ny-intro-year svg {
+    width: 82%;
+    height: auto;
+}
+
+.ny-intro-year .ny-year-num {
+    font-size: clamp(1.9rem, 7vh, 3.4rem);
+}
+
+.intro-stage:has(.ny-intro-year) .intro-turkey {
+    display: none;
 }
 
 /* --- the delivery truck carries the 12 grapes and the luck suitcase --- */
