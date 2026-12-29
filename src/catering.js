@@ -18,7 +18,7 @@ const SMS_NUMBER = '+13476862462';
 const EMAIL = 'buffetluciasfiestamexicana@gmail.com';
 const STORAGE_KEY = 'blfm-party-list';
 const VIEW_KEY = 'blfm-menu-view'; // 'grid' (photo cards) or 'list' (names only)
-const SEASON_EMOJI = '🎄';
+const SEASON_EMOJI = '🥂';
 
 const CATEGORIES = [
     { id: 'chivo', name: 'Chivo', en: 'Goat' },
@@ -128,9 +128,9 @@ const STRINGS = {
         navContact: 'Contacto',
         navLocation: 'Ubicación',
         // seasonal
-        eyebrow: 'Navidad · Fiestas · Toda celebración',
+        eyebrow: 'Año Nuevo · Fiestas · Toda celebración',
         heroTitle: 'Hacemos Comida Para Eventos <span>Menú</span>',
-        lede: 'Esta Navidad, reúne a tu familia alrededor de una mesa bien mexicana. Elige tus platillos favoritos, agrégalos a tu lista y envíanosla por WhatsApp para tu cotización.',
+        lede: 'Este Año Nuevo, reúne a tu familia alrededor de una mesa bien mexicana. Elige tus platillos favoritos, agrégalos a tu lista y envíanosla por WhatsApp para tu cotización.',
         emptyText: term => `Ningún platillo coincide con <strong>"${term}"</strong>. ¡Se lo acabaron en la sobremesa!`,
         // end seasonal
         factDelivery: 'Entregas en toda la ciudad de Nueva York',
@@ -258,9 +258,9 @@ const STRINGS = {
         navContact: 'Contact',
         navLocation: 'Location',
         // seasonal
-        eyebrow: 'Christmas · Fiestas · Every celebration',
+        eyebrow: 'New Year · Fiestas · Every celebration',
         heroTitle: 'We Do Catering <span>Menu</span>',
-        lede: 'This Christmas, gather your family around a truly Mexican table. Pick your favorite dishes, add them to your party list, and send it to us on WhatsApp for a quote.',
+        lede: 'This New Year, gather your family around a truly Mexican table. Pick your favorite dishes, add them to your party list, and send it to us on WhatsApp for a quote.',
         emptyText: term => `No dishes match <strong>"${term}"</strong>. Looks like they were gone before dessert!`,
         // end seasonal
         factDelivery: 'Delivery across all of New York City',

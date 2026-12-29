@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Feliz Año Nuevo 2027: navy, gold and silver, loaded after src/winter.css
+   (and after the page's own CSS) on every page.
+
+   It only re-skins the winter theme: navy night instead of the crimson sky,
+   gold and silver instead of ice blue, and adds the New Year scenery that
+   src/newyear.js draws: a satin ribbon with hanging ornaments, gold
+   snowflakes and glitter, a silver "2027", fireworks, the 12 grapes and
+   the luck suitcase. The order buttons stay red ("rojo para el amor").
+   Remove this file and src/newyear.js to go back to Christmas.
+   ========================================================================== */
+
+:root {
+    --ny-navy-900: #071433;
+    --ny-navy-800: #0b1d4d;
+    --ny-navy-700: #10286a;
+    --ny-navy-600: #173583;
+    --ny-gold: #e3bd62;
+    --ny-gold-light: #f6dc96;
+    --ny-gold-dark: #a8812f;
+    --ny-silver: #e9edf4;
+    --ny-silver-mid: #b9c2d3;
+    --ny-blue: #a8c6ee;
+
+    /* the winter scene tokens, re-coloured */
+    --wx-crimson: #0d2259;
+    --wx-crimson-2: #13307a;
+    --wx-hill: #0b1d4d;
+    --wx-pine-back: #0a1a45;
+    --wx-pine-mid: #0e2459;
+    --wx-teal: #081638;
+    --wx-ice: #c6d3ea;
+    --wx-snow: #f5f7fb;
+
+    --bg: #081638;
+    --bg-rgb: 8, 22, 56;
+    --bg-2: #06112d;
+    --surface: #10265e;
+    --surface-2: #173173;
+    --line: rgba(220, 228, 245, 0.16);
+
+    --accent-ink: #0d2259;
+    --alt: #f6dc96;
+    --alt-rgb: 246, 220, 150;
+    --alt-ink: #071433;
+    --muted: #cfd8ea;
+    --terracotta: #e3bd62;
+    --cranberry: #071433;
+    --focus: 0 0 0 3px rgba(246, 220, 150, 0.85);
+
+    /* white letters with a silver extrusion (like the image's 2027) */
+    --wx-extrude:
+        0 1px 0 #eef1f7, 0 2px 0 #d9dee9, 0 3px 0 #c4cbda, 0 4px 0 #aeb7ca,
+        0 5px 0 #97a2b9, 0 6px 0 #808ca6, 0 7px 6px rgba(0, 0, 0, 0.35),
+        0 14px 26px rgba(0, 0, 0, 0.3);
+    --wx-extrude-sm:
+        0 1px 0 #dfe4ee, 0 2px 0 #b9c2d3, 0 3px 0 #8f9ab2, 0 4px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* white cards: navy titles and gold-ish details; red stays for actions */
+.steps li,
+.menu .dish,
+.legal-card,
+.quote-card,
+.day,
+.links > .card:not(.card--menu):not(.card--call),
+.site-footer,
+.wx-snowy {
+    --alt: #1d3f91;
+    --alt-rgb: 29, 63, 145;
+    --alt-ink: #ffffff;
+}
+
+::selection {
+    background: var(--ny-gold);
+    color: var(--ny-navy-900);
+}
+
+/* snowflakes turn gold */
+.leaf,
+.leaves .leaf,
+.intro-leaf {
+    color: var(--ny-gold-light) !important;
+    filter: drop-shadow(0 0 6px rgba(246, 220, 150, 0.55)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+/* papel picado in the colours of luck: yellow (abundancia), red (amor),
+   gold, silver and the light blue of the ornaments */
+.papel-picado::before {
+    background: rgba(246, 220, 150, 0.6);
+}
+
+.papel-picado li:nth-child(5n + 1) { --flag: #ffd84d; }
+.papel-picado li:nth-child(5n + 2) { --flag: #e2343f; }
+.papel-picado li:nth-child(5n + 3) { --flag: #e3bd62; }
+.papel-picado li:nth-child(5n + 4) { --flag: #e9edf4; }
+.papel-picado li:nth-child(5n + 5) { --flag: #a8c6ee; }
+
+/* ---------- night sky ---------- */
+.wx-sky {
+    background:
+        radial-gradient(40rem 26rem at 82% 8%, rgba(168, 198, 238, 0.12), transparent 70%),
+        radial-gradient(30rem 22rem at 10% 30%, rgba(246, 220, 150, 0.08), transparent 70%),
+        linear-gradient(var(--wx-crimson), var(--wx-crimson)) top / 100% calc(100% - var(--wx-handoff)) no-repeat;
+}
+
+.wx-moon {
+    display: none; /* the silver 2027 takes its place */
+}
+
+.wx-handoff {
+    background: linear-gradient(180deg, var(--wx-crimson-2) 0%, var(--wx-crimson-2) 28%, #0c1c4a 62%, rgba(8, 22, 56, 0) 100%);
+}
+
+/* ---------- header + hero ---------- */
+.nav-links a,
+.lang-btn {
+    color: var(--ny-silver);
+}
+
+.eyebrow {
+    border-color: rgba(246, 220, 150, 0.55);
+    background: rgba(7, 20, 51, 0.45);
+}
+
+.lede,
+.legal-intro,
+.quote-hero-subhead,
+.operator-note {
+    color: #e6ebf5;
+}
+
+/* "Menú" rides on a gold satin ribbon */
+.hero h1 span {
+    color: var(--ny-navy-800);
+    background: linear-gradient(180deg, #f8e3a6, #e3bd62 55%, #c99a3e);
+    box-shadow: 0 7px 0 #8a6824, 0 16px 24px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.hero h1 span::before,
+.hero h1 span::after {
+    background: #c99a3e;
+    box-shadow: inset 0 -6px 0 #8a6824;
+}
+
+.toolbar {
+    background: rgba(8, 22, 56, 0.9);
+    border-bottom-color: rgba(220, 228, 245, 0.16);
+}
+
+/* ---------- cards, steps, footer, dialogs ---------- */
+.step-num {
+    background: var(--ny-navy-700);
+    box-shadow: 0 3px 0 var(--ny-gold);
+}
+
+.dish-media.is-empty {
+    background: radial-gradient(circle at 50% 45%, rgba(23, 53, 131, 0.14), transparent 70%), #eef2f9;
+}
+
+.drawer,
+.lightbox {
+    background: #0a1a45;
+}
+
+.footer-brand {
+    text-shadow: 0 3px 0 #d9dee9;
+}
+
+.footer-links .pill-link:hover {
+    border-color: var(--ny-gold-dark);
+    box-shadow: 0 3px 0 var(--ny-gold-light);
+}
+
+.tag {
+    background: #eef2f9;
+}
+
+/* ==========================================================================
+   Welcome intro (catering page): navy night, gold and silver
+   ========================================================================== */
+.intro {
+    background:
+        radial-gradient(60rem 40rem at 50% 40%, #173583, transparent 70%),
+        radial-gradient(30rem 20rem at 85% 15%, rgba(246, 220, 150, 0.16), transparent 70%),
+        var(--ny-navy-900);
+}
+
+/* string lights in gold, silver, yellow and red */
+.intro-lights li { background: #ffd84d; box-shadow: 0 0 10px 3px rgba(255, 216, 77, 0.6); }
+.intro-lights li:nth-child(3n + 2) { background: #e9edf4; box-shadow: 0 0 10px 3px rgba(233, 237, 244, 0.6); }
+.intro-lights li:nth-child(3n) { background: #ff5a5f; box-shadow: 0 0 10px 3px rgba(255, 90, 95, 0.55); }
+
+.intro-title span {
+    text-shadow:
+        0 1px 0 #eef1f7, 0 2px 0 #dfe4ee, 0 3px 0 #ccd3e0, 0 4px 0 #b9c2d3,
+        0 5px 0 #a7b1c5, 0 6px 0 #949fb6, 0 7px 0 #828ea8, 0 8px 0 #707d99,
+        0 9px 0 #5f6c8a, 0 10px 0 #4f5c7b,
+        0 12px 4px rgba(0, 0, 0, 0.4),
+        0 22px 30px rgba(0, 0, 0, 0.5);
+}
+
+.intro-sub {
+    text-shadow:
+        0 1px 0 #fbeec6, 0 2px 0 #f0cf7a, 0 3px 0 #e3bd62, 0 4px 0 #cfa64b,
+        0 5px 0 #b38c3a, 0 6px 0 #97742c, 0 7px 0 #7a5d22,
+        0 8px 3px rgba(0, 0, 0, 0.45), 0 16px 22px rgba(0, 0, 0, 0.55);
+}
+
+.intro-sub::before,
+.intro-sub::after {
+    background: var(--ny-gold-light);
+    box-shadow: 0 3px 0 var(--ny-gold-dark), 0 6px 8px rgba(0, 0, 0, 0.4);
+}
+
+.intro-signoff {
+    border-top-color: rgba(246, 220, 150, 0.55);
+}
+
+.intro-holiday {
+    color: var(--ny-gold-light);
+    text-shadow: 0 1px 0 #c99a3e, 0 2px 0 #8a6824, 0 3px 0 #5e4517, 0 5px 2px rgba(0, 0, 0, 0.4), 0 10px 16px rgba(0, 0, 0, 0.5);
+}
+
+.intro-brand {
+    color: var(--ny-silver);
+}
+
+/* ==========================================================================
+   New Year scenery (drawn by src/newyear.js inside the night sky)
+   ========================================================================== */
+.ny-layer {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* --- fireworks --- */
+.ny-fireworks {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 70%;
+}
+
+/* --- gold glitter falling over the whole page (behind the content) --- */
+.ny-glitter {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* --- satin ribbon with hanging ornaments, grapes and gold snowflakes --- */
+.ny-garland {
+    top: 0;
+    left: clamp(2px, 2.5vw, 48px);
+    width: clamp(62px, 11vw, 150px);
+    transform-origin: 50% 0;
+    animation: ny-sway 7s ease-in-out infinite;
+}
+
+.ny-garland {
+    aspect-ratio: 160 / 640;
+    will-change: transform;
+}
+
+.ny-garland svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* each ornament, the grapes and each snowflake move on their own layer */
+.ny-part {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+/* catering page: the hero text is on the left, so the ribbon hangs on the right */
+.ny-hero-page .ny-garland {
+    left: auto;
+    right: clamp(2px, 2vw, 40px);
+}
+
+@media (min-width: 960px) {
+    /* desktop catering: the ribbon takes the place of the old star art,
+       just left of the 2027 */
+    .ny-hero-page .ny-garland {
+        right: calc(5% + clamp(118px, 19vw, 270px) + 24px);
+    }
+
+    .ny-hero-page .hero-art {
+        display: none;
+    }
+}
+
+/* phones: a slimmer, softer ribbon so the header text stays easy to read */
+@media (max-width: 767px) {
+    .ny-garland {
+        width: 58px;
+        opacity: 0.85;
+    }
+}
+
+@keyframes ny-sway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50% { transform: rotate(1.6deg); }
+}
+
+.ny-swing {
+    animation: ny-swing 4s ease-in-out infinite;
+}
+
+.ny-swing.ny-s2 { animation-duration: 5s; animation-delay: -1.3s; }
+.ny-swing.ny-s3 { animation-duration: 4.6s; animation-delay: -2.6s; }
+.ny-swing.ny-s4 { animation-duration: 5.6s; animation-delay: -0.7s; }
+
+@keyframes ny-swing {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
+.ny-flake {
+    animation: ny-spin 14s linear infinite;
+}
+
+.ny-flake.ny-f2 { animation-duration: 18s; animation-direction: reverse; }
+.ny-flake.ny-f3 { animation-duration: 11s; }
+
+@keyframes ny-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* the 12 grapes light up one by one (src/newyear.js), like the countdown */
+.ny-grape {
+    fill: #8fb36a;
+    transition: fill 0.35s, filter 0.35s;
+}
+
+.ny-grape.is-lit {
+    fill: var(--ny-gold-light);
+    filter: drop-shadow(0 0 3px rgba(246, 220, 150, 0.95));
+}
+
+.ny-grapes.is-done .ny-grape {
+    animation: ny-twinkle 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes ny-twinkle {
+    to { fill: #fff6d6; }
+}
+
+/* --- silver 2027 with flourishes (where the moon was) --- */
+.ny-year {
+    top: clamp(62px, 8vw, 92px);
+    right: 5%;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: clamp(118px, 19vw, 270px);
+    animation: ny-float 6s ease-in-out infinite;
+}
+
+.ny-year svg {
+    width: 88%;
+    height: auto;
+}
+
+.ny-year-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6.4vw, 5.4rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: transparent;
+    background:
+        linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%) -160% 0 / 250% 100% no-repeat,
+        linear-gradient(180deg, #ffffff 0%, #e3e8f0 32%, #9ea9be 52%, #f1f4f8 70%, #b6bfd0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 3px 0 #6f7a92) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+    animation: ny-shine 4.5s ease-in-out infinite;
+}
+
+@keyframes ny-shine {
+    0%, 35% { background-position: -160% 0, 0 0; }
+    75%, 100% { background-position: 160% 0, 0 0; }
+}
+
+@keyframes ny-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* phones: smaller, tucked at the top right. Catering phones keep the
+   ribbon on the right, so the 2027 sits by the "Menú" ribbon instead. */
+@media (max-width: 767px) {
+    .ny-year {
+        top: 100px;
+        right: 6px;
+        width: 96px;
+    }
+
+    .ny-year-num {
+        font-size: 2rem;
+    }
+
+    /* catering: shown only where src/newyear.js finds room by the "Menú"
+       ribbon; quote and legal pages: the menu bar fills the top right */
+    .ny-hero-page .ny-year:not(.is-by-menu),
+    .ny-header-page .ny-year {
+        display: none;
+    }
+
+    .ny-year.is-by-menu {
+        right: auto;
+        width: 92px;
+    }
+}
+
+/* the welcome intro gets the same silver 2027 above "Bienvenidos" */
+.ny-intro-year {
+    position: absolute;
+    top: clamp(70px, 14vh, 150px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(140px, 34vw, 300px);
+    pointer-events: none;
+}
+
+/* --- the delivery truck carries the 12 grapes and the luck suitcase --- */
+.ny-maleta-tag {
+    animation: ny-swing 2.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+}
+
+/* ==========================================================================
+   Reduced motion: scenery stays, motion goes
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .ny-garland,
+    .ny-swing,
+    .ny-flake,
+    .ny-year,
+    .ny-year-num,
+    .ny-maleta-tag,
+    .ny-grapes.is-done .ny-grape {
+        animation: none !important;
+    }
+}
+
+/* pages with the top menu bar: the 2027 starts below the papel picado */
+@media (min-width: 768px) {
+    .ny-hero-page .ny-year,
+    .ny-header-page .ny-year {
+        top: clamp(116px, 11vw, 136px);
+    }
+}
