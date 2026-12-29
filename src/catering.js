@@ -35,11 +35,12 @@ const CATEGORIES = [
 ];
 
 const MENU = [
+    // isNew: shows a "Nuevo" badge on the card (dishes with new photos)
     // One Chivo dish; tray size (media / entera) is picked in the party list
-    { name: 'Chivo', cat: 'chivo', imgs: ['chivo-entera-3', 'chivo-media-charola'], popular: true },
+    { name: 'Chivo', cat: 'chivo', imgs: ['chivo-entera-3', 'chivo-media-charola'], popular: true, isNew: true },
 
     { name: 'Carnitas', cat: 'puerco', img: 'carnitas', popular: true },
-    { name: 'Pernil', cat: 'puerco', img: 'pernil' },
+    { name: 'Pernil', cat: 'puerco', img: 'pernil', isNew: true },
     { name: 'Costillas Fritas', cat: 'puerco', img: 'costillas-fritas' },
     { name: 'Costillas en Salsa Verde', cat: 'puerco' },
     { name: 'Costillas de Puerco en Salsa Verde', cat: 'puerco', img: 'costillas-puerco-salsa-verde' },
@@ -48,12 +49,12 @@ const MENU = [
     { name: 'Adobo de Puerco', cat: 'puerco', img: 'adobo-puerco' },
     { name: 'Guisado de Puerco', cat: 'puerco' },
 
-    { name: 'Pollo Enchilado', cat: 'pollo', imgs: ['pollo-enchilado-2', 'pollo-enchilado-3'] },
-    { name: 'Pollo Rostizado', cat: 'pollo', imgs: ['pollo-rostizado-2', 'pollo-rostizado-3'] },
+    { name: 'Pollo Enchilado', cat: 'pollo', imgs: ['pollo-enchilado-2', 'pollo-enchilado-3'], isNew: true },
+    { name: 'Pollo Rostizado', cat: 'pollo', imgs: ['pollo-rostizado-2', 'pollo-rostizado-3'], isNew: true },
     { name: 'Mixiotes de Pollo', cat: 'pollo' },
     { name: 'Mixiotes de Pollo con Nopales', cat: 'pollo', img: 'mixiotes-pollo-nopales' },
     { name: 'Mole Poblano de Pollo', cat: 'pollo', img: 'mole-poblano-pollo', popular: true },
-    { name: 'Adobo de Pollo', cat: 'pollo', img: 'adobo-pollo-2' },
+    { name: 'Adobo de Pollo', cat: 'pollo', img: 'adobo-pollo-2', isNew: true },
     { name: 'Guisado de Pollo', cat: 'pollo' },
     { name: 'Tinga de Pollo', cat: 'pollo' },
     { name: 'Alas en BBQ', cat: 'pollo', img: 'alas-bbq' },
@@ -77,7 +78,7 @@ const MENU = [
     { name: 'Arroz Mexicano', cat: 'arroz', img: 'arroz-mexicano' },
     { name: 'Arroz Blanco', cat: 'arroz', img: 'arroz-blanco' },
     { name: 'Arroz Blanco con Frijoles', cat: 'arroz' },
-    { name: 'Arroz con Gandules', cat: 'arroz', img: 'arroz-gandules-3' },
+    { name: 'Arroz con Gandules', cat: 'arroz', img: 'arroz-gandules-3', isNew: true },
     { name: 'Arroz con Vegetales', cat: 'arroz', img: 'arroz-vegetales' },
     { name: 'Frijoles', cat: 'arroz', img: 'frijoles' },
     { name: 'Tortillas Hechas a Mano', cat: 'arroz', img: 'tortillas' },
@@ -85,9 +86,9 @@ const MENU = [
     { name: 'Espagueti a la Mexicana', cat: 'pastas', img: 'espagueti-mexicana' },
     { name: 'Espagueti Estilo Marisol', cat: 'pastas' },
     { name: 'Espagueti con Crema y Queso', cat: 'pastas', img: 'espagueti-crema-queso' },
-    { name: 'Espagueti Rojo', cat: 'pastas', img: 'espagueti-rojo' },
+    { name: 'Espagueti Rojo', cat: 'pastas', img: 'espagueti-rojo', isNew: true },
     { name: 'Macaroni and Cheese', cat: 'pastas', img: 'macaroni-cheese' },
-    { name: 'Pasta Penne Vodka', cat: 'pastas', img: 'penne-vodka-2' },
+    { name: 'Pasta Penne Vodka', cat: 'pastas', img: 'penne-vodka-2', isNew: true },
     { name: 'Lasagna', cat: 'pastas', img: 'lasagna' },
 
     { name: 'Chiles Rellenos', cat: 'antojitos', img: 'chiles-rellenos' },
@@ -169,6 +170,7 @@ const STRINGS = {
         removeAria: name => `Quitar ${name} de la lista de fiesta`,
         viewPhoto: name => `Ver foto de ${name}`,
         photoCount: n => `${n} fotos`,
+        newPhoto: 'Nuevo',
         photoSoon: 'Foto próximamente',
         favorite: 'Favorito',
         video: 'Video',
@@ -299,6 +301,7 @@ const STRINGS = {
         removeAria: name => `Remove ${name} from party list`,
         viewPhoto: name => `View photo of ${name}`,
         photoCount: n => `${n} photos`,
+        newPhoto: 'New',
         photoSoon: 'Photo coming soon',
         favorite: 'Favorite',
         video: 'Video',
@@ -516,6 +519,7 @@ function dishHtml(dish) {
                 ${dish.imgs.length > 1 ? `<span class="badge badge-photos">${t('photoCount')(dish.imgs.length)}</span>` : ''}
                 ${dish.video ? `<span class="badge badge-video"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>${t('video')}</span>` : ''}
                 ${popular}
+                ${dish.isNew ? `<span class="badge badge-new">✨ ${t('newPhoto')}</span>` : ''}
            </button>`
         : `<div class="dish-media is-empty">
                 <svg class="placeholder-art" aria-hidden="true"><use href="#i-season"/></svg>
@@ -526,7 +530,7 @@ function dishHtml(dish) {
     return `<article class="dish" data-id="${dish.id}">
         ${media}
         <div class="dish-body">
-            <h3>${escapeHtml(dish.name)}${dish.popular ? ` <span class="badge-inline">${t('favorite')}</span>` : ''}</h3>
+            <h3>${escapeHtml(dish.name)}${dish.popular ? ` <span class="badge-inline">${t('favorite')}</span>` : ''}${dish.isNew ? ` <span class="badge-inline badge-inline-new">${t('newPhoto')}</span>` : ''}</h3>
             ${addButtonHtml(dish)}
         </div>
     </article>`;
