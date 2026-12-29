@@ -32,7 +32,7 @@
 
   <!-- Fonts are self-hosted (fonts/, latin subset): no Google round trip, and preloading them keeps text from reflowing -->
   <style>@font-face{font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/yeseva-one-latin.woff2) format('woff2')}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/nunito-latin.woff2) format('woff2')}</style>
-  <link rel="stylesheet" href="./src/catering.css?v=9">
+  <link rel="stylesheet" href="./src/catering.css?v=8">
   <!-- Without JavaScript nothing can play or close the intro: skip it -->
   <noscript><style>.intro { display: none; }</style></noscript>
   <!-- Welcome intro plays once per visit and never on deep links (#menu...): decide before it paints -->
@@ -85,7 +85,7 @@
   <link rel="preload" href="./fonts/solway-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/winter.css?v=5">
   <!-- Feliz Año Nuevo 2027 theme (over the winter theme; remove these two lines to go back) -->
-  <link rel="stylesheet" href="./src/newyear.css?v=8">
+  <link rel="stylesheet" href="./src/newyear.css?v=7">
 </head>
 <body>
 
@@ -253,7 +253,7 @@
       <h2 id="events-title" data-t="eventsTitle">Eventos reales</h2>
       <p data-t="eventsSubtitle">Así lucen nuestras charolas en eventos reales</p>
     </div>
-    <div class="events-strip events-show" id="events-strip" role="region"></div>
+    <div class="events-strip" id="events-strip"></div>
     <div class="events-links">
       <a class="pill-link" href="https://www.facebook.com/BuffetLuciasFiestaMExicana/" data-t="moreFacebook">Más fotos y videos en Facebook</a>
       <a class="pill-link" href="https://maps.app.goo.gl/KLRJWHraB5WuDuT17" data-t="moreGoogle">Fotos en Google</a>
@@ -581,7 +581,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./src/catering.js?v=19"></script>
+<script src="./src/catering.js?v=18"></script>
 <script defer src="./src/winter.js?v=2"></script>
 <script defer src="./src/newyear.js?v=5"></script>
 </body>
