@@ -175,7 +175,6 @@ const STRINGS = {
         lbAdded: 'En tu lista',
         prev: 'Anterior',
         showWord: 'presentación de fotos',
-        slideWord: 'foto',
         slideOf: (i, n) => `Foto ${i} de ${n}`,
         showPrev: 'Foto anterior',
         showNext: 'Foto siguiente',
@@ -312,7 +311,6 @@ const STRINGS = {
         lbAdded: 'In your list',
         prev: 'Previous',
         showWord: 'slideshow',
-        slideWord: 'photo',
         slideOf: (i, n) => `Photo ${i} of ${n}`,
         showPrev: 'Previous photo',
         showNext: 'Next photo',
@@ -615,7 +613,7 @@ function renderEvents() {
         <div class="show-stage">
             ${EVENTS.map((ev, i) => `
             <button class="show-slide${i === show.index ? ' is-on' : ''}" type="button" data-open="${ev.id}"
-                    role="group" aria-roledescription="${escapeHtml(t('slideWord'))}" aria-label="${escapeHtml(t('slideOf')(i + 1, n) + ': ' + ev[state.lang])}"
+                    aria-label="${escapeHtml(t('slideOf')(i + 1, n) + ': ' + ev[state.lang])}"
                     ${i === show.index ? '' : 'aria-hidden="true" tabindex="-1"'}>
                 <img src="${thumb(ev.img)}" srcset="${cardSrcset(ev.img)}, ${fullPhoto(ev.img)} 1050w"
                      sizes="(min-width: 600px) 440px, 92vw" alt="" ${i === 0 ? '' : 'loading="lazy"'} decoding="async" width="540" height="720">
