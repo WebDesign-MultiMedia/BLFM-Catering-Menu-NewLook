@@ -77,7 +77,7 @@ const MENU = [
     { name: 'Arroz Mexicano', cat: 'arroz', img: 'arroz-mexicano' },
     { name: 'Arroz Blanco', cat: 'arroz', img: 'arroz-blanco' },
     { name: 'Arroz Blanco con Frijoles', cat: 'arroz' },
-    { name: 'Arroz con Gandules', cat: 'arroz', img: 'arroz-gandules' },
+    { name: 'Arroz con Gandules', cat: 'arroz', img: 'arroz-gandules-2' },
     { name: 'Arroz con Vegetales', cat: 'arroz', img: 'arroz-vegetales' },
     { name: 'Frijoles', cat: 'arroz', img: 'frijoles' },
     { name: 'Tortillas Hechas a Mano', cat: 'arroz', img: 'tortillas' },
