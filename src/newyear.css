@@ -589,3 +589,75 @@
         animation: none;
     }
 }
+
+/* ==========================================================================
+   Countdown to the New Year (home page, under the brand)
+   ========================================================================== */
+.ny-count {
+    width: 100%;
+    margin: 0 0 1.1rem;
+    padding: 0.9rem 0.8rem 1rem;
+    border-radius: 20px;
+    background: rgba(7, 20, 51, 0.55);
+    box-shadow: 0 0 0 2px rgba(227, 189, 98, 0.9), 0 6px 0 #a8812f, 0 16px 32px rgba(3, 10, 30, 0.45);
+    text-align: center;
+}
+
+.ny-count-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.15rem;
+    color: #fff;
+    text-shadow: var(--wx-extrude-sm);
+}
+
+.ny-count-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.ny-count-boxes[hidden],
+.ny-count-box[hidden],
+.ny-count-done[hidden] {
+    display: none;
+}
+
+.ny-count-box {
+    display: grid;
+    gap: 2px;
+    min-width: 4.2rem;
+    padding: 0.5rem 0.3rem 0.45rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff, #e9edf4);
+    box-shadow: 0 4px 0 #b9c2d3;
+}
+
+.ny-count-num {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #0b1d4d;
+    font-variant-numeric: tabular-nums;
+}
+
+.ny-count-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8a6824;
+}
+
+.ny-count-done {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--ny-gold-light);
+    text-shadow: 0 2px 0 #8a6824, 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.ny-count.is-done .ny-count-title {
+    display: none;
+}

@@ -228,6 +228,39 @@
         svg.insertBefore(g, body);
     });
 
+    /* ---------- countdown to midnight, New York time (home page) ---------- */
+
+    (function countdown() {
+        var box = document.getElementById('ny-count');
+        if (!box) return;
+        var TARGET = Date.parse('2027-01-01T00:00:00-05:00'); // midnight EST
+        var nums = {};
+        $$('[data-unit]', box).forEach(function (el) { nums[el.getAttribute('data-unit')] = el; });
+        var boxes = document.getElementById('ny-count-boxes');
+        var done = document.getElementById('ny-count-done');
+        var dayBox = nums.d.parentNode;
+        var timer = null;
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function tick() {
+            var left = Math.max(0, Math.floor((TARGET - Date.now()) / 1000));
+            if (left === 0) {
+                boxes.hidden = true;
+                done.hidden = false;
+                box.classList.add('is-done');
+                if (timer) clearInterval(timer);
+                return;
+            }
+            var d = Math.floor(left / 86400);
+            nums.d.textContent = d;
+            nums.h.textContent = pad(Math.floor(left / 3600) % 24);
+            nums.m.textContent = pad(Math.floor(left / 60) % 60);
+            nums.s.textContent = pad(left % 60);
+            dayBox.hidden = d === 0; // the last day: hours, minutes, seconds
+        }
+        tick();
+        timer = setInterval(tick, 1000);
+    })();
+
     /* ---------- the 12 grapes count down, one per second ---------- */
 
     var grapeSets = $$('.ny-grapes');
