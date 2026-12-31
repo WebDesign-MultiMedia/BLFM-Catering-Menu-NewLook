@@ -661,3 +661,9 @@
 .ny-count.is-done .ny-count-title {
     display: none;
 }
+
+/* YouTube Shorts row: gold frames like the event photos */
+.short-card,
+.short-frame {
+    box-shadow: 0 0 0 3px #e3bd62, 0 6px 0 #a8812f, 0 14px 28px rgba(3, 10, 30, 0.45);
+}

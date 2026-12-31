@@ -2386,3 +2386,99 @@ body.scroll-locked {
     color: #3d2b06;
 }
 
+
+/* ---------- newest YouTube Shorts (src/catering.js loadShorts) ---------- */
+.shorts {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter) 32px;
+}
+
+.shorts[hidden] {
+    display: none;
+}
+
+.shorts-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 46%;
+    gap: 10px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: thin;
+}
+
+.short-card,
+.short-frame {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    border: 0;
+    border-radius: var(--radius);
+    background: #000;
+    scroll-snap-align: start;
+    overflow: hidden;
+}
+
+.short-card {
+    padding: 0;
+    cursor: pointer;
+}
+
+.short-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.short-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    border-radius: 50%;
+    background: rgba(220, 0, 0, 0.9);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.short-play .icon {
+    width: 22px;
+    height: 22px;
+    margin-left: 3px;
+}
+
+.short-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 10px 10px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.78));
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.short-card:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+}
+
+@media (min-width: 600px) {
+    .shorts-strip {
+        grid-auto-columns: 200px;
+    }
+}

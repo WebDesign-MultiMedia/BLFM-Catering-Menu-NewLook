@@ -150,6 +150,10 @@ const STRINGS = {
         step3Text: 'Compártenos tu lista por WhatsApp.',
         eventsTitle: 'Eventos reales',
         eventsSubtitle: 'Así lucen nuestras charolas en eventos reales',
+        shortsTitle: 'Nuestros videos',
+        shortsSubtitle: 'Lo más nuevo de nuestro canal de YouTube',
+        moreYoutube: 'Ver más en YouTube',
+        playShort: title => `Ver video: ${title}`,
         moreFacebook: 'Más fotos y videos en Facebook',
         moreGoogle: 'Fotos en Google',
         realEvent: 'Evento real · Real event',
@@ -281,6 +285,10 @@ const STRINGS = {
         step3Text: 'Share your list with us on WhatsApp.',
         eventsTitle: 'Real events',
         eventsSubtitle: 'This is how our trays look at real parties',
+        shortsTitle: 'Our videos',
+        shortsSubtitle: 'The newest from our YouTube channel',
+        moreYoutube: 'More on YouTube',
+        playShort: title => `Play video: ${title}`,
         moreFacebook: 'More photos & videos on Facebook',
         moreGoogle: 'Photos on Google',
         realEvent: 'Evento real · Real event',
@@ -479,6 +487,7 @@ function setLanguage(lang) {
     applyStaticText();
     renderChips();
     renderEvents();
+    renderShorts();
     renderMenu();
     applyFilters();
     refreshListUi();
@@ -635,6 +644,47 @@ function autoSlideEvents() {
         visible = true;
     }
     setInterval(tick, STEP_MS);
+}
+
+/* Newest YouTube Shorts: asked from the Vercel function once the page has
+   loaded. Each card shows only the video's picture until tapped; then the
+   YouTube player (privacy-enhanced, youtube-nocookie) loads in its place. */
+const SHORTS_API = 'https://blfm-weekend-orders.vercel.app/api/youtube-shorts';
+let shortsList = [];
+
+function renderShorts() {
+    const strip = $('#shorts-strip');
+    if (!strip || !shortsList.length) return;
+    strip.innerHTML = shortsList.map(s => `
+        <button class="short-card" type="button" data-short="${s.id}" aria-label="${escapeHtml(t('playShort')(s.title || 'YouTube'))}">
+            <img src="https://i.ytimg.com/vi/${s.id}/oardefault.jpg" alt="" loading="lazy" decoding="async" width="270" height="480"
+                 onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.id}/hqdefault.jpg'">
+            <span class="short-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+            ${s.title ? `<span class="short-title">${escapeHtml(s.title)}</span>` : ''}
+        </button>`).join('');
+    $('#shorts').hidden = false;
+}
+
+function loadShorts() {
+    fetch(SHORTS_API)
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+            shortsList = (data && Array.isArray(data.shorts) ? data.shorts : [])
+                .filter(s => /^[A-Za-z0-9_-]{11}$/.test(s.id)).slice(0, 12);
+            renderShorts();
+        })
+        .catch(() => { /* no videos row: the rest of the page is unaffected */ });
+    $('#shorts-strip').addEventListener('click', e => {
+        const card = e.target.closest('[data-short]');
+        if (!card) return;
+        const frame = document.createElement('iframe');
+        frame.className = 'short-frame';
+        frame.src = `https://www.youtube-nocookie.com/embed/${card.dataset.short}?autoplay=1&playsinline=1&rel=0`;
+        frame.title = card.getAttribute('aria-label');
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        card.replaceWith(frame);
+    });
 }
 
 /* ---------- grid / list view ---------- */
@@ -1152,6 +1202,7 @@ applyStaticText();
 renderChips();
 renderEvents();
 autoSlideEvents();
+if (document.readyState === 'complete') loadShorts(); else window.addEventListener('load', loadShorts);
 renderMenu();
 setView(state.view);
 applyFilters();
