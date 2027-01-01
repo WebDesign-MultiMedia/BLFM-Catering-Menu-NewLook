@@ -606,12 +606,12 @@ function renderEvents() {
         </button>`).join('');
 }
 
-/* Real events row: glides one photo to the left every few seconds and
+/* Real events row (and the videos row): glides one photo to the left every few seconds and
    loops back to the first. It stays the same swipeable row; a touch,
    swipe, hover or keyboard focus pauses it for a while, and it rests
    while off screen, while the tab is hidden, and with reduced motion. */
-function autoSlideEvents() {
-    const strip = $('#events-strip');
+function autoSlideEvents(stripSel = '#events-strip', cardSel = '.event-card', stopWhen = null) {
+    const strip = $(stripSel);
     if (!strip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const STEP_MS = 3000;
     const REST_MS = 6000; // after the visitor touches it
@@ -621,8 +621,9 @@ function autoSlideEvents() {
 
     function tick() {
         if (!visible || hover || document.hidden || Date.now() < restUntil) return;
+        if (stopWhen && stopWhen()) return; // e.g. a video is playing
         const max = strip.scrollWidth - strip.clientWidth;
-        const card = strip.querySelector('.event-card');
+        const card = strip.querySelector(cardSel);
         const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 10) : strip.clientWidth / 2;
         if (max < step * 0.75) return; // (nearly) every photo already fits: nothing to slide
         if (strip.scrollLeft >= max - 4) strip.scrollTo({ left: 0, behavior: 'smooth' });
@@ -672,6 +673,8 @@ function loadShorts() {
             shortsList = (data && Array.isArray(data.shorts) ? data.shorts : [])
                 .filter(s => /^[A-Za-z0-9_-]{11}$/.test(s.id)).slice(0, 12);
             renderShorts();
+            // the videos row slides like the photos, and stops once one plays
+            if (shortsList.length) autoSlideEvents('#shorts-strip', '.short-card, .short-frame', () => !!$('#shorts-strip .short-frame'));
         })
         .catch(() => { /* no videos row: the rest of the page is unaffected */ });
     $('#shorts-strip').addEventListener('click', e => {
