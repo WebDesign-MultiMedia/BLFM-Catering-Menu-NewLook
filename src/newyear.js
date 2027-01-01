@@ -175,14 +175,16 @@
         sky.appendChild(make('div', 'ny-layer ny-garland', GARLAND));
         var yr = yearEl('ny-layer ny-year');
         sky.appendChild(yr);
-        if (hasHero) placeByMenu(yr);
+        if (hasHero) placeByMenu(yr, '.hero h1 span');
+        else if ($('.site-header')) placeByMenu(yr, '.site-header .lang-toggle', '.nav-links'); // quote + legal pages
         if (!reduce) fireworks(sky);
     }
 
-    // Catering phones: the ribbon hangs on the right of the header, so the
-    // 2027 goes to the free space right of the "Menú" ribbon (if it fits).
-    function placeByMenu(el) {
-        var menu = $('.hero h1 span');
+    // Phones: the 2027 goes in the free space to the right of an element
+    // (the "Menú" ribbon on the catering page, the ES/EN switch on the quote
+    // and legal pages), if it fits; otherwise it stays hidden.
+    function placeByMenu(el, anchorSel, belowSel) {
+        var menu = $(anchorSel);
         function place() {
             el.classList.remove('is-by-menu');
             el.style.top = el.style.left = '';
@@ -192,7 +194,10 @@
             if (free < 92) return;
             el.classList.add('is-by-menu');
             el.style.left = Math.round(r.right + 10 + (free - 92) / 2) + 'px';
-            el.style.top = Math.round(r.top - skyTop + r.height / 2 - 36) + 'px';
+            var top = r.top + r.height / 2 - el.offsetHeight / 2;
+            var above = belowSel && $(belowSel);
+            if (above) top = Math.max(top, above.getBoundingClientRect().bottom + 6); // never over the menu links
+            el.style.top = Math.round(top - skyTop) + 'px';
         }
         place();
         window.addEventListener('resize', place);

@@ -413,7 +413,7 @@
     /* catering: shown only where src/newyear.js finds room by the "Menú"
        ribbon; quote and legal pages: the menu bar fills the top right */
     .ny-hero-page .ny-year:not(.is-by-menu),
-    .ny-header-page .ny-year {
+    .ny-header-page .ny-year:not(.is-by-menu) {
         display: none;
     }
 
