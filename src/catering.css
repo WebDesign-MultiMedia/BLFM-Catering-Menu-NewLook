@@ -2482,3 +2482,47 @@ body.scroll-locked {
         grid-auto-columns: 200px;
     }
 }
+
+/* ---------- header on phones: compact, no empty corner ----------
+   Row 1: the name and the ES/EN switch side by side.
+   Row 2: the menu links spread across the full width. */
+@media (max-width: 767px) {
+    .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand lang"
+            "nav nav";
+        align-items: center;
+        gap: 6px 10px;
+        padding-top: 12px;
+        padding-bottom: 8px;
+    }
+
+    .site-header .brand {
+        grid-area: brand;
+        margin: 0;
+        padding: 4px 0;
+        font-size: clamp(1.15rem, 5.6vw, 1.5rem);
+        line-height: 1.1;
+    }
+
+    .site-header .lang-toggle {
+        grid-area: lang;
+        justify-self: end;
+    }
+
+    .site-header nav {
+        grid-area: nav;
+        min-width: 0;
+    }
+
+    .site-header .nav-links {
+        justify-content: space-between;
+    }
+
+    .site-header .nav-links a {
+        padding: 6px 6px;
+        font-size: clamp(0.82rem, 3.9vw, 0.95rem);
+    }
+}
