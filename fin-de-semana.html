@@ -814,15 +814,17 @@
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
 
-      <!-- Logo: the original artwork with its empty margins trimmed (BLFM-logo-trim.webp, from BLFM-logo.webp),
-           shown as big as the New Year logo was. The New Year version (BLFM-logo-ano-nuevo.webp) is kept for next year. -->
+      <!-- Logo: Tres Reyes version for the Día de Reyes season. The everyday logo is BLFM-logo-trim.webp
+           (the original BLFM-logo.webp with its margins trimmed); the New Year one is BLFM-logo-ano-nuevo.webp. -->
       <a href="/home" aria-label="Inicio" data-i18n-aria="navHome">
         <img
-          src="./imgs/logo/BLFM-logo-trim.webp"
+          src="./imgs/logo/BLFM-logo-reyes.webp"
+          srcset="./imgs/logo/BLFM-logo-reyes-640.webp 640w, ./imgs/logo/BLFM-logo-reyes-960.webp 960w, ./imgs/logo/BLFM-logo-reyes.webp 1200w"
+          sizes="(min-width: 960px) 380px, (min-width: 600px) 340px, min(300px, 78vw)"
           alt="Buffet Lucia's Fiesta Mexicana logo"
           class="logo"
           fetchpriority="high"
-          width="609" height="526"
+          width="1200" height="1233"
         />
       </a>
 
