@@ -229,3 +229,45 @@ body {
         transform: translateX(6vw);
     }
 }
+
+/* ---------- footer: night blue, continuing the dunes above it ---------- */
+.site-footer {
+    --text: #fff8e7;
+    --muted: #d3d9f0;
+    --line: rgba(255, 210, 74, 0.45);
+    --surface: #26367f;
+    border-top: 0;
+    background: #1d2a68;
+    color: var(--text);
+}
+
+.footer-brand {
+    color: #ffd24a;
+    text-shadow: 0 3px 0 #a8791c;
+}
+
+.footer-tagline {
+    color: #fff3c4;
+}
+
+.footer-links .pill-link {
+    background: #26367f;
+    color: #fff8e7;
+    border-color: rgba(255, 210, 74, 0.55);
+    box-shadow: 0 3px 0 #141d4d;
+}
+
+.footer-links .pill-link:hover,
+.footer-links .pill-link:focus-visible {
+    border-color: #ffd24a;
+    box-shadow: 0 3px 0 #a8791c;
+}
+
+.footer-legal,
+.footer-copy {
+    color: #d3d9f0;
+}
+
+.footer-legal a {
+    color: #ffe08a;
+}
