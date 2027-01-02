@@ -1,7 +1,6 @@
 /* ==========================================================================
    Día de Reyes: January theme, loaded after src/newyear.css.
-   Scenery: src/reyes.js. Rules that change the layout (logo size, room for
-   the camels) apply from the first paint, so nothing jumps while loading.
+   Scenery: src/reyes.js. Rules that change the layout (room for the camels) apply from the first paint, so nothing jumps while loading.
    ========================================================================== */
 
 /* the New Year and winter decorations step aside (from the first paint, so
@@ -31,15 +30,6 @@
 /* the welcome intro shows the gold star again in place of the 2027 */
 .intro-stage:has(.ny-intro-year) .intro-turkey {
     display: block;
-}
-
-/* home + weekend: the original logo, at its usual size */
-.logo {
-    width: min(220px, 58vw);
-}
-
-@media (min-width: 600px) {
-    .logo { width: 250px; }
 }
 
 /* the whole page is night-blue sky: the header sky lets the page sky show */
