@@ -177,17 +177,19 @@ body {
     height: 100%;
 }
 
-/* /home: the logo badge is warm cream with a gold ring (it was snow and ice) */
+/* /home: no logo badge; the scene is just the dunes with the Reyes */
 .wx-pin-badge {
-    background: radial-gradient(circle at 50% 40%, #fffaf0 0 52%, #fbefd3 70%, #f1d99a 100%);
-    box-shadow:
-        0 10px 0 #c9a043,
-        0 24px 50px rgba(0, 0, 0, 0.35),
-        inset 0 -12px 0 rgba(227, 176, 74, 0.35);
+    display: none;
 }
 
-.wx-pin-badge::before {
-    border-color: rgba(255, 210, 74, 0.6);
+.wx-pin-stage {
+    height: auto;
+    background: none;
+}
+
+.wx-pin .wx-town-pinned {
+    position: relative;
+    height: clamp(150px, 26vh, 260px);
 }
 
 /* the strip of snow under it is blue ground */
