@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Día de Reyes: January theme, loaded after src/newyear.css.
+   Scenery: src/reyes.js. Only active once reyes.js adds .ry to <html>.
+   ========================================================================== */
+
+/* the New Year decorations step aside */
+.ry .ny-garland,
+.ry .ny-year,
+.ry .ny-fireworks,
+.ry .ny-glitter,
+.ry .ny-snowflakes,
+.ry .wx-snow,
+.ry .wx-moon,
+.ry .wx-peek,
+.ry .wx-hills,
+.ry .wx-pine-band,
+.ry .leaves,
+.ry .sky .leaf,
+.ry .hero-art {
+    display: none !important;
+}
+
+/* the whole page is night-blue sky: the header sky lets the page sky show */
+.ry body {
+    background: #141d4d;
+}
+
+.ry .wx-sky {
+    background: none;
+}
+
+.ry-sky {
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(#111a47, #1b2864 55%, #22317a);
+}
+
+.ry-stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ry-hills {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 16vh;
+    min-height: 90px;
+}
+
+.ry-cloud {
+    position: absolute;
+    left: 0;
+    color: #3a4c9c;
+    animation: ry-drift 90s linear infinite;
+}
+
+.ry-cloud svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ry-shoot {
+    position: absolute;
+    width: 180px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 210, 74, 0), #ffe9a6);
+    opacity: 0;
+    animation: ry-shoot 9s ease-out infinite;
+}
+
+.ry-tw {
+    animation: ry-twinkle 2.6s ease-in-out infinite;
+}
+
+.ry-star {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: ry-glow 3s ease-in-out infinite;
+}
+
+/* ---------- the three Reyes, along the bottom of the top section ---------- */
+.ry-hero-page .hero {
+    padding-bottom: clamp(150px, 20vw, 230px);
+}
+
+.ry-road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: clamp(120px, 17vw, 200px);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ry-caravan {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    animation: ry-march 40s linear infinite;
+    animation-delay: -14s;
+}
+
+.ry-caravan svg {
+    display: block;
+    width: clamp(420px, 58vw, 760px);
+    height: auto;
+    overflow: visible;
+}
+
+.ry-bob {
+    animation: ry-bob 0.9s ease-in-out infinite;
+}
+
+.ry-leg {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: ry-swing 0.9s ease-in-out infinite;
+}
+
+.ry-leg.b {
+    animation-delay: -0.45s;
+}
+
+@keyframes ry-march { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes ry-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes ry-swing { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
+@keyframes ry-drift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+@keyframes ry-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes ry-glow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.8; } }
+@keyframes ry-shoot {
+    0% { transform: translate(0, 0) rotate(-18deg); opacity: 0; }
+    4% { opacity: 1; }
+    14%, 100% { transform: translate(320px, -104px) rotate(-18deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ry-cloud, .ry-shoot, .ry-tw, .ry-star, .ry-caravan, .ry-bob, .ry-leg {
+        animation: none;
+    }
+
+    .ry-caravan {
+        transform: translateX(6vw);
+    }
+}
