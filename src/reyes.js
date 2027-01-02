@@ -5,8 +5,9 @@
    - A night-blue sky behind the whole page: twinkling gold stars, a big
      glowing star, shooting stars, drifting clouds and soft blue hills.
    - The three Reyes Magos on camels walking across the bottom of the top
-     section and of the welcome intro (catering page), legs swinging and
-     bodies bobbing.
+     section and of the welcome intro (catering page), and across night
+     dunes above the footer on every page (in place of the winter town and
+     delivery truck), legs swinging and bodies bobbing.
    Purely decorative: everything is aria-hidden.
    Reduced motion: the scenery is drawn but nothing moves.
    ========================================================================== */
@@ -94,6 +95,16 @@
 
     var intro = document.getElementById('intro');
     if (intro && intro.isConnected) intro.appendChild(make('div', 'ry-road ry-intro-road', '<div class="ry-caravan">' + caravanSvg + '</div>'));
+
+    // the winter town and delivery truck above the footer (and on /home under
+    // the logo badge) become night dunes with the Reyes walking across
+    var DUNES = '<svg class="ry-dunes" viewBox="0 0 1200 120" preserveAspectRatio="none">' +
+        '<path d="M0 50 Q200 10 430 44 T880 36 T1200 46 V120 H0Z" fill="#26367f"/>' +
+        '<path d="M0 84 Q260 52 540 80 T1020 72 T1200 80 V120 H0Z" fill="#1d2a68"/></svg>';
+    Array.prototype.forEach.call(document.querySelectorAll('.wx-town'), function (town) {
+        town.classList.add('ry-town');
+        town.innerHTML = DUNES + '<div class="ry-caravan">' + caravanSvg + '</div>';
+    });
 
     var hero = document.querySelector('.hero');
     if (hero) {

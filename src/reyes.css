@@ -153,6 +153,49 @@ body {
     animation-delay: -0.45s;
 }
 
+/* above the footer (and on /home under the logo badge): night dunes with
+   the caravan, in place of the winter town */
+.ry-town {
+    background: none;
+}
+
+.ry-dunes {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 46%;
+}
+
+.ry-town .ry-caravan {
+    top: 6%;
+    bottom: 12%;
+}
+
+.ry-town .ry-caravan svg {
+    width: auto;
+    height: 100%;
+}
+
+/* /home: the logo badge is warm cream with a gold ring (it was snow and ice) */
+.wx-pin-badge {
+    background: radial-gradient(circle at 50% 40%, #fffaf0 0 52%, #fbefd3 70%, #f1d99a 100%);
+    box-shadow:
+        0 10px 0 #c9a043,
+        0 24px 50px rgba(0, 0, 0, 0.35),
+        inset 0 -12px 0 rgba(227, 176, 74, 0.35);
+}
+
+.wx-pin-badge::before {
+    border-color: rgba(255, 210, 74, 0.6);
+}
+
+/* the strip of snow under it is blue ground */
+.wx-ground {
+    background: #1d2a68;
+    box-shadow: none;
+}
+
 /* the welcome intro: the caravan walks along its bottom edge */
 .ry-intro-road {
     bottom: 0;
