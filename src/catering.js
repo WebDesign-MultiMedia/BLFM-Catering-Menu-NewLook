@@ -130,9 +130,9 @@ const STRINGS = {
         navContact: 'Contacto',
         navLocation: 'Ubicación',
         // seasonal
-        eyebrow: 'Año Nuevo · Fiestas · Toda celebración',
+        eyebrow: 'Día de Reyes · Fiestas · Toda celebración',
         heroTitle: 'Hacemos Comida Para Eventos <span>Menú</span>',
-        lede: 'Este Año Nuevo, reúne a tu familia alrededor de una mesa bien mexicana. Elige tus platillos favoritos, agrégalos a tu lista y envíanosla por WhatsApp para tu cotización.',
+        lede: 'Este Día de Reyes, reúne a tu familia alrededor de una mesa bien mexicana. Elige tus platillos favoritos, agrégalos a tu lista y envíanosla por WhatsApp para tu cotización.',
         emptyText: term => `Ningún platillo coincide con <strong>"${term}"</strong>. ¡Se lo acabaron en la sobremesa!`,
         // end seasonal
         factDelivery: 'Entregas en toda la ciudad de Nueva York',
@@ -265,9 +265,9 @@ const STRINGS = {
         navContact: 'Contact',
         navLocation: 'Location',
         // seasonal
-        eyebrow: 'New Year · Fiestas · Every celebration',
+        eyebrow: 'Three Kings Day · Fiestas · Every celebration',
         heroTitle: 'We Do Catering <span>Menu</span>',
-        lede: 'This New Year, gather your family around a truly Mexican table. Pick your favorite dishes, add them to your party list, and send it to us on WhatsApp for a quote.',
+        lede: 'This Three Kings Day, gather your family around a truly Mexican table. Pick your favorite dishes, add them to your party list, and send it to us on WhatsApp for a quote.',
         emptyText: term => `No dishes match <strong>"${term}"</strong>. Looks like they were gone before dessert!`,
         // end seasonal
         factDelivery: 'Delivery across all of New York City',

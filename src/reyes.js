@@ -5,7 +5,8 @@
    - A night-blue sky behind the whole page: twinkling gold stars, a big
      glowing star, shooting stars, drifting clouds and soft blue hills.
    - The three Reyes Magos on camels walking across the bottom of the top
-     section (catering page), legs swinging and bodies bobbing.
+     section and of the welcome intro (catering page), legs swinging and
+     bodies bobbing.
    Purely decorative: everything is aria-hidden.
    Reduced motion: the scenery is drawn but nothing moves.
    ========================================================================== */
@@ -90,6 +91,9 @@
             '<path d="M109 17 L110 4 L115 11 L120 1 L125 11 L130 4 L131 17Z" fill="#ffd24a"/>',
             '<rect x="149" y="33" width="15" height="10" rx="2" fill="#ffd24a"/>') +
         '</svg>';
+
+    var intro = document.getElementById('intro');
+    if (intro && intro.isConnected) intro.appendChild(make('div', 'ry-road ry-intro-road', '<div class="ry-caravan">' + caravanSvg + '</div>'));
 
     var hero = document.querySelector('.hero');
     if (hero) {

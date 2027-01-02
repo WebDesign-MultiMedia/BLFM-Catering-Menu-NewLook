@@ -1,31 +1,53 @@
 /* ==========================================================================
    Día de Reyes: January theme, loaded after src/newyear.css.
-   Scenery: src/reyes.js. Only active once reyes.js adds .ry to <html>.
+   Scenery: src/reyes.js. Rules that change the layout (logo size, room for
+   the camels) apply from the first paint, so nothing jumps while loading.
    ========================================================================== */
 
-/* the New Year decorations step aside */
-.ry .ny-garland,
-.ry .ny-year,
-.ry .ny-fireworks,
-.ry .ny-glitter,
-.ry .ny-snowflakes,
-.ry .wx-snow,
-.ry .wx-moon,
-.ry .wx-peek,
-.ry .wx-hills,
-.ry .wx-pine-band,
-.ry .leaves,
-.ry .sky .leaf,
-.ry .hero-art {
+/* the New Year and winter decorations step aside (from the first paint, so
+   they never flash) */
+.ny-garland,
+.ny-year,
+.ny-fireworks,
+.ny-glitter,
+.ny-snowflakes,
+.wx-snow,
+.wx-moon,
+.wx-peek,
+.wx-hills,
+.wx-pine-band,
+.wx-handoff,
+.leaves,
+.sky .leaf,
+.hero-art,
+.ny-count,
+.ny-intro-year,
+.intro-lights,
+.intro-leaf,
+.intro-table {
     display: none !important;
 }
 
+/* the welcome intro shows the gold star again in place of the 2027 */
+.intro-stage:has(.ny-intro-year) .intro-turkey {
+    display: block;
+}
+
+/* home + weekend: the original logo, at its usual size */
+.logo {
+    width: min(220px, 58vw);
+}
+
+@media (min-width: 600px) {
+    .logo { width: 250px; }
+}
+
 /* the whole page is night-blue sky: the header sky lets the page sky show */
-.ry body {
+body {
     background: #141d4d;
 }
 
-.ry .wx-sky {
+.wx-sky {
     background: none;
 }
 
@@ -88,7 +110,7 @@
 }
 
 /* ---------- the three Reyes, along the bottom of the top section ---------- */
-.ry-hero-page .hero {
+.hero {
     padding-bottom: clamp(150px, 20vw, 230px);
 }
 
@@ -129,6 +151,16 @@
 
 .ry-leg.b {
     animation-delay: -0.45s;
+}
+
+/* the welcome intro: the caravan walks along its bottom edge */
+.ry-intro-road {
+    bottom: 0;
+    z-index: 1;
+}
+
+.ry-intro-road .ry-caravan svg {
+    width: clamp(380px, 44vw, 600px);
 }
 
 @keyframes ry-march { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
