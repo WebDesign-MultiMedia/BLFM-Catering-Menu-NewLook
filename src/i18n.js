@@ -5,7 +5,7 @@ const translations = {
   es: {
     navHome: "Inicio",
     navContact: "Contacto",
-    homeSeason: "Feliz Día de Reyes",
+    homeSeason: "Feliz Año Nuevo 2027",
     nyCountTitle: "Cuenta regresiva al Año Nuevo",
     nyDays: "días", nyHours: "horas", nyMinutes: "min", nySeconds: "seg",
     nyCountDone: "¡Feliz Año Nuevo 2027! 🥂",
@@ -92,7 +92,7 @@ const translations = {
   en: {
     navHome: "Home",
     navContact: "Contact",
-    homeSeason: "Happy Three Kings Day",
+    homeSeason: "Happy New Year 2027",
     nyCountTitle: "Countdown to the New Year",
     nyDays: "days", nyHours: "hours", nyMinutes: "min", nySeconds: "sec",
     nyCountDone: "Happy New Year 2027! 🥂",
